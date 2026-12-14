@@ -779,8 +779,24 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 </div>
 <p class="mm-splash-quote" id="mm-splash-quote"></p>
 <div class="splash-caption">Getting you ready<span class="splash-dot">...</span></div>
+<p id="mm-boot-status" aria-live="polite" style="max-width:290px;margin:0;color:#d3e5d7;font:400 13px/1.5 system-ui,sans-serif;text-align:center">Starting MettleMap…</p>
+<div id="mm-boot-recovery" hidden style="max-width:300px;text-align:center"><button id="mm-boot-retry" type="button" style="border:0;border-radius:12px;background:#c9f78c;color:#18352b;font:700 15px system-ui,sans-serif;padding:12px 24px;cursor:pointer">Retry loading</button><p style="font:400 12px/1.5 system-ui,sans-serif;color:#a7b6ad;margin:10px 0 0">Retrying does not delete your saved data. Check your internet connection if loading continues to fail.</p><small id="mm-boot-code" style="color:#a7b6ad;font:400 11px system-ui,sans-serif"></small></div>
 </div>
 </div>
+<style>.hidden{display:none!important}#mm-boot-recovery[hidden]{display:none!important}#fitcoach-splash{overflow-y:auto}#fitcoach-splash .splash-inner{padding:20px 12px;box-sizing:border-box;max-height:100%}</style>
+<script>
+(function(){
+  var done=false,stage='dependencies',slow=false,timer;
+  var status=document.getElementById('mm-boot-status'),recovery=document.getElementById('mm-boot-recovery'),code=document.getElementById('mm-boot-code');
+  var labels={dependencies:'Loading app components…',auth:'Connecting to your account…',profile:'Loading your saved profile…',local:'Reading device storage…',render:'Preparing your dashboard…',workout:'Restoring workout and navigation…',setup:'Preparing profile setup…'};
+  function expose(message){if(done)return;status.textContent=message;recovery.hidden=false;code.textContent='Startup stage: '+stage+' · v3.2.1';}
+  window.mmBoot={phase:function(next){if(done)return;stage=next;status.textContent=(slow?'Still working: ':'')+(labels[stage]||'Loading…');if(slow)code.textContent='Startup stage: '+stage+' · v3.2.1';},ready:function(){done=true;clearTimeout(timer);},fail:function(error){if(done)return;clearTimeout(timer);console.error('MettleMap startup failed at '+stage,error);expose('MettleMap could not finish loading. Please retry.');}};
+  document.getElementById('mm-boot-retry').addEventListener('click',function(){window.location.reload();});
+  timer=setTimeout(function(){slow=true;expose('Loading is taking longer than usual. You can retry or allow it to finish.');},12000);
+  window.addEventListener('error',function(event){if(done)return;if(event.target===window||(event.target&&event.target.tagName==='SCRIPT'))window.mmBoot.fail(event.error||new Error('App component failed to load'));},true);
+  window.addEventListener('unhandledrejection',function(event){if(!done)window.mmBoot.fail(event.reason);});
+})();
+</script>
 <!-- Toast / Message Box (Replaces alert/confirm) -->
 <div class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2" id="toast-container"></div>
 <!-- Confirmation Modal (Replaces window.confirm) -->
@@ -1983,13 +1999,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
 
     // Hide the branded splash once the app has decided which screen to show.
     function hideFitCoachSplash() {
+      window.mmBoot.ready();
       const splash = document.getElementById('fitcoach-splash');
       if (!splash || splash.classList.contains('is-hidden')) return;
       splash.classList.add('is-hidden');
       window.setTimeout(() => splash.remove(), 420);
     }
-    // Safety fallback: never leave the splash covering the app indefinitely.
-    window.setTimeout(hideFitCoachSplash, 12000);
+    // Keep startup visible until a real screen is ready. The independent boot guard offers retry on errors/slow connections.
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -2679,6 +2695,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
     });
 
     async function initStorageAndAuth() {
+      window.mmBoot.phase('auth');
       renderDayScheduleButtons();
       try {
         if (typeof __firebase_config !== 'undefined' && __firebase_config) {
@@ -2708,37 +2725,45 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
             useCloud = true;
             if (currentUser.email) googleUserEmail = currentUser.email;
             document.getElementById('sync-status-text').textContent = `Cloud Sync Active • ID: ${currentUser.uid.slice(0, 6)}...`;
-            await loadUserProfileFromCloud();
-            return;
           }
         }
       } catch (err) {
         useCloud = false;
+        console.warn('MettleMap account connection unavailable:', err?.code || err?.name || 'connection error');
       }
-
+      if (useCloud && currentUser) {
+        await loadUserProfileFromCloud();
+        return;
+      }
+      window.mmBoot.phase('local');
       document.getElementById('sync-status-text').textContent = 'Device Storage Mode';
       loadUserProfileFromFallback();
     }
 
     async function loadUserProfileFromCloud() {
       if (!useCloud || !currentUser) return loadUserProfileFromFallback();
+      window.mmBoot.phase('profile');
+      let snap;
       try {
         const profRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'main');
-        const snap = await getDoc(profRef);
-        if (snap.exists()) {
-          userProfile = snap.data();
-          if (userProfile.customGeminiApiKey) customGeminiApiKey = userProfile.customGeminiApiKey;
-          startMealListener();
-          enterMainApp();
-        } else {
-          showOnboarding(false);
-        }
+        snap = await getDoc(profRef);
       } catch (e) {
-        loadUserProfileFromFallback();
+        // A failed read is not proof that this is a new account. Preserve the profile and offer retry.
+        throw new Error('Could not load your saved profile. Please check your connection and retry.');
+      }
+      if (snap.exists()) {
+        userProfile = snap.data();
+        if (userProfile.customGeminiApiKey) customGeminiApiKey = userProfile.customGeminiApiKey;
+        startMealListener();
+        enterMainApp();
+      } else {
+        showOnboarding(false);
       }
     }
 
     function loadUserProfileFromFallback() {
+      window.mmBoot.phase('local');
+      let restored = false;
       try {
         let raw = null;
         if (window.localStorage && window.localStorage.getItem('fitcoach_ai_state_v1')) {
@@ -2759,11 +2784,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
           googleUserEmail = saved.googleEmail || null;
           includeActiveBurnInBudget = !!saved.includeActiveBurnInBudget;
           customGeminiApiKey = saved.customGeminiApiKey || '';
-          enterMainApp();
-          return;
+          restored = true;
         }
-      } catch (e) {}
-      showOnboarding(false);
+      } catch (e) {throw new Error('Could not read saved device data. Please retry without clearing storage.');}
+      if(restored) enterMainApp();
+      else showOnboarding(false);
     }
 
     function persistFallbackState() {
@@ -3120,7 +3145,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
     });
 
     function showOnboarding(isEditing = false) {
-      hideFitCoachSplash();
+      window.mmBoot.phase('setup');
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('onboarding-view').classList.remove('hidden');
       const cancelBtn = document.getElementById('cancel-edit-btn');
@@ -3151,6 +3176,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
         else gate.classList.add('hidden');
       }
       updateGoogleAccountUI();
+      hideFitCoachSplash();
     }
 
     window.openEditProfile = function() {
@@ -3177,7 +3203,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
     };
 
     function enterMainApp() {
-      hideFitCoachSplash();
+      window.mmBoot.phase('render');
       document.getElementById('onboarding-view').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
       if (userProfile.shortcuts && userProfile.shortcuts.length > 0) {
@@ -3196,6 +3222,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
       if (eatbackBox) eatbackBox.checked = includeActiveBurnInBudget;
       updateGoogleAccountUI();
       updateGeminiKeyBadge();
+      window.mmBoot.phase('workout');
       mm32RestorePending();
       const mm32Tab = mm32RestoreView();
       loadDraftForWorkoutDay();
@@ -3206,6 +3233,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
       renderWorkoutLogTab();
       switchTab(mm32Tab);
       mmScheduleReleaseNotes();
+      hideFitCoachSplash();
     }
 
     async function addMealEntry({ name, mealSlot = null, calories, protein, carbs, fats, description = '', photos = [], analysis = null }) {
@@ -6051,6 +6079,7 @@ Developed by CtrlAltCreate | Powered by AI`;
 
     // --- RELEASE NOTES: edit the first entry/version and prepend the new release for each deployment. ---
     const MM_RELEASES = [
+      {version:'3.2.1',title:'Startup Reliability',date:'14 Dec 2026',changes:[['Reliable launch','The startup screen remains visible until account, profile and app screens are ready. Slow or failed loading offers a safe retry without clearing records.']]},
       {version:'3.2',title:'Train Smarter',date:'14 Dec 2026',changes:[
         ['Training cockpit','Start, pause and finish workouts; enter completed sets, warm-ups and optional effort ratings.'],
         ['Train with context','Previous exercise performance, reusable routines, exercise reordering and progress suggestions.'],
@@ -6221,7 +6250,7 @@ Developed by CtrlAltCreate | Powered by AI`;
     function mm32RestorePending(){if(!userProfile)return;try{const prefix=mm32Key('pending:');for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k?.startsWith(prefix))continue;const d=k.slice(prefix.length),p=JSON.parse(localStorage.getItem(k));if(!p?.mm32SavedId)continue;const existing=workoutLogsByDate[d];if(existing?.mm32SavedId===p.mm32SavedId){localStorage.removeItem(k);i--;continue}if(!existing||existing.mm32SavedId===p.mm32PreviousSavedId||JSON.stringify(existing)===p.mm32PreviousLog){const {mm32PreviousSavedId,mm32PreviousLog,...record}=p;workoutLogsByDate[d]=record;getDayHabitState(d).workout=true;}else{showToast('A workout has an unsynced local copy; review your saved workout before editing.','info')}}}catch(e){}}
     for(const name of ['changeSelectedDate','selectCalendarDate','jumpToTodayDate','jumpToWorkoutDate']){const original=window[name];window[name]=(...args)=>{if(mm32Saving){showToast('Workout is saving.','info');return}return original(...args)}}
 
-    initStorageAndAuth();
+    initStorageAndAuth().catch(error=>window.mmBoot.fail(error));
   </script>
 <dialog aria-labelledby="mm-hyd-title" class="mm-dialog" id="mm-hydration-dialog"><div class="mm-dialog-head"><h2 id="mm-hyd-title">Hydration</h2><button aria-label="Close hydration" class="mm-button" onclick="this.closest('dialog').close()">Close</button></div><div class="mm-muted" id="mm-hyd-date"></div><div class="mm-hyd-summary"><svg aria-hidden="true" viewbox="0 0 120 150" width="100"><defs><clippath id="mm-glass-clip"><path d="M15 10H105L95 132Q94 140 86 140H34Q26 140 25 132Z"></path></clippath></defs><path d="M15 10H105L95 132Q94 140 86 140H34Q26 140 25 132Z" fill="var(--mm-ui-track)" stroke="var(--mm-ui-water)" stroke-width="2"></path><rect clip-path="url(#mm-glass-clip)" fill="var(--mm-ui-water)" height="130" id="mm-glass-fill" width="100" x="10" y="140"></rect></svg><div><small>Water logged</small><strong id="mm-hyd-total">0 L</strong><p class="mm-muted" id="mm-hyd-remaining"></p></div></div><div class="mm-three"><button class="mm-button" onclick="mmAddWater(250)">+250 ml</button><button class="mm-button" onclick="mmAddWater(500)">+500 ml</button><button class="mm-button" onclick="mmAddWater(1000)">+1 litre</button></div><div class="mm-two"><button class="mm-button" id="mm-glass-one" onclick="mmAddGlass(1)">1 glass</button><button class="mm-button" id="mm-glass-two" onclick="mmAddGlass(2)">2 glasses</button></div><form class="mm-inline-form" onsubmit="event.preventDefault();mmAddWater(Number(this.elements.amount.value));this.reset()"><label>Custom amount (ml)<input max="5000" min="1" name="amount" required="" step="1" type="number"/></label><button class="mm-primary">Add</button></form><details class="mm-fold" open=""><summary>Water history</summary><div class="mm-fold-content"><div id="mm-water-history"></div><button class="mm-button" onclick="mmUndoWater()">Undo last entry</button></div></details><details class="mm-fold"><summary>Daily target &amp; glass size</summary><form class="mm-fold-content" onsubmit="event.preventDefault();mmSaveWaterPrefs()"><label>Daily water target (ml)<input id="mm-water-target" max="10000" min="100" required="" step="1" type="number"/></label><label>Usual glass capacity (ml)<input id="mm-glass-size" max="2000" min="50" required="" step="1" type="number"/></label><small>Set a target appropriate for you. Follow any prescribed fluid restriction.</small><button class="mm-primary">Save target</button></form></details><details class="mm-fold"><summary>Hydration reminders</summary><form class="mm-fold-content" onsubmit="event.preventDefault();mmSaveReminder()"><label class="mm-check"><input id="mm-rem-enabled" type="checkbox"/> Enable reminders on this device</label><label>Repeat every<select id="mm-rem-interval"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></label><div class="mm-two mm-reminder-hours"><label>Start at<input id="mm-rem-start" required="" type="time"/></label><label>Stop at<input id="mm-rem-end" required="" type="time"/></label></div><label>Alert style<select id="mm-rem-mode"><option value="both">Full-screen + sound</option><option value="fullscreen">Full-screen alert</option><option value="sound">Sound + banner</option><option value="notification">System notification (if supported)</option></select></label><label>Snooze<select id="mm-rem-snooze"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></label><label class="mm-check"><input id="mm-rem-stop" type="checkbox"/> Pause when daily target is reached</label><small>Reminders work while MettleMap is open. Browser audio and notification permissions apply; closed-app alerts and lock-screen alarms are not supported.</small><button class="mm-primary">Save reminders</button><button class="mm-button" onclick="mmPreviewReminder()" type="button">Test reminder</button><p class="mm-muted" id="mm-rem-status" role="status"></p></form></details></dialog><dialog aria-labelledby="mm-water-alert-title" class="mm-dialog mm-water-alert" id="mm-water-alert"><div class="mm-alert-inner"><div class="mm-alert-drop">💧</div><h2 id="mm-water-alert-title">Time to hydrate</h2><p>Take a moment for a sip of water.</p><strong id="mm-alert-progress"></strong><button class="mm-primary" id="mm-alert-drink" onclick="mmReminderDrink()">Log a glass</button><button class="mm-button" onclick="mmDismissReminder(true)">Snooze</button><button class="mm-button" onclick="mmDismissReminder(false)">Dismiss</button></div></dialog><dialog aria-labelledby="mm-release-title" aria-describedby="mm-release-sub" class="mm-dialog" id="mm-release-dialog">
   <div class="mm-release-content">
