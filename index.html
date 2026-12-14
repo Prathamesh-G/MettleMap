@@ -505,7 +505,7 @@ html[data-theme="light"] #app-shell .mm-meal-time{color:#08633e;background:#e4f6
 <style id="mm-header-workout-refresh">
 #app-shell #mm-compact-header{--mm-header-tile:#18262f;--mm-header-edge:#30464b;--mm-header-ink:#eaf5ef;--mm-header-muted:#a4b5be;--mm-header-accent:#6ee7b7;background:#111b24!important;border:1px solid var(--mm-header-edge)!important;border-radius:20px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;box-sizing:border-box;}
 html[data-theme="light"] #app-shell #mm-compact-header{--mm-header-tile:#edf5f0;--mm-header-edge:#d2e3d8;--mm-header-ink:#15372c;--mm-header-muted:#52685d;--mm-header-accent:#087447;background:#fff!important;}
-#app-shell #mm-compact-header .mm-header-grid{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand weather" "quote install";align-items:center;gap:8px 12px;min-width:0;}
+#app-shell #mm-compact-header .mm-header-grid{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand weather" "quote quote";align-items:center;gap:8px 12px;min-width:0;}
 #app-shell #mm-compact-header .mm-header-brand{grid-area:brand;display:grid!important;grid-template-columns:clamp(68px,10vw,118px) minmax(0,1fr);align-items:center;gap:10px;max-width:none!important;width:100%;min-width:0;}
 #app-shell #mm-compact-header .mettlemap-header-icon{width:100%!important;height:auto!important;aspect-ratio:1;max-width:none!important;max-height:none!important;min-width:0!important;border-radius:18px!important;padding:0!important;object-fit:contain!important;}
 #app-shell #mm-compact-header .mm-header-copy{display:flex;flex-direction:column;gap:4px;min-width:0;align-items:flex-start;}
@@ -666,7 +666,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 @media(min-width:640px){.mm-reminder-hours{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
  #app-shell #mm-compact-header{padding-inline:12px!important}
- #app-shell #mm-compact-header .mm-header-grid{grid-template-columns:minmax(0,1fr) minmax(82px,105px);gap:7px!important;grid-template-areas:"brand weather" "quote quote" "install install"}
+ #app-shell #mm-compact-header .mm-header-grid{grid-template-columns:minmax(0,1fr) minmax(82px,105px);gap:7px!important;grid-template-areas:"brand weather" "quote quote"}
  #app-shell #mm-compact-header .mm-header-brand{grid-template-columns:clamp(43px,15vw,60px) minmax(0,1fr);gap:7px}
  #app-shell #mm-compact-header .mm-wordmark-header{font-size:clamp(17px,5.4vw,25px)!important;letter-spacing:-.04em}
  #app-shell #mm-compact-header .mm-install-actions{justify-content:flex-end;width:auto}
@@ -739,6 +739,32 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 @media(prefers-reduced-motion:reduce){.mm31-skeleton i{animation:none!important}#app-shell *,dialog *{scroll-behavior:auto!important}.mm-progress{transition:none!important}}
 
 </style>
+<style id="mm-welcome-style">
+#mm-welcome-dialog{background:var(--mm-ui-card);color:var(--mm-ui-ink);border:1px solid var(--mm-ui-line);box-sizing:border-box;width:min(94vw,500px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:24px;padding:0;overflow:auto;overscroll-behavior:contain;margin:auto}
+#mm-welcome-dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}
+#mm-welcome-dialog .mm-welcome-body{padding:clamp(15px,4vw,24px);min-width:0;overflow-wrap:anywhere}
+#mm-welcome-dialog h2{font-size:23px;line-height:1.2;margin:4px 0 6px;font-weight:800;color:var(--mm-ui-ink)}
+#mm-welcome-dialog h3{font-size:16px;font-weight:750;margin:0 0 6px;color:var(--mm-ui-ink)}
+#mm-welcome-dialog p{font-size:13px;line-height:1.45;color:var(--mm-ui-muted);margin:4px 0}
+#mm-welcome-dialog .mm-welcome-kicker{font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--mm-ui-accent)}
+#mm-welcome-dialog .mm-welcome-features{list-style:none;display:grid;gap:8px;padding:0;margin:14px 0}
+#mm-welcome-dialog .mm-welcome-features li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.4;align-items:start}
+#mm-welcome-dialog .mm-welcome-features svg{width:21px;height:21px;color:var(--mm-ui-accent);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mm-welcome-dialog .mm-welcome-install{border-top:1px solid var(--mm-ui-line);padding-top:12px}
+#mm-welcome-dialog .mm-welcome-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+#mm-welcome-dialog button{min-height:44px;white-space:normal;min-width:0;overflow-wrap:anywhere}
+#mm-welcome-dialog .mm-welcome-switch button[aria-pressed="true"]{background:var(--mm-ui-accent);border-color:var(--mm-ui-accent);color:var(--mm-ui-on-accent)}
+#mm-welcome-dialog ol{margin:8px 0 12px;padding-inline-start:20px;list-style:decimal;font-size:13px;line-height:1.5}
+#mm-welcome-dialog ol li{padding:3px 0}
+#mm-welcome-dialog .mm-welcome-actions{display:grid;gap:7px;margin-top:14px}
+#mm-welcome-dialog [hidden]{display:none!important}
+#mm-welcome-dialog .mm-welcome-credit{text-align:center;font-size:11px;margin-top:12px}
+#mm-welcome-dialog button:focus-visible{outline:2px solid var(--mm-ui-accent);outline-offset:3px}
+@media(max-width:600px){#mm-welcome-dialog{width:calc(100% - 20px);max-width:500px;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border-radius:22px}}
+</style>
+<style id="mm32-training-style">
+#app-shell .mm-six-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}#app-shell #tab-workout{max-width:100%;color:var(--mm-ui-ink)}.mm32-heading{font-size:24px;font-weight:800;line-height:1.15}.mm32-muted,.mm32-card small{color:var(--mm-ui-muted);font-size:12px}.mm32-stack{display:grid;gap:12px;min-width:0;align-content:start}.mm32-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}.mm32-card{background:var(--mm-ui-card);color:var(--mm-ui-ink);border:1px solid var(--mm-ui-line);border-radius:16px;padding:13px;display:grid;gap:9px;min-width:0}.mm32-card h3{font-weight:750;font-size:16px}.mm32-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}.mm32-spacer{flex:1}.mm32-hero{background:#125640!important;color:#fff!important;border-radius:19px;padding:16px;display:grid;gap:11px}.mm32-hero h2{color:#fff!important;font-size:clamp(22px,4vw,30px);font-weight:800;overflow-wrap:anywhere;line-height:1.2}.mm32-hero small{font-size:11px;color:#d5ebdd!important}.mm32-hero #workout-log-date-pill{color:#d5ebdd!important}.mm32-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mm32-metrics>div{background:#ffffff15;border-radius:12px;padding:10px;display:grid;gap:4px}.mm32-metrics strong{font-size:clamp(16px,3.8vw,23px);font-weight:800;color:white;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.mm32-track{height:6px;background:#ffffff35;border-radius:10px;overflow:hidden}.mm32-track i{display:block;width:0;height:100%;background:#c9f78c;border-radius:10px}.mm32-hero-actions>button{flex:1;min-height:44px;border:1px solid #ffffff60;border-radius:11px;font-weight:750;color:white}.mm32-hero-actions #mm32-start{background:#c9f78c;color:#153b28!important;border-color:transparent}.mm32-btn,.mm32-check{min-height:38px;padding:6px 10px;border:1px solid var(--mm-ui-line);border-radius:9px;font-size:12px;font-weight:700;background:var(--mm-ui-bg);color:var(--mm-ui-ink);cursor:pointer}.mm32-primary,.mm32-check.done{background:var(--mm-ui-accent);color:var(--mm-ui-on-accent)!important;border-color:transparent}.mm32-btn:disabled,.mm32-check:disabled,.mm32-card button:disabled{opacity:.45;cursor:not-allowed}.mm32-card input:not([type=checkbox]),.mm32-card select,.mm32-form select,.mm32-form input:not([type=checkbox]){width:100%;min-height:38px;background:var(--mm-ui-bg)!important;color:var(--mm-ui-ink)!important;border:1px solid var(--mm-ui-line)!important;border-radius:9px;padding:6px 8px;font-size:13px}.mm32-card input:disabled,.mm32-card select:disabled{opacity:.7}.mm32-set-grid{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 40px 35px;gap:5px;align-items:center}.mm32-set-labels{font-size:11px;color:var(--mm-ui-muted);text-align:center}.mm32-set-block{border:1px solid var(--mm-ui-line);border-radius:11px;padding:7px;display:grid;gap:5px}.mm32-set-block.complete{border-color:var(--mm-ui-accent)}.mm32-set-grid strong{text-align:center;font-size:13px}.mm32-set-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-left:35px}.mm32-set-meta select{font-size:11px!important;min-height:32px!important}.mm32-delete{padding:4px}.mm32-previous{background:var(--mm-ui-bg);border:1px solid var(--mm-ui-line);border-radius:12px;padding:10px;display:grid;gap:5px}.mm32-previous p{font-size:12px;color:var(--mm-ui-muted)}.mm32-ex-name{font-size:19px!important;overflow-wrap:anywhere}.mm32-edit summary{font-size:12px;font-weight:700;cursor:pointer;color:var(--mm-ui-accent);padding:5px 0}.mm32-form{display:grid;gap:7px;padding-top:8px}.mm32-form label{font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mm32-form label input[type=checkbox]{accent-color:var(--mm-ui-accent)}.mm32-queue-item{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) 15px;align-items:center;gap:9px;text-align:left;padding:9px;border-radius:10px;color:var(--mm-ui-ink);border:1px solid transparent}.mm32-queue-item.selected{background:var(--mm-ui-bg);border-color:var(--mm-ui-accent)}.mm32-queue-item strong{display:block;font-size:13px;overflow-wrap:anywhere}.mm32-queue-item small{display:block;font-size:11px}.mm32-num{background:var(--mm-ui-bg);padding:8px;border-radius:8px;text-align:center;font-size:12px;font-weight:750}.mm32-queue-item.selected .mm32-num{background:#125640;color:#c9f78c}.mm32-notes{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}#mm32-routines{width:100%;border:1px solid var(--mm-ui-line);background:var(--mm-ui-bg);color:var(--mm-ui-ink);padding:8px;border-radius:9px}#tab-workout #mm-rest-bar.mm-rest-running{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:12;box-shadow:0 4px 20px #0003}#mm32-summary{padding:20px;max-width:calc(100% - 24px);width:400px}#mm32-summary h2{font-weight:800;font-size:20px}#mm32-summary::backdrop{background:#0009}@media(min-width:800px){.mm32-layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.mm32-notes{grid-template-columns:1fr 1fr}#tab-workout #mm-rest-bar.mm-rest-running{bottom:16px}}@media(max-width:360px){.mm32-set-grid{grid-template-columns:23px minmax(0,1fr) minmax(0,1fr) 34px 29px;gap:4px}.mm32-set-meta{padding-left:0}.mm32-card{padding:10px}.mm32-metrics>div{padding:7px}.mm32-btn{padding:5px 7px}} 
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 <!-- MettleMap branded startup screen -->
@@ -796,7 +822,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 </li>
 <li class="flex items-start gap-3 bg-gray-800/60 p-3 rounded-2xl border border-gray-800">
 <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-<span>In the Share menu, choose <strong>“Add to Home Screen”</strong>, then tap <strong>Add</strong>. The shortcut will appear on your Home Screen.</span>
+<span>In the Share menu, choose <strong>“Add to Home Screen”</strong>, enable <strong>Open as Web App</strong> if offered, then tap <strong>Add</strong>. The shortcut will appear on your Home Screen.</span>
 </li>
 </ol>
 <div class="bg-amber-500/10 border border-amber-500/25 rounded-2xl p-3.5 mb-5">
@@ -830,7 +856,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 </li>
 <li class="flex items-start gap-3 bg-gray-800/60 p-3 rounded-2xl border border-gray-800">
 <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">3</span>
-<span>Choose <strong>“Add to Home screen”</strong> or <strong>“Install app”</strong> (the wording depends on Chrome and the website), then confirm.</span>
+<span>Choose <strong>“Install and create shortcut”</strong>, <strong>“Add to Home screen”</strong> or <strong>“Install app”</strong>, depending on your browser. Select Create shortcut if shown, then confirm.</span>
 </li>
 </ol>
 <p class="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/25 rounded-xl p-3 mb-4">If you only see “Add to Home screen”, this creates a browser shortcut. A full installable PWA requires a web app manifest and service worker on the hosted site.</p>
@@ -1074,7 +1100,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
           </span><p class="text-xs text-gray-400 mt-1" id="header-greeting">Hey Champ, let's hit your protein target!</p></div></div>
 <button aria-label="Set or change weather city" class="mm-weather" id="mm-weather" title="Weather from Open-Meteo. Tap to change city." type="button"><svg aria-hidden="true" fill="none" id="mm-weather-icon" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 32 32"><path d="M11 3v3M3 10l3 2M20 5l-2 3M5 19a9 9 0 0 1 16-5M9 27a6 6 0 0 1 0-12c3-5 12-4 14 2a5 5 0 0 1 1 10Z"></path></svg><span class="mm-weather-copy"><strong id="mm-weather-temp">Weather</strong><small id="mm-weather-desc">Set city</small><small id="mm-weather-city"></small></span></button>
 <p class="mm-daily-quote" id="mm-daily-quote"></p>
-<div class="mm-install-actions"><button aria-label="Android Home Screen shortcut instructions" onclick="toggleAndroidGuide(true)" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0z" fill="currentColor"></path><path d="m6 5 3 5m9-5-3 5" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path><circle cx="8" cy="14" fill="var(--mm-header-tile)" r="1"></circle><circle cx="16" cy="14" fill="var(--mm-header-tile)" r="1"></circle></svg>Android</button><button aria-label="iOS Home Screen shortcut instructions" onclick="toggleIosGuide(true)" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M17.1 3.1c-1.4.1-3 1-3.8 2-.8.9-1.4 2.2-1.2 3.4 1.5.1 3-.8 3.9-1.9.8-1 1.3-2.2 1.1-3.5ZM20.4 16.4c-1.5-.7-2.4-2.1-2.4-3.7 0-1.4.8-2.8 2-3.5-1.1-1.5-2.9-1.8-3.6-1.8-1.6-.2-3 .9-3.9.9-.9 0-2.2-.9-3.6-.9-1.8 0-3.5 1-4.4 2.6-1.9 3.3-.5 8.1 1.3 10.7.9 1.2 1.9 2.5 3.2 2.4 1.3 0 1.8-.8 3.4-.8s2 .8 3.5.8c1.4-.1 2.2-1.3 3-2.5.9-1.3 1.3-2.5 1.5-3.2Z" fill="currentColor"></path></svg>iOS</button></div>
+
 </div>
 </header>
 <!-- TAB 1: DAILY DASHBOARD & TRACKER -->
@@ -1566,21 +1592,24 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <div class="space-y-3" id="plan-results-container"></div>
 </main>
 <!-- TAB 3B: FLEXIBLE MUSCLE GROUP & MULTI-SET WORKOUT LOG -->
-<main class="hidden p-4 space-y-4" id="tab-workout">
-<button class="mm-workout-beats" onclick="switchTab('beats');window.scrollTo(0,0)" type="button"><span>♫   Set your workout mood · MettleMap Beats</span><span aria-hidden="true">›</span></button>
-<div class="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-3xl p-5 space-y-3.5">
-<div class="flex items-start justify-between gap-2 flex-wrap">
-<div>
-<span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Training Tracker</span>
-<h2 class="text-lg font-extrabold text-white">Workout Log (Muscles &amp; Sets)</h2>
+<main id="tab-workout" class="hidden p-4 space-y-4"><div class="mm32-row"><div><h1 class="mm32-heading">Training</h1><p class="mm32-muted">Stronger than yesterday.</p></div></div><div class="bg-gray-950/90 border border-gray-800 rounded-2xl p-3 space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5">
+<button class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300" onclick="changeSelectedDate(-1)" type="button">‹</button>
+<input class="px-2.5 py-1 rounded-lg bg-gray-900 border border-gray-700 text-xs font-bold text-white focus:outline-none focus:border-amber-500" id="workout-date-picker" max="" onchange="jumpToWorkoutDate(this.value)" type="date"/>
+<button class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300" onclick="changeSelectedDate(1)" type="button">›</button>
 </div>
-<div class="flex items-center gap-1.5 flex-wrap justify-end">
-<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gray-800 text-gray-300" id="workout-log-date-pill">Today</span>
+<button class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-[11px] font-bold transition" id="workout-history-toggle-btn" onclick="toggleWorkoutHistoryBrowser()" type="button">History</button>
 </div>
+<div class="hidden border-t border-gray-800/80 pt-2.5 space-y-2.5" id="workout-history-browser">
+<div class="grid grid-cols-3 gap-1.5 bg-gray-900 p-1 rounded-xl border border-gray-800">
+<button class="py-1.5 rounded-lg bg-amber-500 text-gray-950 text-[11px] font-extrabold transition" id="wh-range-days" onclick="setWorkoutHistoryRange('days')" type="button">Days</button>
+<button class="py-1.5 rounded-lg text-gray-400 hover:text-white text-[11px] font-bold transition" id="wh-range-weeks" onclick="setWorkoutHistoryRange('weeks')" type="button">Weeks</button>
+<button class="py-1.5 rounded-lg text-gray-400 hover:text-white text-[11px] font-bold transition" id="wh-range-months" onclick="setWorkoutHistoryRange('months')" type="button">Months</button>
 </div>
-<p class="text-xs text-gray-400">Choose a suggested 5-day training split, or customise muscle groups below. Exercises auto-suggest with multi-set weight (kg) &amp; reps.</p>
-<!-- Suggested 5-day split, matching the Plan tab -->
-<div class="bg-gray-950/90 border border-gray-800 rounded-2xl p-3 space-y-2">
+<div class="space-y-2 max-h-64 overflow-y-auto pr-0.5" id="workout-history-list"></div>
+</div>
+</div><section id="mm32-hero" class="mm32-hero"><div class="mm32-row"><small>TODAY'S TRAINING</small><span class="mm32-spacer"></span><small id="mm32-state">READY TO TRAIN</small></div><h2 id="mm32-title">Training</h2><div class="mm32-row"><span id="workout-log-date-pill">Today</span><span class="mm32-spacer"></span><span>Elapsed <b id="mm32-elapsed">00:00</b></span></div><div class="mm32-metrics"><div><strong id="mm32-count">0/0</strong><small>Exercises</small></div><div><strong id="mm32-sets">0/0</strong><small>Sets</small></div><div><strong id="mm32-volume">0 kg</strong><small>Volume</small></div></div><div class="mm32-track"><i id="mm32-progress"></i></div><div class="mm32-row mm32-hero-actions"><button id="mm32-start" onclick="mm32Start()">Start workout</button><button id="mm32-finish" onclick="mm32Finish()">Finish</button></div><div class="mm32-row"><small id="mm32-draft-status" role="status">Draft saved on this device</small><span class="mm32-spacer"></span><button id="mm32-view-summary" hidden onclick="mm32ViewSummary()" style="font-size:12px;text-decoration:underline;color:white">View saved summary</button></div></section><details id="mm32-setup" class="mm-fold"><summary>Training plan · splits &amp; routines</summary><div class="mm-fold-content mm32-stack"><div class="bg-gray-950/90 border border-gray-800 rounded-2xl p-3 space-y-2">
 <div class="flex items-center justify-between gap-2">
 <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Suggested 5-Day Split</span>
 <span class="text-[10px] text-amber-400">Core + cardio optional</span>
@@ -1593,30 +1622,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <button class="py-2 px-1 rounded-xl border border-gray-800 bg-gray-950 text-gray-400 text-center" id="wlog-split-btn-5" onclick="selectWorkoutLogDay(5)" type="button">Upper Body &amp; Arms</button>
 </div>
 <p class="text-[11px] text-gray-500" id="wlog-split-description">Choose a split to load its suggested muscle groups. You can still customise them.</p>
-</div>
-<!-- Previous Days / Weeks / Months Log Browser -->
-<div class="bg-gray-950/90 border border-gray-800 rounded-2xl p-3 space-y-2.5">
-<div class="flex items-center justify-between gap-2">
-<div class="flex items-center gap-1.5">
-<button class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300" onclick="changeSelectedDate(-1)" type="button">‹</button>
-<input class="px-2.5 py-1 rounded-lg bg-gray-900 border border-gray-700 text-xs font-bold text-white focus:outline-none focus:border-amber-500" id="workout-date-picker" max="" onchange="jumpToWorkoutDate(this.value)" type="date"/>
-<button class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300" onclick="changeSelectedDate(1)" type="button">›</button>
-</div>
-<button class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-[11px] font-bold transition" id="workout-history-toggle-btn" onclick="toggleWorkoutHistoryBrowser()" type="button">
-              🗓️ History (D/W/M)
-            </button>
-</div>
-<div class="hidden border-t border-gray-800/80 pt-2.5 space-y-2.5" id="workout-history-browser">
-<div class="grid grid-cols-3 gap-1.5 bg-gray-900 p-1 rounded-xl border border-gray-800">
-<button class="py-1.5 rounded-lg bg-amber-500 text-gray-950 text-[11px] font-extrabold transition" id="wh-range-days" onclick="setWorkoutHistoryRange('days')" type="button">Days</button>
-<button class="py-1.5 rounded-lg text-gray-400 hover:text-white text-[11px] font-bold transition" id="wh-range-weeks" onclick="setWorkoutHistoryRange('weeks')" type="button">Weeks</button>
-<button class="py-1.5 rounded-lg text-gray-400 hover:text-white text-[11px] font-bold transition" id="wh-range-months" onclick="setWorkoutHistoryRange('months')" type="button">Months</button>
-</div>
-<div class="space-y-2 max-h-64 overflow-y-auto pr-0.5" id="workout-history-list"></div>
-</div>
-</div>
-<!-- Flexible Muscle Group Selector (Multi-select per day) -->
-<div class="space-y-1.5">
+</div><div class="space-y-1.5">
 <div class="flex items-center justify-between">
 <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Select Muscle Groups for Today</span>
 <button class="text-[10px] font-bold text-amber-300 hover:text-amber-200 underline" onclick="applySuggestedExercisesForSelectedMuscles(true)" type="button">
@@ -1626,8 +1632,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <div class="flex flex-wrap gap-1.5" id="muscle-group-selector">
 <!-- Populated dynamically by JS -->
 </div>
-</div>
-<div class="flex items-center justify-between gap-2 pt-0.5">
+</div><div class="flex items-center justify-between gap-2 pt-0.5">
 <span class="text-xs font-bold text-emerald-400 truncate" id="wlog-active-title">Selected Muscles</span>
 <div class="flex items-center gap-1.5 shrink-0">
 <button class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-[11px] font-bold text-sky-300 transition" onclick="autofillPreviousSessionWeights()" type="button">
@@ -1637,10 +1642,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
               + Exercise
             </button>
 </div>
-</div>
-</div>
-<!-- Rest Timer & Autofill Bar -->
-<div id="mm-rest-bar" class="bg-gray-950/90 border border-gray-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+</div><div class="mm32-card"><h3>My routines</h3><select id="mm32-routines" aria-label="Saved routine"></select><div class="mm32-row"><button class="mm32-btn" onclick="mm32LoadRoutine()">Load</button><button class="mm32-btn" onclick="mm32SaveRoutine()">Save current</button><button class="mm32-btn" onclick="mm32DeleteRoutine()">Delete</button></div><small class="mm32-muted">Routines are stored on this device. Save current under a new name to duplicate.</small></div><button class="mm32-btn" onclick="mm32Discard()">Discard unsaved draft</button></div></details><div class="mm32-layout"><div class="mm32-stack"><div aria-live="off" class="mm32-card" id="workout-log-exercises"></div><div class="mm32-card" id="mm-rest-bar">
 <div class="flex items-center gap-2">
 <span class="text-xs font-extrabold text-white">⏱️ Rest:</span>
 <span class="px-2 py-0.5 rounded-lg bg-gray-900 border border-gray-800 text-xs font-extrabold text-amber-400" id="rest-timer-display">01:30</span>
@@ -1656,13 +1658,9 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <button class="px-2 py-1 rounded-lg bg-gray-900 hover:bg-gray-800 text-[10px] font-bold text-gray-400" onclick="setRestPreset(90)" type="button">90s</button>
 <button class="px-2 py-1 rounded-lg bg-gray-900 hover:bg-gray-800 text-[10px] font-bold text-gray-400" onclick="setRestPreset(120)" type="button">120s</button>
 </div>
-</div>
-<!-- Multi-Set Exercise Rows -->
-<div class="space-y-3" id="workout-log-exercises"></div>
-<!-- Core & Cardio Log Box -->
-<div class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-3">
+<div class="mm32-row"><button class="mm32-btn" onclick="mm32RestAdjust(-15)">−15s</button><button class="mm32-btn" onclick="mm32SkipRest()">Skip</button><button class="mm32-btn" onclick="mm32RestAdjust(15)">+15s</button></div><details class="mm32-edit"><summary>Rest settings</summary><div class="mm32-form"><label>Duration (15–600 sec)<input id="mm32-rest-custom" max="600" min="15" onchange="setRestPreset(this.value)" type="number"/></label><label><input id="mm32-rest-auto" onchange="mm32RestSetting('auto',this.checked)" type="checkbox"/> Auto-start after set</label><label><input id="mm32-rest-sound" onchange="mm32RestSetting('sound',this.checked)" type="checkbox"/> Sound when supported</label><label><input id="mm32-rest-vibration" onchange="mm32RestSetting('vibration',this.checked)" type="checkbox"/> Vibration when supported</label></div></details></div></div><div class="mm32-stack"><section class="mm32-card"><div class="mm32-row"><h3>Session exercises</h3><span class="mm32-spacer"></span><button class="mm32-btn" onclick="mm32AddExercise()">+ Exercise</button></div><div id="mm32-queue"></div></section><div class="mm32-card">
 <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Core &amp; Cardio Session Notes</div>
-<div class="grid grid-cols-2 gap-2.5">
+<div class="mm32-notes">
 <div>
 <label class="block text-[10px] text-gray-400 uppercase mb-1">Core Reps / Hold</label>
 <input class="w-full px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 text-white text-xs" id="wlog-core-summary" placeholder="e.g. 3x15 Leg Raises, 60s Plank" type="text"/>
@@ -1672,38 +1670,14 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <input class="w-full px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 text-white text-xs" id="wlog-cardio-summary" placeholder="e.g. 20m Incline Walk (~160 kcal)" type="text"/>
 </div>
 </div>
-<button class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition" onclick="saveWorkoutSessionLog()" type="button">
-          ✓ Save Day Workout Log
-        </button>
-</div>
-<!-- Saved Workout History for Selected Date -->
-<details class="mm-fold" id="mm-workout-history"><summary>Saved workout history</summary><div class="mm-fold-content"><div class="space-y-2" id="workout-saved-history"></div></div></details>
-<details class="mm-fold" id="mm-workout-analytics"><summary>Training analytics &amp; personal records</summary><div class="mm-fold-content"><section class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-2"><div><span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Progressive Overload</span><h3 class="text-sm font-extrabold text-white">Recent Exercise Progress</h3></div><div class="space-y-2" id="workout-progression-tracker"></div></section><div class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-3" id="workout-pr-analyzer"></div><section class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-3">
+<button class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition" id="mm32-save-bottom" onclick="saveWorkoutSessionLog()" type="button">Finish &amp; save workout</button>
+</div></div></div><details class="mm-fold" id="mm-workout-history"><summary>Saved workout history</summary><div class="mm-fold-content"><div class="space-y-2" id="workout-saved-history"></div></div></details><details class="mm-fold" id="mm-workout-analytics"><summary>Training analytics &amp; personal records</summary><div class="mm-fold-content"><section class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-2"><div><span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Progressive Overload</span><h3 class="text-sm font-extrabold text-white">Recent Exercise Progress</h3></div><div class="space-y-2" id="workout-progression-tracker"></div></section><div class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-3" id="workout-pr-analyzer"></div><section class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-3">
 <div class="flex items-center justify-between gap-2"><div><span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Training Analytics</span><h3 class="text-sm font-extrabold text-white">Total Training Volume</h3></div><select class="bg-gray-950 border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white" id="workout-volume-range" onchange="renderWorkoutInsights()"><option value="day">Day</option><option selected="" value="week">Week</option><option value="month">Month</option></select></div>
 <div class="grid grid-cols-2 gap-2"><div class="bg-gray-950 rounded-xl p-3"><div class="text-[10px] text-gray-400">Total Volume</div><div class="text-lg font-extrabold text-sky-300" id="workout-volume-total">0 kg</div></div><div class="bg-gray-950 rounded-xl p-3"><div class="text-[10px] text-gray-400">Completed Sets</div><div class="text-lg font-extrabold text-emerald-300" id="workout-volume-sets">0</div></div></div>
 <div aria-label="Workout volume bar chart" class="min-h-[150px]" id="workout-volume-chart"></div><p class="text-[10px] text-gray-500">Volume = weight (kg) × reps, using completed sets with valid weight and rep entries. Bodyweight-only sets are excluded.</p>
 <div class="space-y-1" id="workout-muscle-volume"></div>
-</section><section class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-3"><div><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Consistency</span><h3 class="text-sm font-extrabold text-white">Workout Calendar</h3></div><div class="grid grid-cols-7 gap-1 text-center" id="workout-consistency-calendar"></div><p class="text-[10px] text-gray-500">Days with a saved workout are highlighted. Rest days are not treated as missed workouts.</p></section></div></details>
-<!-- Personal Records (PR) & Strength Progress Analyzer -->
+</section><section class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-3"><div><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Consistency</span><h3 class="text-sm font-extrabold text-white">Workout Calendar</h3></div><div class="grid grid-cols-7 gap-1 text-center" id="workout-consistency-calendar"></div><p class="text-[10px] text-gray-500">Days with a saved workout are highlighted. Rest days are not treated as missed workouts.</p></section></div></details><details class="mm-fold" id="mm-workout-ai"><summary>AI weekly fitness review</summary><div class="mm-fold-content"><section class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-3"><div><span class="text-[10px] font-bold uppercase tracking-wider text-violet-400">AI Coach</span><h3 class="text-sm font-extrabold text-white">Weekly Fitness Review</h3></div><p class="text-xs text-gray-400">Get a review of your logged training, volume trends, consistency and possible next steps.</p><button class="w-full py-2.5 rounded-xl bg-violet-500/20 border border-violet-500/40 text-violet-200 text-xs font-bold" id="workout-ai-review-btn" onclick="generateWorkoutWeeklyReview()" type="button">✨ Generate AI Weekly Review</button><div class="text-xs text-gray-300 space-y-2" id="workout-ai-review"></div></section></div></details><dialog class="mm-dialog" id="mm32-summary"><div class="mm32-stack"><h2>Workout complete</h2><p id="mm32-summary-body" style="white-space:pre-line"></p><button class="mm-primary" onclick="mm32Share()">Share workout summary</button><button class="mm-button" onclick="document.getElementById('mm32-summary').close()">Close</button></div></dialog></main>
 
-<!-- Workout Analytics -->
-
-
-<details class="mm-fold" id="mm-workout-ai"><summary>AI weekly fitness review</summary><div class="mm-fold-content"><section class="bg-gray-900 border border-gray-800 rounded-3xl p-4 space-y-3"><div><span class="text-[10px] font-bold uppercase tracking-wider text-violet-400">AI Coach</span><h3 class="text-sm font-extrabold text-white">Weekly Fitness Review</h3></div><p class="text-xs text-gray-400">Get a review of your logged training, volume trends, consistency and possible next steps.</p><button class="w-full py-2.5 rounded-xl bg-violet-500/20 border border-violet-500/40 text-violet-200 text-xs font-bold" id="workout-ai-review-btn" onclick="generateWorkoutWeeklyReview()" type="button">✨ Generate AI Weekly Review</button><div class="text-xs text-gray-300 space-y-2" id="workout-ai-review"></div></section></div></details>
-</main>
-<main class="hidden p-4 space-y-4" id="tab-beats">
-<section aria-label="Music player" class="mm-beats-panel mm-now-playing">
-<div class="mm-now-head"><div><p class="mm-now-kicker">METTLEMAP BEATS</p><h3>Now playing</h3></div><a class="mm-new-choice mm-music-login" href="https://accounts.spotify.com/en/login" id="mm-beats-login" rel="noopener noreferrer" target="_blank">Sign in to Spotify ↗</a></div>
-<div aria-label="Music service" class="mm-beats-grid" role="group"><button aria-pressed="true" class="mm-new-choice" data-mm-platform="spotify" type="button">● Spotify</button><button aria-pressed="false" class="mm-new-choice" data-mm-platform="youtube" type="button">▶ YouTube Music</button></div><div class="mm-now-selection"><h3 id="mm-beats-title">Choose a playlist</h3><p aria-live="polite" class="mm-beats-muted" id="mm-beats-player-note">Select a playlist to open the official player.</p></div>
-<div hidden="" id="mm-beats-embed"></div>
-<div class="mm-now-actions"><a class="mm-new-choice" id="mm-beats-open" rel="noopener noreferrer" target="_blank">Open music app ↗</a><button class="mm-new-choice" id="mm-beats-fav" type="button">♡ Save favourite</button><button class="mm-new-choice" hidden="" id="mm-beats-expand" type="button">Show tracks</button><button class="mm-new-choice" hidden="" id="mm-beats-reload" type="button">Reload player</button><button class="mm-new-choice" id="mm-beats-preview" type="button">Open player</button><button class="mm-new-choice" hidden="" id="mm-beats-dismiss" type="button">Hide player</button><button class="mm-new-choice" id="mm-beats-alt" type="button">Try another Spotify mix</button></div>
-<details class="mm-now-info"><summary>Account &amp; playback information</summary><p class="mm-beats-muted">Sign in on the provider's official website, then return here and reload the player. MettleMap does not receive your login or subscription status. Embedded playback may still be limited or include ads. For reliable Premium or background playback, use the official music app. Embedded providers may receive your IP address and use cookies. Some playlists may contain explicit songs. <a href="https://www.spotify.com/legal/privacy-policy/" rel="noopener noreferrer" target="_blank">Spotify privacy</a> · <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google privacy</a> · <a href="https://developer.spotify.com/documentation/embeds/terms" rel="noopener noreferrer" target="_blank">Spotify widget terms</a>.</p></details>
-</section>
-<section class="mm-beats-panel space-y-3"><h3>Find your rhythm</h3><div aria-label="Playlist categories" class="mm-beats-categories" id="mm-beats-categories" role="group"></div><div class="mm-beats-grid" id="mm-beats-playlists"></div></section>
-<section aria-labelledby="mm-discover-title" class="mm-beats-panel space-y-3"><div class="mm-discover-head"><div><h3 id="mm-discover-title">Discover new playlists</h3><p class="mm-beats-muted" id="mm-discover-note">Fresh discoveries for your selected platform.</p></div><button aria-label="Refresh playlist discoveries" class="mm-new-choice" id="mm-discover-refresh" type="button">↻ Refresh</button></div><p class="mm-beats-muted" id="mm-discover-status" role="status"></p><div class="mm-beats-grid" id="mm-discover-grid"></div><a class="mm-new-choice" id="mm-discover-search" rel="noopener noreferrer" style="display:block;text-align:center" target="_blank">Find more on your music platform ↗</a></section>
-<section class="mm-beats-panel space-y-3"><h3>My favourite playlists</h3><p class="mm-beats-muted">Saved on this device. Add any public Spotify or YouTube Music playlist.</p><div id="mm-beats-favourites"></div><details class="mm-fold" id="mm-add-playlist"><summary>Add your own playlist</summary><div class="mm-fold-content"><label class="mm-beats-muted" for="mm-beats-link">Playlist URL</label><input autocomplete="off" id="mm-beats-link" placeholder="Paste a Spotify or YouTube Music link" type="url"/><label class="mm-beats-muted" for="mm-beats-custom-name">Name (optional)</label><input id="mm-beats-custom-name" maxlength="60" placeholder="My gym mix"/><button class="mm-new-choice" id="mm-beats-add" style="width:100%" type="button">+ Add playlist</button><p class="mm-beats-muted" id="mm-beats-status" role="status"></p></div></details></section>
-<button class="mm-workout-beats" onclick="switchTab('workout');window.scrollTo(0,0)" type="button"><span>← Return to Workout</span></button>
-</main>
 <!-- TAB 4: PROFILE & COACH STATS -->
 <!-- Introduction and in-app user guide -->
 <main class="hidden p-4 space-y-4" id="tab-intro">
@@ -1714,13 +1688,13 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><div class="mm-guide-heading"><span class="mm-guide-icon"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M3 3v18h18M7 15l4-5 4 3 6-7"></path></svg></span><div><h3 class="text-base font-extrabold text-white">Home</h3><p class="text-xs text-gray-400">Your daily progress dashboard.</p></div></div><ol class="mm-guide-steps text-sm text-gray-300"><li>Choose a date using the arrows or calendar to see the corresponding logs.</li><li>Review calories, protein, carbs and fats against your nutrition goals.</li><li>Log glasses of water and mark your protein, workout and sleep habits.</li><li>Review logged meals and activity totals throughout the day.</li></ol><button class="mm-guide-link" onclick="switchTab('dashboard'); window.scrollTo(0,0)" type="button">Open Home <span aria-hidden="true">›</span></button></section>
 <section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><div class="mm-guide-heading"><span class="mm-guide-icon"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"></path><circle cx="12" cy="13" r="4"></circle></svg></span><div><h3 class="text-base font-extrabold text-white">Snap &amp; Log</h3><p class="text-xs text-gray-400">AI-assisted food and nutrition logging.</p></div></div><ol class="mm-guide-steps text-sm text-gray-300"><li>Choose a date and meal slot. Upload food photos or describe your meal with quantities, then tap Analyze.</li><li>Review and correct the estimated calories and macros before saving. You can also enter nutrition manually.</li><li>Use the label mode to look up packaged foods or scan a nutrition label. Adjust the serving multiplier.</li><li>Reuse meal shortcuts, or use the meal history to edit or delete earlier entries.</li></ol><button class="mm-guide-link" onclick="switchTab('log'); window.scrollTo(0,0)" type="button">Open Snap &amp; Log <span aria-hidden="true">›</span></button></section>
 <section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><div class="mm-guide-heading"><span class="mm-guide-icon"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><rect height="17" rx="2" width="14" x="5" y="4"></rect><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"></path></svg></span><div><h3 class="text-base font-extrabold text-white">Meal Plan</h3><p class="text-xs text-gray-400">Personalized Indian meal suggestions.</p></div></div><ol class="mm-guide-steps text-sm text-gray-300"><li>Choose the relevant date in Home, then open Nutrition → Meal Plan and tap Generate Today’s Meal Plan.</li><li>Review the suggested meals, portions and calorie/protein estimates based on your profile and dietary schedule.</li><li>Open a meal’s recipe for ingredients, preparation steps and a YouTube recipe search link.</li><li>Your plan is saved on this device for the selected date. Regenerate only if you want a different plan.</li></ol><button class="mm-guide-link" onclick="switchTab('plan'); window.scrollTo(0,0)" type="button">Open Meal Plan <span aria-hidden="true">›</span></button></section>
-<section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><div class="mm-guide-heading"><span class="mm-guide-icon"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M6 6v12M3 9v6M18 6v12M21 9v6M6 12h12"></path></svg></span><div><h3 class="text-base font-extrabold text-white">Workout</h3><p class="text-xs text-gray-400">Build strength and track consistency.</p></div></div><ol class="mm-guide-steps text-sm text-gray-300"><li>Choose a date and select muscle groups or follow the suggested split.</li><li>Use the preset exercises or add your own from the exercise library. Record weights, reps and sets; use Last Session to autofill previous weights.</li><li>Use the rest timer between sets, add core/cardio notes and save your workout log.</li><li>Review exercise progress, personal records, training volume and the consistency calendar. Generate an AI weekly fitness review when needed.</li></ol><button class="mm-guide-link" onclick="switchTab('workout'); window.scrollTo(0,0)" type="button">Open Workout <span aria-hidden="true">›</span></button></section>
+<section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><div class="mm-guide-heading"><span class="mm-guide-icon"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M6 6v12M3 9v6M18 6v12M21 9v6M6 12h12"></path></svg></span><div><h3 class="text-base font-extrabold text-white">Workout</h3><p class="text-xs text-gray-400">Build strength and track consistency.</p></div></div><ol class="mm-guide-steps text-sm text-gray-300"><li>Choose a date and select muscle groups or follow the suggested split.</li><li>Use the preset exercises or add your own from the exercise library. Record weights, reps and sets; use Last Session to autofill previous weights.</li><li>Start or resume a workout, mark completed sets, use the recovery timer, add notes and finish to save your session.</li><li>Review exercise progress, personal records, training volume and the consistency calendar. Generate an AI weekly fitness review when needed.</li></ol><button class="mm-guide-link" onclick="switchTab('workout'); window.scrollTo(0,0)" type="button">Open Workout <span aria-hidden="true">›</span></button></section>
 <section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><div class="mm-guide-heading"><span class="mm-guide-icon"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M20.8 5.8a5.5 5.5 0 0 0-7.8 0L12 7l-1-1.2a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.4a5.5 5.5 0 0 0 0-7.8z"></path><path d="M5 12h4l2-3 2 6 2-3h4"></path></svg></span><div><h3 class="text-base font-extrabold text-white">Activity &amp; health</h3><p class="text-xs text-gray-400">Bring your activity into the tracker.</p></div></div><ol class="mm-guide-steps text-sm text-gray-300"><li>Open the activity sync option in Home or Profile.</li><li>Upload a fitness-app screenshot for AI extraction, or manually enter steps, active calories and workout details.</li><li>Check the values and save them. This is screenshot/manual import, not continuous wearable sync.</li></ol><button class="mm-guide-link" onclick="switchTab('dashboard'); window.scrollTo(0,0)" type="button">Open activity tracker <span aria-hidden="true">›</span></button></section>
 <section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><div class="mm-guide-heading"><span class="mm-guide-icon"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2z"></path></svg></span><div><h3 class="text-base font-extrabold text-white">Profile &amp; preferences</h3><p class="text-xs text-gray-400">Personalize goals and app appearance.</p></div></div><ol class="mm-guide-steps text-sm text-gray-300"><li>Edit your stats and weekly diet schedule to update calorie and protein targets.</li><li>Log weight and optional waist measurements for the selected date and review your check-in history.</li><li>Choose Light, Dark or Auto theme and Auto, Haptic, Sound or Off for button feedback. Vibration availability depends on your browser; silent mode cannot be detected.</li></ol><button class="mm-guide-link" onclick="switchTab('profile'); window.scrollTo(0,0)" type="button">Open Profile <span aria-hidden="true">›</span></button></section>
 <section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><div class="mm-guide-heading"><span class="mm-guide-icon"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M7 18a5 5 0 1 1 1-9.9 6 6 0 0 1 11 2.9 3.5 3.5 0 0 1-1 7zM12 11v6m-3-3 3 3 3-3"></path></svg></span><div><h3 class="text-base font-extrabold text-white">Backup &amp; sharing</h3><p class="text-xs text-gray-400">Manage your app data.</p></div></div><ol class="mm-guide-steps text-sm text-gray-300"><li>In Profile, use Google account sign-in and Sync Drive Now to back up supported logs and settings, where configured.</li><li>Use Download JSON Backup to keep a separate copy of your data.</li><li>Copy the shareable app link to introduce friends and family to MettleMap.</li></ol><button class="mm-guide-link" onclick="switchTab('profile'); window.scrollTo(0,0)" type="button">Open backup settings <span aria-hidden="true">›</span></button></section>
 <section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><div class="mm-guide-heading"><span class="mm-guide-icon"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><rect height="20" rx="2" width="12" x="6" y="2"></rect><path d="M11 18h2M12 6v8M8 10h8"></path></svg></span><div><h3 class="text-base font-extrabold text-white">Add MettleMap to your home screen</h3><p class="text-xs text-gray-400">Quick access without searching for the website.</p></div></div><p class="text-sm text-gray-300 mt-3">Follow the built-in shortcut guide for your device.</p><div class="grid grid-cols-2 gap-2 mt-3"><button class="mm-guide-link" onclick="toggleAndroidGuide(true)" type="button">Android <span aria-hidden="true">›</span></button><button class="mm-guide-link" onclick="toggleIosGuide(true)" type="button">iPhone <span aria-hidden="true">›</span></button></div></section>
 <section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><div class="mm-guide-heading"><span class="mm-guide-icon"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"></path></svg></span><div><h3 class="text-base font-extrabold text-white">A note on AI &amp; fitness</h3></div></div><p class="text-sm text-gray-400 mt-3 leading-relaxed">AI nutrition estimates, recipes and fitness suggestions are guidance, not precise measurements or medical advice. Check ingredients, portions and exercise suitability yourself. AI features require a working internet connection and service availability.</p></section>
-<section class="mm-guide-card bg-gray-900 border border-gray-800 rounded-3xl p-4"><h3 class="text-base font-extrabold text-white">MettleMap Beats</h3><p class="text-sm text-gray-400">Select a gym playlist to load its official player at the top of Beats. Explore YouTube Music, embed eligible public YouTube playlists and save your favourite playlist links. Sign in on the music provider’s site for account access; embedded playback may remain limited.</p><button class="mm-guide-link" onclick="switchTab('beats');window.scrollTo(0,0)" type="button">Open Beats <span aria-hidden="true">›</span></button></section><footer aria-label="Developer credit" class="app-footer mm-credit border-t border-gray-800"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"></path></svg><p class="text-xs text-gray-400">Developed by</p><p class="text-sm font-extrabold text-white">CtrlAltCreate <span class="mm-credit-accent">Powered by AI</span></p></footer>
+<footer aria-label="Developer credit" class="app-footer mm-credit border-t border-gray-800"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"></path></svg><p class="text-xs text-gray-400">Developed by</p><p class="text-sm font-extrabold text-white">CtrlAltCreate <span class="mm-credit-accent">Powered by AI</span></p></footer>
 </main>
 <main class="hidden p-4 space-y-4" id="tab-profile">
 
@@ -1878,7 +1852,8 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <button class="text-rose-400 hover:text-rose-300 font-semibold" onclick="confirmResetApp()">Reset Profile</button>
 </div>
 </div></div></details>
-<button class="mm-workout-beats" id="mm-release-profile" onclick="mmShowReleaseHistory()" type="button"><span>What's New &amp; Changelog</span><span class="mm-release-profile-version" id="mm-release-profile-version">v3.1</span><span aria-hidden="true">›</span></button>
+<button class="mm-workout-beats" id="mm-welcome-profile" onclick="mmShowWelcomeGuide()" type="button"><span>Welcome &amp; Home Screen Guide</span><span aria-hidden="true">›</span></button>
+<button class="mm-workout-beats" id="mm-release-profile" onclick="mmShowReleaseHistory()" type="button"><span>What's New &amp; Changelog</span><span class="mm-release-profile-version" id="mm-release-profile-version">v3.2</span><span aria-hidden="true">›</span></button>
 <button class="mm-workout-beats" onclick="switchTab('intro');window.scrollTo(0,0)" type="button"><span>About MettleMap &amp; User Guide</span><span aria-hidden="true">›</span></button><footer aria-label="Developer credit" class="app-footer mm-credit border-t border-gray-800"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"></path></svg><p class="text-xs text-gray-400">Developed by</p><p class="text-sm font-extrabold text-white">CtrlAltCreate <span class="mm-credit-accent">Powered by AI</span></p></footer>
 </main>
 <!-- Google Health / Activity Sync Modal -->
@@ -1938,7 +1913,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <button aria-current="page" aria-label="Home" class="nav-btn flex flex-col items-center gap-1 py-1 text-emerald-400" id="nav-dashboard" onclick="switchTab('dashboard');window.scrollTo(0,0)" type="button"><svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="m3 10 9-7 9 7v10H5V10m4 10v-7h6v7"></path></svg><span class="text-[10px] font-bold">Home</span></button>
 <button aria-label="Nutrition" class="nav-btn flex flex-col items-center gap-1 py-1 text-gray-500" id="nav-nutrition" onclick="switchTab('nutrition');window.scrollTo(0,0)" type="button"><svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M4 3v8a4 4 0 0 0 8 0V3M8 3v18M20 3c-4 3-4 8-4 11h4m0-11v18"></path></svg><span class="text-[10px] font-bold">Nutrition</span></button>
 <button aria-label="Workout" class="nav-btn flex flex-col items-center gap-1 py-1 text-gray-500" id="nav-workout" onclick="switchTab('workout');window.scrollTo(0,0)" type="button"><svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M6 5v14M3 8v8M18 5v14M21 8v8M6 12h12"></path></svg><span class="text-[10px] font-bold">Workout</span></button>
-<button aria-label="Beats" class="nav-btn flex flex-col items-center gap-1 py-1 text-gray-500" id="nav-beats" onclick="switchTab('beats');window.scrollTo(0,0)" type="button"><svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v7H5a2 2 0 0 1-2-2zm18 0h-4v7h2a2 2 0 0 0 2-2z"></path></svg><span class="text-[10px] font-bold">Beats</span></button>
+
 <button aria-label="Profile" class="nav-btn flex flex-col items-center gap-1 py-1 text-gray-500" id="nav-profile" onclick="switchTab('profile');window.scrollTo(0,0)" type="button"><svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2z"></path></svg><span class="text-[10px] font-bold">Profile</span></button>
 </div>
 </nav>
@@ -1978,57 +1953,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 })();
 
 </script>
-<script id="mm-beats-runtime">
-(()=>{const $=id=>document.getElementById(id),catalog=[
-{id:'37i9dQZF1DX76Wlfdnj7AP',name:'Beast Mode',category:'Strength',detail:'High-energy lifting',icon:'⚡',color:'#176d49',query:'beast mode gym workout playlist'},
-{id:'50PTzTE1huzNFNQSAPwVf7',name:'Workout - Beast Mode (Proximity)',category:'Strength',detail:'High-energy electronic workout',icon:'⚡',color:'#176d49',query:'electronic beast mode workout playlist'},
-{id:'37i9dQZF1DWUVpAXiEPK8P',name:'Power Workout',category:'Strength',detail:'Workout energy',icon:'♫',color:'#8b3c30',query:'power workout hip hop gym playlist'},
-{id:'5O1flTcWMmR6GqH4S5s4Hv',name:'Bollywood Workout Playlist',category:'Desi',detail:'Hindi gym hits',icon:'♪',color:'#a34b19',query:'Bollywood Punjabi gym workout playlist'},
-{id:'7EKlzWWtJPsgxoGZRSo4WV',name:'Upbeat cardio workout playlist',category:'Cardio',detail:'Cardio & running',icon:'⚡',color:'#176c88',query:'upbeat cardio running workout playlist'},
-{id:'6gM109fGbzurLncnPx45Cq',name:'Gym Phonk',category:'Phonk',detail:'Heavy bass',icon:'♫',color:'#6633a1',query:'gym phonk workout playlist'},
-{id:'37i9dQZF1DWYNSm3Z3MxiM',name:'Classic Rock Workout',category:'Rock',detail:'Rock for training',icon:'♪',color:'#37465c',query:'classic rock workout playlist'},
-{id:'37i9dQZF1DX9s3cYAeKW5d',name:'Hip-Hop Workout Mix',category:'Strength',detail:'Hip-hop training mix',icon:'♫',color:'#215670',query:'hip hop workout gym playlist'},
-{id:'36pf5sXBTmMtA4QlLIbPyJ',name:'EDM Workout',category:'EDM',detail:'Electronic gym hits',icon:'⚡',color:'#354b9b',query:'EDM gym workout playlist'},
-{id:'37i9dQZF1DX7FiQUm1UvSn',name:'Stretching',category:'Recovery',detail:'Cooldown & stretching',icon:'♪',color:'#236d65',query:'cool down stretching yoga workout music playlist'}];
-function load(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
-let platform=load('mm-beats-platform-v1','spotify')==='youtube'?'youtube':'spotify',category='All',selected=null,favs=load('mm-beats-favourites-v1',[]);if(!Array.isArray(favs))favs=[];
-function parseLink(value){try{const u=new URL(value);if(u.protocol!=='https:')return null;if(u.hostname==='open.spotify.com'){const m=u.pathname.match(/^\/(?:intl-[a-z-]+\/)?(?:embed\/)?playlist\/([a-zA-Z0-9]{22})\/?$/);if(m)return {platform:'spotify',id:m[1],url:'https://open.spotify.com/playlist/'+m[1]}}if(['music.youtube.com','www.youtube.com','youtube.com'].includes(u.hostname)&&u.pathname==='/playlist'){const id=u.searchParams.get('list');if(id&&/^[a-zA-Z0-9_-]{10,150}$/.test(id))return {platform:'youtube',id,url:'https://music.youtube.com/playlist?list='+encodeURIComponent(id)}}}catch{}return null}
-favs=favs.filter(x=>x&&typeof x.name==='string'&&parseLink(x.url)).map(x=>({...parseLink(x.url),name:x.name.slice(0,60)})).slice(0,50);
-const key=x=>x?.platform+':'+x?.id,make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e},notify=t=>$('mm-beats-status').textContent=t;
-const ytMixes={'37i9dQZF1DX76Wlfdnj7AP':{id:'59kgYi_xsNc',name:'No Limits · Workout Mix'},'5O1flTcWMmR6GqH4S5s4Hv':{id:'UQJ4eAD6cN4',name:'Bollywood Workout Hits · Sony Music India'}};
-function getItem(m){if(platform==='spotify')return {...m,platform:'spotify',url:'https://open.spotify.com/playlist/'+m.id};const clip=ytMixes[m.id];return clip?{...m,...clip,platform:'youtube',kind:'video',url:'https://www.youtube.com/watch?v='+clip.id}:{...m,platform:'youtube',id:'search:'+m.id,kind:'search',url:'https://music.youtube.com/search?q='+encodeURIComponent(m.query)}}
-function renderCategories(){const el=$('mm-beats-categories');el.replaceChildren();for(const c of ['All','Strength','Cardio','Desi','Phonk','Rock','EDM','Recovery']){const b=make('button',c,'mm-new-choice');b.type='button';b.setAttribute('aria-pressed',String(category===c));b.onclick=()=>{category=c;renderCategories();renderCards()};el.append(b)}}
-function renderCards(){renderDiscover();const el=$('mm-beats-playlists');el.replaceChildren();for(const m of catalog.filter(m=>category==='All'||m.category===category)){const item=getItem(m),b=make('button','','mm-new-choice mm-playlist');b.type='button';b.setAttribute('aria-pressed',String(key(selected)===key(item)));const ico=make('span',m.icon,'mm-playlist-icon');ico.style.background=m.color;ico.setAttribute('aria-hidden','true');const text=make('span',platform==='youtube'?(item.kind==='video'?item.name:m.name+' · Discover'):m.name);text.append(make('small',platform==='youtube'?(item.kind==='video'?'YouTube workout mix':m.category+' · Discover playlists'):m.detail));b.append(ico,text);b.onclick=()=>{playerEnabled=true;select(item)};el.append(b)}}
-function renderPlatform(){document.querySelectorAll('[data-mm-platform]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mmPlatform===platform)))}
-let playerEnabled=false;
-function stop(){const el=$('mm-beats-embed');el.replaceChildren();el.hidden=true;el.classList.remove('mm-expanded');$('mm-beats-expand').hidden=true;$('mm-beats-expand').textContent='Show tracks';$('mm-beats-reload').hidden=true;$('mm-beats-dismiss').hidden=true;$('mm-beats-preview').hidden=!canEmbed(selected);}
-function canEmbed(item){return !!(item&&(item.platform==='spotify'&&parseLink(item.url)||item.platform==='youtube'&&(item.kind==='video'&&/^[A-Za-z0-9_-]{11}$/.test(item.id)||parseLink(item.url))))}
-function select(item){if(key(selected)!==key(item))stop();selected=item;platform=item.platform;save('mm-beats-platform-v1',platform);renderPlatform();renderCards();$('mm-beats-title').textContent=item.name;$('mm-beats-open').href=item.url;$('mm-beats-open').textContent=item.platform==='spotify'?'Open Spotify ↗':item.kind==='video'?'Open YouTube ↗':'Open YouTube Music ↗';$('mm-beats-login').href=item.platform==='spotify'?'https://accounts.spotify.com/en/login':'https://music.youtube.com/';$('mm-beats-login').textContent=item.platform==='spotify'?'Sign in to Spotify ↗':'Sign in via YT Music ↗';$('mm-beats-player-note').textContent=canEmbed(item)?'Choose a playlist or tap Open player to load its official embed.':'Discovery mix: open YouTube Music, or save a public playlist link below to play it here.';$('mm-beats-preview').hidden=!canEmbed(item)||!!$('mm-beats-embed').querySelector('iframe');$('mm-beats-alt').hidden=item.platform!=='spotify';updateFav();if(playerEnabled&&canEmbed(item))loadPlayer();}
-function updateFav(){const b=$('mm-beats-fav');const valid=selected&&parseLink(selected.url);b.hidden=!valid;b.textContent=favs.some(x=>key(x)===key(selected))?'♥ Remove favourite':'♡ Save favourite'}
-function renderFavs(){const el=$('mm-beats-favourites');el.replaceChildren();if(!favs.length)el.append(make('p','No favourites saved yet.','mm-beats-muted'));for(const x of favs){const row=make('div','','mm-beats-saved-row'),b=make('button',x.name+' · '+(x.platform==='spotify'?'Spotify':'YT Music'),'mm-new-choice'),del=make('button','Remove','mm-new-choice');b.type=del.type='button';b.onclick=()=>{playerEnabled=true;select(x)};del.onclick=()=>{favs=favs.filter(y=>key(y)!==key(x));save('mm-beats-favourites-v1',favs);renderFavs();updateFav()};row.append(b,del);el.append(row)}}
-function add(x){if(favs.length>=50&&!favs.some(y=>key(y)===key(x))){notify('Maximum 50 saved playlists. Remove one first.');return}if(!favs.some(y=>key(y)===key(x)))favs.push(x);save('mm-beats-favourites-v1',favs);renderFavs();updateFav();notify('Playlist saved on this device.')}
-function loadPlayer(){if(!canEmbed(selected))return;const el=$('mm-beats-embed');if(el.querySelector('iframe'))return;const frame=document.createElement('iframe');const sp=selected.platform==='spotify';frame.src=sp?'https://open.spotify.com/embed/playlist/'+selected.id+'?utm_source=generator':selected.kind==='video'?'https://www.youtube.com/embed/'+selected.id:'https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(selected.id);frame.title=(sp?'Spotify':'YouTube')+' player: '+selected.name;frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';frame.setAttribute('allowfullscreen','');frame.referrerPolicy='strict-origin-when-cross-origin';el.dataset.platform=selected.platform;el.append(frame);el.hidden=false;$('mm-beats-expand').hidden=!sp;$('mm-beats-reload').hidden=false;$('mm-beats-dismiss').hidden=false;$('mm-beats-preview').hidden=true;$('mm-beats-player-note').textContent=(sp?'Spotify':'YouTube')+' official player. If it shows an error, retry, choose another playlist, or open the music app.';}
-$('mm-beats-reload').onclick=()=>{stop();playerEnabled=true;loadPlayer()};$('mm-beats-preview').onclick=()=>{playerEnabled=true;loadPlayer()};$('mm-beats-dismiss').onclick=()=>{stop();playerEnabled=false;$('mm-beats-player-note').textContent='Player closed. Choose a playlist or open the player again.';};$('mm-beats-alt').onclick=()=>{const alt=catalog.find(m=>m.id===(selected?.id==='50PTzTE1huzNFNQSAPwVf7'?'37i9dQZF1DX76Wlfdnj7AP':'50PTzTE1huzNFNQSAPwVf7'));if(!alt)return;platform='spotify';playerEnabled=true;select(getItem(alt));};$('mm-beats-expand').onclick=()=>{const open=$('mm-beats-embed').classList.toggle('mm-expanded');$('mm-beats-expand').textContent=open?'Compact player':'Show tracks'};
-// Load only when Beats is opened or a playlist is explicitly selected; do not start audio automatically.
-const beatsTab=$('tab-beats');new MutationObserver(()=>{if(beatsTab.classList.contains('hidden')){if(selected?.platform==='youtube'){stop();playerEnabled=false;}}else{refreshDiscover(false)}}).observe(beatsTab,{attributes:true,attributeFilter:['class']});
-$('mm-beats-fav').onclick=()=>{if(!selected)return;const x=parseLink(selected.url);if(!x)return;if(favs.some(y=>key(y)===key(x))){favs=favs.filter(y=>key(y)!==key(x));save('mm-beats-favourites-v1',favs);renderFavs();updateFav()}else add({...x,name:selected.name})};
-$('mm-beats-add').onclick=()=>{const x=parseLink($('mm-beats-link').value.trim());if(!x){notify('Enter a valid public Spotify or YouTube Music playlist URL.');return}add({...x,name:$('mm-beats-custom-name').value.trim().slice(0,60)||'My '+(x.platform==='spotify'?'Spotify':'YouTube Music')+' playlist'});$('mm-beats-link').value='';$('mm-beats-custom-name').value=''};
 
-// Optional separate discovery service. Deploy the companion Worker with this name first.
-// Change this URL if your Worker is deployed under a different account/name.
-const DISCOVERY_ENDPOINT='https://mettlemap-playlists.prathamesh-gandhe.workers.dev/catalog';
-const DISCOVERY_CACHE='mm-beats-discovery-v1',DAY_MS=86400000;
-let discover=load(DISCOVERY_CACHE,null),discoverBusy=false,discoverError='',discoverLastAttempt=0;
-const discoverCategories=['Strength','Cardio','Desi','Phonk','Rock','EDM','Recovery'];
-function safeDiscover(x,p){if(!x||typeof x.name!=='string'||!discoverCategories.includes(x.category)||typeof x.id!=='string')return null;const url=p==='spotify'?'https://open.spotify.com/playlist/'+x.id:'https://music.youtube.com/playlist?list='+encodeURIComponent(x.id);const clean=parseLink(url);if(!clean||clean.id!==x.id)return null;return {...clean,name:x.name.slice(0,150),category:x.category,detail:typeof x.detail==='string'?x.detail.slice(0,120):'',publishedAt:typeof x.publishedAt==='string'?x.publishedAt:null}}
-function cleanCatalog(raw){if(!raw||typeof raw!=='object')throw Error('Invalid catalogue');const out={};for(const p of ['spotify','youtube']){const group=raw[p];if(!group||!Array.isArray(group.items)||!Number.isFinite(Date.parse(group.updatedAt)))continue;const seen=new Set();out[p]={updatedAt:group.updatedAt,items:group.items.map(x=>safeDiscover(x,p)).filter(x=>x&&!seen.has(x.id)&&seen.add(x.id)).slice(0,70)}}return out}
-function renderDiscover(){const el=$('mm-discover-grid');if(!el)return;el.replaceChildren();const isYT=platform==='youtube';$('mm-discover-note').textContent=isYT?'Recently created public YouTube playlists, where available.':'Fresh Spotify search discoveries; creation dates are not available.';const q=category==='All'?'gym workout playlist':({Strength:'strength gym workout playlist',Cardio:'cardio running workout playlist',Desi:'Bollywood Punjabi gym workout playlist',Phonk:'gym phonk workout playlist',Rock:'rock gym workout playlist',EDM:'EDM workout playlist',Recovery:'stretching cooldown music playlist'}[category]||'gym workout playlist');$('mm-discover-search').href=isYT?'https://music.youtube.com/search?q='+encodeURIComponent(q):'https://open.spotify.com/search/'+encodeURIComponent(q);const group=discover?.[platform];const existing=new Set(catalog.map(m=>key(getItem(m))));const items=(group?.items||[]).map(x=>safeDiscover(x,platform)).filter(x=>x&&!existing.has(key(x))&&(category==='All'||x.category===category)).slice(0,12);const status=$('mm-discover-status');status.textContent=discoverBusy?'Checking for playlists…':group?('Catalogue checked '+new Date(group.updatedAt).toLocaleString()+'.'+(Date.now()-Date.parse(group.updatedAt)>DAY_MS*2?' Showing saved results; catalogue may be out of date.':'')+(discoverError?' '+discoverError:'')+(!items.length?' No additional matches in this category.':'')):(discoverError||'Live discovery is not connected yet. Browse the platform or use the curated playlists above.');$('mm-discover-refresh').disabled=discoverBusy;for(const item of items){const b=make('button','','mm-new-choice mm-playlist');b.type='button';b.setAttribute('aria-pressed',String(key(selected)===key(item)));const ico=make('span','♫','mm-playlist-icon');ico.style.background=isYT?'#a82d3f':'#176d49';ico.setAttribute('aria-hidden','true');const txt=make('span',item.name);const date=isYT&&item.publishedAt&&Number.isFinite(Date.parse(item.publishedAt))?' · '+new Date(item.publishedAt).toLocaleDateString():'';txt.append(make('small',item.category+date));b.append(ico,txt);b.onclick=()=>{playerEnabled=true;select(item);$('mm-beats-title').scrollIntoView({block:'center',behavior:'smooth'})};el.append(b)}}
-async function refreshDiscover(force){if(discoverBusy)return;const checked=Number(load('mm-beats-discovery-checked-v1',0));if(!force&&((checked&&Date.now()-checked<DAY_MS)||Date.now()-discoverLastAttempt<300000)){renderDiscover();return}discoverLastAttempt=Date.now();discoverBusy=true;discoverError='';renderDiscover();const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),10000);try{const r=await fetch(DISCOVERY_ENDPOINT,{signal:abort.signal,credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('service');const data=await r.json();const next=cleanCatalog(data);if(!Object.keys(next).length)throw Error('no catalogue');discover={...(discover||{}),...next};save(DISCOVERY_CACHE,discover);save('mm-beats-discovery-checked-v1',Date.now());if(!next[platform])discoverError='Live discovery for this platform is not connected yet.';}catch{discoverError='Live discovery unavailable. Curated playlists and platform search still work.'}finally{clearTimeout(timer);discoverBusy=false;renderDiscover()}}
-$('mm-discover-refresh').onclick=()=>refreshDiscover(true);
-
-document.querySelectorAll('[data-mm-platform]').forEach(b=>b.onclick=()=>{if(platform===b.dataset.mmPlatform)return;platform=b.dataset.mmPlatform;category='All';playerEnabled=false;renderCategories();select(getItem(catalog[0]))});renderCategories();renderFavs();select(getItem(catalog[0]));
-})();
-</script>
 <script id="mm-exercise-runtime">
 (()=>{
 const mediaRoot='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
@@ -2771,6 +2696,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
             }
           });
 
+          if (typeof auth.authStateReady === 'function') await auth.authStateReady();
           if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             await signInWithCustomToken(auth, __initial_auth_token);
           } else if (!auth.currentUser) {
@@ -2815,10 +2741,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
     function loadUserProfileFromFallback() {
       try {
         let raw = null;
-        if (window.name && window.name.startsWith('FITCOACH:')) {
-          raw = window.name.slice(9);
-        } else if (window.localStorage && window.localStorage.getItem('fitcoach_ai_state_v1')) {
+        if (window.localStorage && window.localStorage.getItem('fitcoach_ai_state_v1')) {
           raw = window.localStorage.getItem('fitcoach_ai_state_v1');
+        } else if (window.name && window.name.startsWith('FITCOACH:')) {
+          raw = window.name.slice(9);
         }
         const saved = raw ? JSON.parse(raw) : null;
         if (saved && saved.profile) {
@@ -2854,10 +2780,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
           includeActiveBurnInBudget,
           customGeminiApiKey
         });
-        window.name = 'FITCOACH:' + payload;
-        if (window.localStorage) {
-          window.localStorage.setItem('fitcoach_ai_state_v1', payload);
-        }
+        try { window.localStorage.setItem('fitcoach_ai_state_v1', payload); if(window.name.startsWith('FITCOACH:'))window.name=''; } catch(e) { window.name='FITCOACH:'+payload; }
       } catch (e) {}
     }
 
@@ -3156,6 +3079,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
         return;
       }
 
+      const mmNewSetup = document.getElementById('cancel-edit-btn').classList.contains('hidden');
       const metrics = calculateMetrics({ age, gender, height, weight, bodyFat, goal, activity, ...readRoutineProfile() });
       userProfile = {
         mmHydrationPrefs: userProfile?.mmHydrationPrefs || {target:2000,glass:250},
@@ -3191,6 +3115,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
       }
       persistFallbackState();
       showToast(`Welcome ${name}! Targets updated.`, 'success');
+      if(mmNewSetup) mmQueueWelcome();
       enterMainApp();
     });
 
@@ -3271,12 +3196,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
       if (eatbackBox) eatbackBox.checked = includeActiveBurnInBudget;
       updateGoogleAccountUI();
       updateGeminiKeyBadge();
+      mm32RestorePending();
+      const mm32Tab = mm32RestoreView();
       loadDraftForWorkoutDay();
       renderProfileTab();
       renderDashboard();
       renderShortcutsList();
       updatePlanHeader();
       renderWorkoutLogTab();
+      switchTab(mm32Tab);
       mmScheduleReleaseNotes();
     }
 
@@ -3429,7 +3357,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
       document.getElementById('mm-nutrition-log').setAttribute('aria-pressed',String(tabName==='log'));
       document.getElementById('mm-nutrition-plan').setAttribute('aria-pressed',String(tabName==='plan'));
       if(tabName !== 'workout') window.mmStopExerciseMedia?.();
-      ['intro', 'dashboard', 'log', 'plan', 'workout', 'beats', 'profile', 'nutrition'].forEach(t => {
+      ['intro', 'dashboard', 'log', 'plan', 'workout', 'profile', 'nutrition'].forEach(t => {
         const mainEl = document.getElementById(`tab-${t}`);
         if (mainEl) mainEl.classList.add('hidden');
         const navBtn = document.getElementById(`nav-${t}`);
@@ -4111,7 +4039,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
           sets: rawEx.sets.map(s => ({
             weightKg: String(s.weightKg ?? ''),
             reps: String(s.reps ?? ''),
-            logged: s.logged === true
+            logged: s.logged === true, kind: s.kind === 'warmup' ? 'warmup' : 'working', rpe: String(s.rpe ?? '')
           }))
         };
       }
@@ -5643,8 +5571,9 @@ For each slot return one primary meal and exactly two DISTINCT interchangeable a
           if (!cleanName) return;
           const key = cleanName.toLowerCase();
 
-          const setWeights = ex.sets.map(s => parseFloat(String(s.weightKg || '').replace(/[^0-9.]/g, ''))).filter(n => !isNaN(n) && n > 0);
-          const setReps = ex.sets.map(s => parseFloat(String(s.reps || '').replace(/[^0-9.]/g, ''))).filter(n => !isNaN(n) && n > 0);
+          const workingSets = ex.sets.filter(s=>mm32Valid(s)&&s.kind!=='warmup');
+          const setWeights = workingSets.map(s => parseFloat(String(s.weightKg || '').replace(/[^0-9.]/g, ''))).filter(n => !isNaN(n) && n > 0);
+          const setReps = workingSets.map(s => parseFloat(String(s.reps || '').replace(/[^0-9.]/g, ''))).filter(n => !isNaN(n) && n > 0);
 
           const maxW = setWeights.length ? Math.max(...setWeights) : 0;
           const maxR = setReps.length ? Math.max(...setReps) : 0;
@@ -5658,7 +5587,7 @@ For each slot return one primary meal and exactly two DISTINCT interchangeable a
             }
           });
           vol = Math.round(vol);
-          const est1RM = computeEstimated1RM(maxW, maxR);
+          const est1RM = Math.max(0,...workingSets.map(s=>computeEstimated1RM(Number(s.weightKg),Number(s.reps))));
 
           if (maxW <= 0 && maxR <= 0 && vol <= 0) return;
 
@@ -5791,7 +5720,7 @@ For each slot return one primary meal and exactly two DISTINCT interchangeable a
     function getWorkoutSetVolume(ex) {
       let total = 0, sets = 0;
       normalizeExerciseRow(ex).sets.forEach(st => {
-        if (st.logged === false) return;
+        if (!mm32Valid(st)) return;
         const w = parseFloat(String(st.weightKg || '').replace(/[^0-9.]/g,''));
         const r = parseFloat(String(st.reps || '').replace(/[^0-9.]/g,''));
         if (w > 0 && r > 0) { total += w*r; sets++; }
@@ -5834,7 +5763,7 @@ For each slot return one primary meal and exactly two DISTINCT interchangeable a
         const byExercise={};
         Object.keys(workoutLogsByDate||{}).sort().forEach(date=>(workoutLogsByDate[date].exercises||[]).forEach(ex=>{
           const name=(ex.name||'Exercise').trim(), key=name.toLowerCase();
-          const sets=normalizeExerciseRow(ex).sets.filter(st=>st.weightKg!==''&&st.reps!==''&&st.logged!==false).map(st=>({w:parseFloat(String(st.weightKg).replace(/[^0-9.]/g,'')),r:parseFloat(String(st.reps).replace(/[^0-9.]/g,''))})).filter(x=>x.w>0&&x.r>0);
+          const sets=normalizeExerciseRow(ex).sets.filter(st=>mm32Valid(st)&&st.weightKg!==''&&st.kind!=='warmup').map(st=>({w:parseFloat(String(st.weightKg).replace(/[^0-9.]/g,'')),r:parseFloat(String(st.reps).replace(/[^0-9.]/g,''))})).filter(x=>x.w>0&&x.r>0);
           if(!sets.length)return;
           const volume=sets.reduce((a,x)=>a+x.w*x.r,0), bestWeight=Math.max(...sets.map(x=>x.w));
           (byExercise[key] ||= {name,sessions:[]}).sessions.push({date,volume,bestWeight});
@@ -5910,55 +5839,7 @@ For each slot return one primary meal and exactly two DISTINCT interchangeable a
 
       updateRestTimerUI();
 
-      if (!draftWorkoutRows || draftWorkoutRows.length === 0) {
-        loadDraftForWorkoutDay();
-      }
-
-      listEl.innerHTML = draftWorkoutRows.map((rawRow, exIdx) => {
-        const row = normalizeExerciseRow(rawRow);
-        draftWorkoutRows[exIdx] = row;
-
-        const setsHtml = row.sets.map((s, setIdx) => `
-          <div class="grid grid-cols-12 gap-2 items-center bg-gray-950 border border-gray-800/90 rounded-xl px-2.5 py-2">
-            <span class="col-span-2 text-[11px] font-extrabold text-gray-400">Set ${setIdx + 1}</span>
-            <input type="text" value="${escapeHtml(s.weightKg)}" oninput="updateWorkoutSetField(${exIdx}, ${setIdx}, 'weightKg', this.value)" placeholder="kg" class="col-span-4 bg-gray-900 border border-gray-800 rounded-lg px-2 py-1.5 text-xs font-extrabold text-white focus:border-emerald-500 focus:outline-none" />
-            <input type="text" value="${escapeHtml(s.reps)}" oninput="updateWorkoutSetField(${exIdx}, ${setIdx}, 'reps', this.value)" placeholder="reps" class="col-span-4 bg-gray-900 border border-gray-800 rounded-lg px-2 py-1.5 text-xs font-extrabold text-emerald-400 focus:border-emerald-500 focus:outline-none" />
-            <button type="button" onclick="markWorkoutSetLogged(${exIdx}, ${setIdx})" title="Log set and start rest" class="col-span-1 py-1.5 rounded-lg ${s.logged ? 'bg-emerald-500/20 text-emerald-300' : 'bg-gray-900 text-emerald-400'} text-xs">✓</button>
-            <button type="button" onclick="deleteSetFromExercise(${exIdx}, ${setIdx})" title="Delete Set" class="col-span-1 py-1.5 rounded-lg bg-gray-900 hover:bg-rose-500/20 text-gray-500 hover:text-rose-400 text-xs font-bold transition">✕</button>
-          </div>
-        `).join('');
-
-        return `
-          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-3.5 space-y-2.5">
-            <div class="mm-exercise-head">
-                <div class="mm-exercise-selects">
-                  <select onchange="updateWorkoutRowMuscle(${exIdx}, this.value)" class="w-full bg-gray-950 border border-gray-800 rounded-lg p-2 text-xs text-amber-300">${(selectedMusclesForDay.length ? selectedMusclesForDay : ALL_MUSCLE_GROUPS).map(m=>`<option value="${m}" ${m===row.muscleGroup?'selected':''}>${m}</option>`).join('')}</select>
-                  <select onchange="updateWorkoutRowName(${exIdx}, this.value)" class="w-full bg-gray-950 border border-gray-800 rounded-lg p-2 text-xs text-white"><option value="__custom__" ${!(MUSCLE_EXERCISE_BANK[row.muscleGroup]||[]).some(t=>t.name===row.name)?'selected':''}>Custom exercise…</option>${(MUSCLE_EXERCISE_BANK[row.muscleGroup]||[]).map(t=>`<option value="${escapeHtml(t.name)}" ${t.name===row.name?'selected':''}>${escapeHtml(t.name)}</option>`).join('')}</select>
-                </div>
-                ${row.name==='Custom Exercise' || !((MUSCLE_EXERCISE_BANK[row.muscleGroup]||[]).some(t=>t.name===row.name)) ? `<input type="text" value="${escapeHtml(row.name==='Custom Exercise'?'':row.name)}" placeholder="Type custom exercise name" onchange="updateWorkoutRowName(${exIdx}, this.value)" class="w-full mt-1 bg-transparent text-sm font-bold text-white border-b border-gray-700 focus:border-emerald-500 focus:outline-none"/>` : ''}
-                <div class="mm-exercise-details">
-                  <button type="button" class="mm-exercise-media" data-mm-exercise="${escapeHtml(row.name)}" aria-label="View exercise demonstration for ${escapeHtml(row.name)}" onclick="mmOpenExerciseMedia(this.dataset.mmExercise)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg><span class="mm-media-tag">View</span></button>
-                  <div class="min-w-0"><div class="mm-exercise-name">${escapeHtml(row.name)}</div><div class="text-[11px] text-gray-400">${escapeHtml(row.muscleGroup)} · Target: <strong class="text-emerald-400">${escapeHtml(row.suggested || '')}</strong></div><div class="mm-media-hint">Tap for form reference</div></div>
-                </div>
-                <div class="mm-exercise-actions">
-                <button type="button" onclick="addSetToExercise(${exIdx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-[10px] font-extrabold transition">
-                  + Set
-                </button>
-                <button type="button" onclick="deleteExerciseRow(${exIdx})" title="Delete Exercise" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-rose-500/20 text-gray-400 hover:text-rose-400 text-[10px] font-bold transition">
-                  Delete
-                </button>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              ${setsHtml}
-              <div class="flex items-center gap-2"><span class="text-[10px] text-gray-500">Rest after ✓ set</span><select onchange="setRestPreset(Number(this.value))" class="bg-gray-950 border border-gray-800 rounded-lg px-2 py-1 text-[10px] text-white"><option value="30" ${restTimerPreset===30?'selected':''}>30 sec</option><option value="60" ${restTimerPreset===60?'selected':''}>60 sec</option><option value="90" ${restTimerPreset===90?'selected':''}>90 sec</option><option value="120" ${restTimerPreset===120?'selected':''}>120 sec</option></select></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (!document.getElementById('tab-workout').classList.contains('hidden')) window.mmHydrateExerciseMedia?.();
+      mm32RenderCockpit();
       const saved = workoutLogsByDate[selectedDateStr];
       if (histEl) {
         if (saved && saved.exercises?.length) {
@@ -6005,10 +5886,9 @@ MettleMap is an all-in-one fitness and nutrition web app designed to simplify yo
 📊 Daily Tracker – Monitor calories, protein, macros, hydration and daily activity.
 📸 AI Snap & Log – Analyse food photos using AI and estimate nutritional values.
 🥗 Personalised Meal Plans – Generate 3–6 meals per day with recipes, reference photos and suggested meal timings based on your routine.
-🏋️ Smart Workout Tracker – Explore exercises, suggested workout splits, log sets, reps and weights, and use built-in rest timers.
+🏋️ Smart Workout Tracker – Live workout sessions, reusable routines, previous sets, rest timers and automatic draft recovery.
 📈 Progress Analytics – Track personal records, progressive overload, workout consistency and body progress.
 🤖 AI-Powered Insights – Get personalised recommendations to support your fitness journey.
-🎧 MettleMap Beats – Discover workout playlists on Spotify and YouTube, with embedded players where supported.
 🌤️ Local Weather – View weather using an optional saved location or manually selected city.
 🎨 Personalised Experience – Light, Dark and Auto themes, button feedback and customisable fitness goals.
 📖 Built-in User Guide – Explore features with easy-to-follow instructions.
@@ -6171,6 +6051,17 @@ Developed by CtrlAltCreate | Powered by AI`;
 
     // --- RELEASE NOTES: edit the first entry/version and prepend the new release for each deployment. ---
     const MM_RELEASES = [
+      {version:'3.2',title:'Train Smarter',date:'14 Dec 2026',changes:[
+        ['Training cockpit','Start, pause and finish workouts; enter completed sets, warm-ups and optional effort ratings.'],
+        ['Train with context','Previous exercise performance, reusable routines, exercise reordering and progress suggestions.'],
+        ['Resume your session','Device-local drafts, last-view restoration and a deadline-based rest timer.'],
+        ['Focus on fitness','Four-tab navigation; Beats and playlist requests removed.']
+      ]},
+      {version:'3.1.1',title:'A Cleaner Welcome',date:'03 Dec 2026',changes:[
+        ['More room for your progress','Android and iOS shortcut buttons moved out of the shared header.'],
+        ['A guided first visit','New users see a compact welcome card with features and Home Screen instructions after completing setup.'],
+        ['Help whenever you need it','Reopen the welcome and installation guide from Profile.']
+      ]},
       {version:'3.1',title:'UI & UX Refinement',date:'01 Dec 2026',changes:[
         ['Compact daily dashboard','Values inside the progress rings, smaller calorie dial and streamlined date navigation.'],
         ['Less scrolling','Tighter meal, workout, music and settings surfaces; compact mobile navigation.'],
@@ -6215,17 +6106,121 @@ Developed by CtrlAltCreate | Powered by AI`;
     }
     function mmOpenReleaseNotes(manual=false){if(!mmReleaseReady())return false;const key=mmReleaseKey();if(!manual&&mmHasSeenRelease(key))return false;mmRenderReleaseNotes();document.getElementById('mm-release-kicker').textContent=manual?'RELEASE NOTES':'NEW UPDATE';document.getElementById('mm-release-continue').textContent=manual?'Close':'Got it — Continue';mmReleaseOpenKey=key;try{mmReleaseDialog.showModal();return true}catch(e){mmReleaseOpenKey=null;return false}}
     window.mmShowReleaseHistory=()=>mmOpenReleaseNotes(true);
-    function mmScheduleReleaseNotes(){clearTimeout(mmReleaseTimer);if(!userProfile||mmHasSeenRelease(mmReleaseKey()))return;mmReleaseTimer=setTimeout(()=>{if(!userProfile||document.getElementById('app-shell').classList.contains('hidden')||mmHasSeenRelease(mmReleaseKey()))return;if(!mmOpenReleaseNotes(false)&&!document.hidden)mmScheduleReleaseNotes()},900)}
+    function mmScheduleReleaseNotes(){
+      clearTimeout(mmReleaseTimer);
+      if(!userProfile||(!mmWelcomePending()&&mmHasSeenRelease(mmReleaseKey())))return;
+      mmReleaseTimer=setTimeout(()=>{
+        if(!userProfile||document.hidden||document.getElementById('app-shell').classList.contains('hidden'))return;
+        if(mmWelcomePending()){if(!mmOpenWelcome(false))mmScheduleReleaseNotes();return;}
+        if(!mmHasSeenRelease(mmReleaseKey())&&!mmOpenReleaseNotes(false))mmScheduleReleaseNotes();
+      },900);
+    }
     document.getElementById('mm-release-continue').addEventListener('click',()=>mmReleaseDialog.close());
     mmReleaseDialog.addEventListener('close',()=>{mmMarkReleaseSeen(mmReleaseOpenKey);mmReleaseOpenKey=null;clearTimeout(mmReleaseTimer)});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&userProfile&&!document.getElementById('app-shell').classList.contains('hidden'))mmScheduleReleaseNotes()});
     mmRenderReleaseNotes();
+
+    // First-setup welcome is a local, per-account preference, not a change to fitness records.
+    const mmWelcomeDialog=document.getElementById('mm-welcome-dialog');
+    const mmWelcomeMemory=new Map();
+    let mmWelcomeOpenKey=null,mmWelcomeReleaseKey=null;
+    function mmWelcomeKey(){return 'mettlemap-welcome-v1:'+encodeURIComponent(String(currentUser?.uid||'local-device'));}
+    function mmWelcomeState(key){if(mmWelcomeMemory.has(key))return mmWelcomeMemory.get(key);try{return localStorage.getItem(key)||''}catch(e){return ''}}
+    function mmWelcomeSet(key,value){mmWelcomeMemory.set(key,value);try{localStorage.setItem(key,value)}catch(e){}}
+    function mmQueueWelcome(){const key=mmWelcomeKey();if(mmWelcomeState(key)!=='seen')mmWelcomeSet(key,'pending');}
+    function mmWelcomePending(){return mmWelcomeState(mmWelcomeKey())==='pending';}
+    function mmWelcomePlatform(platform){for(const name of ['ios','android']){document.getElementById('mm-welcome-'+name).hidden=name!==platform;document.getElementById('mm-welcome-'+name+'-btn').setAttribute('aria-pressed',String(name===platform))}}
+    function mmOpenWelcome(manual=false){
+      if(!mmReleaseReady()||(!manual&&!mmWelcomePending()))return false;
+      const ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      mmWelcomePlatform(ios?'ios':'android');
+      document.getElementById('mm-welcome-kicker').textContent=manual?'YOUR APP GUIDE':'WELCOME TO METTLEMAP';
+      document.getElementById('mm-welcome-done').textContent=manual?'Close guide':'Let’s get started';
+      document.getElementById('mm-welcome-skip').hidden=manual;
+      document.getElementById('mm-welcome-installed').hidden=!(navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches);
+      mmWelcomeOpenKey=mmWelcomePending()?mmWelcomeKey():null;
+      mmWelcomeReleaseKey=mmWelcomeOpenKey?mmReleaseKey():null;
+      try{mmWelcomeDialog.showModal();mmWelcomeDialog.scrollTop=0;return true}catch(e){mmWelcomeOpenKey=null;mmWelcomeReleaseKey=null;return false}
+    }
+    window.mmShowWelcomeGuide=()=>mmOpenWelcome(true);
+    document.getElementById('mm-welcome-ios-btn').addEventListener('click',()=>mmWelcomePlatform('ios'));
+    document.getElementById('mm-welcome-android-btn').addEventListener('click',()=>mmWelcomePlatform('android'));
+    document.getElementById('mm-welcome-done').addEventListener('click',()=>mmWelcomeDialog.close());
+    document.getElementById('mm-welcome-skip').addEventListener('click',()=>mmWelcomeDialog.close());
+    mmWelcomeDialog.addEventListener('close',()=>{
+      if(mmWelcomeOpenKey){mmWelcomeSet(mmWelcomeOpenKey,'seen');mmMarkReleaseSeen(mmWelcomeReleaseKey);}
+      mmWelcomeOpenKey=null;mmWelcomeReleaseKey=null;mmScheduleReleaseNotes();
+    });
 
     // 3.1 presentation-only helpers; never alter persisted records.
     function mm31Busy(id,busy){const button=document.getElementById(id);if(!button)return;button.setAttribute('aria-busy',String(busy));let panel=document.getElementById(id+'-progress');if(busy&&!panel){panel=document.createElement('div');panel.id=id+'-progress';panel.className='mm31-skeleton';panel.setAttribute('role','status');panel.innerHTML='<span>Preparing your results…</span><i aria-hidden="true"></i><i aria-hidden="true"></i>';button.after(panel)}if(!busy)panel?.remove();}
     for(const name of ['confirmAiMealSave','saveManualMeal','logLabelMeal','logPlannedMeal','saveEditedMeal','saveWorkoutSessionLog','generateDailyPlan','analyzeMealText','reanalyzeEditedMeal']){const original=window[name];if(typeof original!=='function')continue;let running=false;window[name]=async function(...args){if(running)return;running=true;try{return await original.apply(this,args)}finally{running=false}};}
     const mm31Calendar=document.getElementById('food-calendar-drawer');
     new MutationObserver(()=>document.getElementById('food-calendar-toggle-btn').setAttribute('aria-expanded',String(!mm31Calendar.classList.contains('hidden')))).observe(mm31Calendar,{attributes:true,attributeFilter:['class']});
+    // 3.2: account-scoped, device-local workout recovery; existing saved logs retain their schema.
+    const mm32Copy=x=>JSON.parse(JSON.stringify(x));
+    const mm32Key=(kind)=>'mettlemap-32:'+encodeURIComponent(currentUser?.uid||'local-device')+':'+kind;
+    const mm32Read=(kind,fallback)=>{try{return JSON.parse(localStorage.getItem(mm32Key(kind))||'null')??fallback}catch(e){return fallback}};
+    function mm32Write(kind,value){try{localStorage.setItem(mm32Key(kind),JSON.stringify(value));return true}catch(e){return false}}
+    const mm32El=id=>document.getElementById(id);
+    let mm32Date=null,mm32Owner=null,mm32Index=0,mm32Session=null,mm32Deadline=0,mm32RoutineName='',mm32Saving=false;
+    let mm32RestPrefs={auto:true,sound:true,vibration:true,seconds:90};
+    function mm32Valid(s){return String(s.reps??'').trim()!==''&&Number.isInteger(Number(s.reps))&&Number(s.reps)>0&&Number(s.reps)<=10000&&(String(s.weightKg??'').trim()===''||(Number.isFinite(Number(s.weightKg))&&Number(s.weightKg)>=0&&Number(s.weightKg)<=10000))}
+    function mm32Done(s){return s.logged===true&&mm32Valid(s)}
+    function mm32Stats(rows=draftWorkoutRows){let sets=0,total=0,exercises=0,volume=0;for(const r of rows){total+=r.sets.length;const done=r.sets.filter(mm32Done);sets+=done.length;if(done.length&&done.length===r.sets.length)exercises++;for(const s of done)volume+=Number(s.weightKg||0)*Number(s.reps)}return {sets,total,exercises,volume:Math.round(volume*100)/100}}
+    function mm32Elapsed(){if(!mm32Session)return Math.max(0,Number(workoutLogsByDate[selectedDateStr]?.durationSeconds)||0);return Math.floor((mm32Session.elapsedMs+(mm32Session.runningSince?Math.max(0,Date.now()-mm32Session.runningSince):0))/1000)}
+    function mm32SaveDraft(){if(!userProfile||!mm32Date||mm32Owner!==mm32Key('owner')||mm32Saving)return false;const ok=mm32Write('draft:'+mm32Date,{rows:draftWorkoutRows,muscles:selectedMusclesForDay,split:workoutLogDay,index:mm32Index,session:mm32Session,deadline:mm32Deadline,restSeconds:restTimerSeconds,routineName:mm32RoutineName,baseSavedId:workoutLogsByDate[mm32Date]?.mm32SavedId||null,core:mm32El('wlog-core-summary').value,cardio:mm32El('wlog-cardio-summary').value});const label=mm32El('mm32-draft-status');if(label)label.textContent=ok?'Draft saved on this device':'Device storage unavailable — save workout before leaving';return ok}
+    function mm32SaveView(){if(!userProfile||mm32El('app-shell').classList.contains('hidden'))return;mm32Write('view',{tab:mm32El('app-shell').dataset.mmActiveTab||'dashboard',date:selectedDateStr,nutrition:mmNutritionSection});}
+    function mm32LoadDraft(){const owner=mm32Key('owner');if(mm32Date===selectedDateStr&&mm32Owner===owner)return;mm32SaveDraft();clearInterval(restTimerInterval);restTimerInterval=null;mm32Date=selectedDateStr;mm32Owner=owner;mm32Index=0;mm32Session=null;mm32Deadline=0;mm32RoutineName='';mm32RestPrefs={auto:true,sound:true,vibration:true,seconds:90,...mm32Read('rest',{})};restTimerPreset=Number(mm32RestPrefs.seconds)||90;restTimerSeconds=restTimerPreset;const saved=mm32Read('draft:'+selectedDateStr,null);const log=workoutLogsByDate[selectedDateStr];if(saved&&Array.isArray(saved.rows)&&(!log?.mm32SavedId||log.mm32SavedId!==saved.session?.id)){draftWorkoutRows=saved.rows.map(normalizeExerciseRow);selectedMusclesForDay=Array.isArray(saved.muscles)?saved.muscles.filter(x=>ALL_MUSCLE_GROUPS.includes(x)):['Chest','Triceps'];workoutLogDay=saved.split||1;mm32Index=Math.max(0,Math.min(saved.index||0,draftWorkoutRows.length-1));mm32Session=saved.session||null;mm32Deadline=Number(saved.deadline)||0;restTimerSeconds=Number(saved.restSeconds)||0;mm32RoutineName=String(saved.routineName||'');mm32El('wlog-core-summary').value=saved.core||'';mm32El('wlog-cardio-summary').value=saved.cardio||'';if(mm32Deadline)mm32StartTick();return}
+      if(log?.exercises?.length){draftWorkoutRows=log.exercises.map(raw=>{const r=normalizeExerciseRow(raw);r.sets.forEach(s=>{if(mm32Valid(s))s.logged=true});return r});selectedMusclesForDay=log.selectedMuscles?.length?[...log.selectedMuscles]:[...new Set(draftWorkoutRows.map(r=>r.muscleGroup).filter(Boolean))];workoutLogDay=log.splitDay||1;mm32El('wlog-core-summary').value=log.coreSummary||'';mm32El('wlog-cardio-summary').value=log.cardioSummary||'';return}
+      selectedMusclesForDay=['Chest','Triceps'];workoutLogDay=1;draftWorkoutRows=selectedMusclesForDay.flatMap(m=>getPresetExercises(m).map(mm32Template));mm32El('wlog-core-summary').value='';mm32El('wlog-cardio-summary').value='';
+    }
+    function mm32Template(t){return {...createExerciseRowFromTemplate(t),sets:Array.from({length:Math.max(1,Math.min(6,Number(t.suggestedSets)||3))},()=>({weightKg:'',reps:'',logged:false,kind:'working',rpe:''}))}}
+    function mm32Previous(row){for(const d of Object.keys(workoutLogsByDate).filter(d=>d<selectedDateStr).sort().reverse()){const ex=workoutLogsByDate[d]?.exercises?.find(x=>String(x.name).trim().toLowerCase()===String(row.name).trim().toLowerCase());if(ex){const ss=normalizeExerciseRow(ex).sets.filter(s=>mm32Valid(s)&&s.kind!=='warmup');if(ss.length)return {date:d,sets:ss,last:ss[ss.length-1]}}}return null}
+    function mm32Start(){if(mm32Saving)return;if(mm32Session){if(mm32Session.runningSince){mm32Session.elapsedMs+=Date.now()-mm32Session.runningSince;mm32Session.runningSince=0;mm32StopRest()}else mm32Session.runningSince=Date.now()}else{if(!draftWorkoutRows.length){showToast('Add an exercise first.','info');return}if(workoutLogsByDate[selectedDateStr]&&!confirm('Continue editing the saved workout for this date? Finishing will update that daily log.'))return;mm32Session={id:globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random(),elapsedMs:Math.max(0,Number(workoutLogsByDate[selectedDateStr]?.durationSeconds)||0)*1000,runningSince:Date.now()};for(const r of draftWorkoutRows){if(!workoutLogsByDate[selectedDateStr]&&r.sets.length===1&&r.sets.every(s=>!s.logged&&!s.reps&&!s.weightKg)){while(r.sets.length<3)r.sets.push({weightKg:'',reps:'',logged:false,kind:'working',rpe:''})}}mm32El('mm32-setup').open=false}mm32SaveDraft();renderWorkoutLogTab()}
+    window.mm32Start=mm32Start;
+    function mm32StopRest(){clearInterval(restTimerInterval);restTimerInterval=null;mm32Deadline=0;restTimerSeconds=0;updateRestTimerUI()}
+    function mm32Tick(){if(mm32Deadline){restTimerSeconds=Math.max(0,Math.ceil((mm32Deadline-Date.now())/1000));if(!restTimerSeconds){mm32StopRest();mm32SaveDraft();if(!document.hidden){showToast('Rest complete — ready for your next set!','success');if(mm32RestPrefs.vibration)try{navigator.vibrate?.([100,70,100])}catch(e){}if(mm32RestPrefs.sound)try{playTapSound()}catch(e){}}}}updateRestTimerUI();const el=mm32El('mm32-elapsed');if(el)el.textContent=formatSecondsMMSS(mm32Elapsed())}
+    function mm32StartTick(){clearInterval(restTimerInterval);restTimerInterval=setInterval(mm32Tick,250);mm32Tick()}
+    window.setRestPreset=sec=>{restTimerPreset=Math.max(15,Math.min(600,Math.round(Number(sec)||90)));mm32RestPrefs.seconds=restTimerPreset;mm32Write('rest',mm32RestPrefs);if(!mm32Deadline)restTimerSeconds=restTimerPreset;mm32SaveDraft();updateRestTimerUI()};
+    window.toggleRestTimer=()=>{if(mm32Deadline){restTimerSeconds=Math.max(0,Math.ceil((mm32Deadline-Date.now())/1000));clearInterval(restTimerInterval);restTimerInterval=null;mm32Deadline=0}else{if(restTimerSeconds<=0)restTimerSeconds=restTimerPreset;mm32Deadline=Date.now()+restTimerSeconds*1000;mm32StartTick()}mm32SaveDraft();updateRestTimerUI()};
+    window.resetRestTimer=()=>{mm32StopRest();restTimerSeconds=restTimerPreset;mm32SaveDraft();updateRestTimerUI()};
+    window.mm32RestAdjust=delta=>{restTimerSeconds=Math.max(0,Math.min(600,restTimerSeconds+delta));if(mm32Deadline){if(restTimerSeconds===0)mm32StopRest();else mm32Deadline=Date.now()+restTimerSeconds*1000}mm32SaveDraft();updateRestTimerUI()};
+    window.mm32RestSetting=(name,value)=>{if(['auto','sound','vibration'].includes(name)){mm32RestPrefs[name]=!!value;mm32Write('rest',mm32RestPrefs)}};
+    window.mm32Select=i=>{mm32Index=Math.max(0,Math.min(draftWorkoutRows.length-1,Number(i)||0));renderWorkoutLogTab()};
+    window.mm32Move=dir=>{const i=mm32Index,j=i+dir;if(j<0||j>=draftWorkoutRows.length)return;[draftWorkoutRows[i],draftWorkoutRows[j]]=[draftWorkoutRows[j],draftWorkoutRows[i]];mm32Index=j;renderWorkoutLogTab()};
+    window.mm32AddExercise=()=>{window.addCustomWorkoutRow();mm32Index=draftWorkoutRows.length-1;renderWorkoutLogTab()};
+    window.mm32Set=(i,j,field,value)=>{const s=draftWorkoutRows[i]?.sets[j];if(!s||s.logged)return;s[field]=value;mm32SaveDraft()};
+    window.markWorkoutSetLogged=(i,j)=>{const s=draftWorkoutRows[i]?.sets[j];if(!s)return;if(s.logged){s.logged=false;renderWorkoutLogTab();return}if(!mm32Valid(s)){showToast('Enter valid reps and a non-negative weight (blank for bodyweight).','error');return}if(!mm32Session){mm32Start();if(!mm32Session)return}if(!mm32Session.runningSince){showToast('Resume your workout before logging sets.','info');return}s.logged=true;if(mm32RestPrefs.auto){restTimerSeconds=restTimerPreset;mm32Deadline=Date.now()+restTimerPreset*1000;mm32StartTick()}renderWorkoutLogTab()};
+    window.mm32FillPrevious=()=>{const row=draftWorkoutRows[mm32Index],prev=row&&mm32Previous(row);if(!prev)return;if(row.sets.some(s=>s.logged)){showToast('Completed sets are protected.','info');return}row.sets=prev.sets.map(s=>({...s,logged:false,rpe:''}));renderWorkoutLogTab()};
+    window.mm32SaveRoutine=()=>{if(!draftWorkoutRows.length)return;const name=prompt('Name this routine:',mm32RoutineName||selectedMusclesForDay.join(' & '));if(!name?.trim())return;const list=mm32Read('routines',[]);if(list.some(x=>x.name.toLowerCase()===name.trim().toLowerCase())&&!confirm('Replace this saved routine?'))return;const rows=draftWorkoutRows.map(r=>({...r,sets:r.sets.map(s=>({weightKg:'',reps:'',logged:false,kind:s.kind||'working',rpe:''}))}));const next=list.filter(x=>x.name.toLowerCase()!==name.trim().toLowerCase());next.push({name:name.trim().slice(0,80),rows,muscles:[...selectedMusclesForDay],split:workoutLogDay});if(!mm32Write('routines',next.slice(-40))){showToast('Could not save routine on this device.','error');return}mm32RoutineName=name.trim().slice(0,80);renderWorkoutLogTab();showToast('Routine saved on this device.','success')};
+    window.mm32LoadRoutine=()=>{const i=Number(mm32El('mm32-routines').value);if(mm32El('mm32-routines').value==='')return;const r=mm32Read('routines',[])[i];if(!r||!mm32CanReplace())return;draftWorkoutRows=mm32Copy(r.rows);selectedMusclesForDay=[...r.muscles];workoutLogDay=r.split||1;mm32RoutineName=r.name;mm32Index=0;renderWorkoutLogTab()};
+    window.mm32DeleteRoutine=()=>{const sel=mm32El('mm32-routines');if(sel.value===''||!confirm('Delete this saved routine?'))return;const list=mm32Read('routines',[]);list.splice(Number(sel.value),1);if(mm32Write('routines',list))renderWorkoutLogTab()};
+    function mm32CanReplace(){if(mm32Session||draftWorkoutRows.some(r=>r.sets.some(s=>s.logged||s.reps||s.weightKg))){showToast('Finish or discard the current draft before replacing the plan.','info');return false}return true}
+    window.mm32Discard=()=>{if(!confirm('Discard the unsaved workout draft? Saved workout history will not be deleted.'))return;mm32StopRest();try{localStorage.removeItem(mm32Key('draft:'+selectedDateStr))}catch(e){}mm32Date=null;mm32LoadDraft();renderWorkoutLogTab()};
+    window.mm32Finish=async()=>{if(mm32Saving)return;const stats=mm32Stats();const core=mm32El('wlog-core-summary').value.trim(),cardio=mm32El('wlog-cardio-summary').value.trim();if(!stats.sets&&!core&&!cardio){showToast('Complete at least one set or add session notes.','info');return}if(stats.sets<stats.total&&!confirm('Save completed sets only? Uncompleted sets will not be included in your saved log.'))return;if(workoutLogsByDate[selectedDateStr]&&!confirm('Update the existing saved workout for this date?'))return;const date=selectedDateStr,id=mm32Session?.id||String(Date.now()),duration=mm32Elapsed(),rows=draftWorkoutRows.map(r=>({...r,sets:r.sets.filter(mm32Done)})).filter(r=>r.sets.length).map(r=>({...r,weightKg:r.sets.map(s=>s.weightKg).join(','),reps:r.sets.map(s=>s.reps).join(',')}));const old=workoutLogsByDate[date],oldHabit=getDayHabitState(date).workout;mm32Saving=true;mm32El('tab-workout').querySelector('.mm32-layout').inert=true;mm32El('mm32-setup').inert=true;mm32El('mm32-start').disabled=true;mm32El('mm32-finish').disabled=true;mm32El('mm32-save-bottom').disabled=true;try{workoutLogsByDate[date]={splitDay:workoutLogDay,selectedMuscles:[...selectedMusclesForDay],exercises:rows,coreSummary:core,cardioSummary:cardio,savedAt:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),durationSeconds:duration,mm32SavedId:id,routineName:mm32RoutineName};getDayHabitState(date).workout=true;if(userProfile){userProfile.workoutLogs=workoutLogsByDate;userProfile.habits=dailyHabits}let localOK=false;persistFallbackState();try{const st=JSON.parse(localStorage.getItem('fitcoach_ai_state_v1')||'null');localOK=st?.workoutLogs?.[date]?.mm32SavedId===id}catch(e){}let cloudOK=false;if(useCloud&&currentUser){mm32Write('pending:'+date,{...workoutLogsByDate[date],mm32PreviousSavedId:old?.mm32SavedId||null,mm32PreviousLog:old?JSON.stringify(old):null});try{const profRef=doc(db,'artifacts',appId,'users',currentUser.uid,'profile','main');const pendingKey=mm32Key('pending:'+date);const sync=setDoc(profRef,{workoutLogs:workoutLogsByDate,habits:dailyHabits},{merge:true}).then(()=>{try{if(JSON.parse(localStorage.getItem(pendingKey)||'null')?.mm32SavedId===id)localStorage.removeItem(pendingKey)}catch(e){}return true}).catch(()=>false);let timeout;try{cloudOK=await Promise.race([sync,new Promise(resolve=>{timeout=setTimeout(()=>resolve(false),3500)})])}finally{clearTimeout(timeout)}}catch(e){}}if(!localOK&&!cloudOK){if(old)workoutLogsByDate[date]=old;else delete workoutLogsByDate[date];getDayHabitState(date).workout=oldHabit;showToast('Could not save workout. Your draft is retained.','error');return}if(googleDriveToken)uploadBackupToGoogleDriveAppData().catch(()=>{});mm32StopRest();mm32Session=null;try{localStorage.removeItem(mm32Key('draft:'+date))}catch(e){}mm32Date=null;mm32LoadDraft();renderDashboard();renderWorkoutLogTab();mm32Summary(date);showToast(cloudOK?'Workout saved and synced.':'Workout saved on this device.','success')}finally{mm32Saving=false;mm32El('tab-workout').querySelector('.mm32-layout').inert=false;mm32El('mm32-setup').inert=false;mm32El('mm32-start').disabled=false;mm32El('mm32-finish').disabled=false;mm32El('mm32-save-bottom').disabled=false;mm32SaveDraft()}};
+    function mm32Summary(date){const log=workoutLogsByDate[date];if(!log)return;const ss=mm32Stats((log.exercises||[]).map(raw=>{const r=normalizeExerciseRow(raw);r.sets.forEach(s=>{if(mm32Valid(s))s.logged=true});return r}));const prs=analyzePersonalRecordsFromLogs().filter(r=>r.prBadgesOnSelectedDate?.length&&r.sessionsCount>1&&date===selectedDateStr);mm32El('mm32-summary-body').textContent=`${log.routineName||log.selectedMuscles?.join(' & ')||'Training'} · ${date}\n${formatSecondsMMSS(log.durationSeconds||0)} duration · ${ss.sets} completed sets · ${ss.volume.toLocaleString('en-IN')} kg volume${prs.length?'\nPersonal records: '+prs.map(r=>r.name).join(', '):''}`;mm32El('mm32-summary').dataset.date=date;mm32El('mm32-summary').showModal()}
+    window.mm32ViewSummary=()=>mm32Summary(selectedDateStr);
+    window.mm32Share=async()=>{const text='MettleMap — Workout summary\n'+mm32El('mm32-summary-body').textContent+'\nBuilt with purpose. Driven by progress.\nDeveloped by CtrlAltCreate | Powered by AI\n'+MM_PUBLIC_SHARE_URL;try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e.name==='AbortError')return}await mmCopyShareText(text,'Workout summary copied.')};
+    function mm32RenderCockpit(){if(!mm32El('mm32-hero'))return;const e=escapeHtml,stats=mm32Stats();mm32Index=Math.max(0,Math.min(mm32Index,draftWorkoutRows.length-1));mm32El('mm32-view-summary').hidden=!workoutLogsByDate[selectedDateStr];mm32El('mm32-title').textContent=mm32RoutineName||selectedMusclesForDay.join(' & ')||'Custom training';mm32El('mm32-state').textContent=mm32Session?(mm32Session.runningSince?'IN PROGRESS':'PAUSED'):(workoutLogsByDate[selectedDateStr]?'SAVED LOG':'READY TO TRAIN');mm32El('mm32-count').textContent=`${stats.exercises}/${draftWorkoutRows.length}`;mm32El('mm32-sets').textContent=`${stats.sets}/${stats.total}`;mm32El('mm32-volume').textContent=stats.volume.toLocaleString('en-IN')+' kg';mm32El('mm32-progress').style.width=(stats.total?stats.sets/stats.total*100:0)+'%';mm32El('mm32-start').textContent=mm32Session?(mm32Session.runningSince?'Pause':'Resume workout'):(workoutLogsByDate[selectedDateStr]?'Continue / edit workout':'Start workout');mm32El('mm32-elapsed').textContent=formatSecondsMMSS(mm32Elapsed());mm32El('mm32-queue').innerHTML=draftWorkoutRows.map((r,i)=>`<button type="button" class="mm32-queue-item ${i===mm32Index?'selected':''}" onclick="mm32Select(${i})" aria-pressed="${i===mm32Index}"><span class="mm32-num">${String(i+1).padStart(2,'0')}</span><span><strong>${e(r.name)}</strong><small>${e(r.muscleGroup)} · ${r.sets.filter(mm32Done).length}/${r.sets.length} sets</small></span><span aria-hidden="true">›</span></button>`).join('');const list=mm32Read('routines',[]),sel=mm32El('mm32-routines'),prior=sel.value;sel.innerHTML='<option value="">Choose saved routine</option>'+list.map((r,i)=>`<option value="${i}">${e(r.name)}</option>`).join('');if(list[Number(prior)]&&prior!=='')sel.value=prior;for(const k of ['auto','sound','vibration'])mm32El('mm32-rest-'+k).checked=!!mm32RestPrefs[k];mm32El('mm32-rest-custom').value=restTimerPreset;const row=draftWorkoutRows[mm32Index];if(!row){mm32El('workout-log-exercises').innerHTML='<p class="mm32-muted">Add an exercise to begin.</p>';mm32SaveDraft();return}const i=mm32Index,prev=mm32Previous(row),last=prev?.last,bank=MUSCLE_EXERCISE_BANK[row.muscleGroup]||[],isCustom=!bank.some(t=>t.name===row.name),locked=row.sets.some(s=>s.logged);const opts=(vals,val)=>vals.map(x=>`<option ${x===val?'selected':''} value="${e(x)}">${e(x)}</option>`).join('');const lastText=last?`${last.weightKg||'Bodyweight'}${last.weightKg?' kg':''} × ${last.reps} reps · ${prev.date}`:'No previous exercise log';mm32El('workout-log-exercises').innerHTML=`<div class="mm32-row"><small>EXERCISE ${i+1} OF ${draftWorkoutRows.length}</small><span class="mm32-spacer"></span><button class="mm32-btn" onclick="mm32Select(${i-1})" ${i===0?'disabled':''}>‹</button><button class="mm32-btn" onclick="mm32Select(${i+1})" ${i===draftWorkoutRows.length-1?'disabled':''}>›</button></div><h3 class="mm32-ex-name">${e(row.name)}</h3><div class="mm32-row"><span class="mm32-muted">${e(row.muscleGroup)} · ${e(row.suggested||'Custom exercise')}</span><button class="mm32-btn" data-mm-exercise="${e(row.name)}" onclick="mmOpenExerciseMedia(this.dataset.mmExercise)">▷ Form guide</button></div><div class="mm32-previous"><small>LAST SESSION</small><strong>${e(lastText)}</strong><p>${last?'Match your last performance with good form. If comfortable, aim for one additional rep before increasing weight.':'Start with a comfortable load and controlled form.'}</p>${last?`<button class="mm32-btn" onclick="mm32FillPrevious()" ${locked?'disabled':''}>Use previous sets</button>`:''}</div><details class="mm32-edit"><summary>Exercise options · reorder / substitute</summary><div class="mm32-form"><select aria-label="Muscle group" onchange="updateWorkoutRowMuscle(${i},this.value)" ${locked?'disabled':''}>${opts(ALL_MUSCLE_GROUPS,row.muscleGroup)}</select><select aria-label="Exercise" onchange="updateWorkoutRowName(${i},this.value)" ${locked?'disabled':''}><option value="__custom__" ${isCustom?'selected':''}>Custom exercise…</option>${opts(bank.map(t=>t.name),row.name)}</select>${isCustom?`<input aria-label="Custom exercise name" placeholder="Exercise name" value="${e(row.name==='Custom Exercise'?'':row.name)}" onchange="updateWorkoutRowName(${i},this.value)" ${locked?'disabled':''}>`:''}<div class="mm32-row"><button class="mm32-btn" onclick="mm32Move(-1)">↑ Move up</button><button class="mm32-btn" onclick="mm32Move(1)">↓ Move down</button><button class="mm32-btn" onclick="deleteExerciseRow(${i})" ${locked?'disabled':''}>Remove</button></div></div></details><div class="mm32-set-grid mm32-set-labels"><span>Set</span><span>kg</span><span>Reps</span><span>Done</span><span></span></div>${row.sets.map((s,j)=>`<div class="mm32-set-block ${s.logged?'complete':''}"><div class="mm32-set-grid"><strong>${j+1}</strong><input aria-label="Set ${j+1} weight kg" inputmode="decimal" type="number" min="0" step="0.25" placeholder="BW" value="${e(s.weightKg)}" oninput="mm32Set(${i},${j},'weightKg',this.value)" ${s.logged?'disabled':''}><input aria-label="Set ${j+1} repetitions" type="number" inputmode="numeric" min="1" step="1" placeholder="Reps" value="${e(s.reps)}" oninput="mm32Set(${i},${j},'reps',this.value)" ${s.logged?'disabled':''}><button class="mm32-check ${s.logged?'done':''}" aria-label="${s.logged?'Undo':'Complete'} set ${j+1}" aria-pressed="${!!s.logged}" onclick="markWorkoutSetLogged(${i},${j})">✓</button><button class="mm32-btn mm32-delete" aria-label="Delete set ${j+1}" onclick="deleteSetFromExercise(${i},${j})" ${s.logged?'disabled':''}>×</button></div><div class="mm32-set-meta"><select aria-label="Set type" onchange="mm32Set(${i},${j},'kind',this.value)" ${s.logged?'disabled':''}>${opts(['working','warmup'],s.kind||'working')}</select><select aria-label="Perceived effort" onchange="mm32Set(${i},${j},'rpe',this.value)" ${s.logged?'disabled':''}><option value="">RPE optional</option>${opts(['5','6','7','8','9','10'],String(s.rpe||''))}</select></div></div>`).join('')}<div class="mm32-row"><button class="mm32-btn" onclick="addSetToExercise(${i})">+ Add set</button><button class="mm32-btn mm32-primary" onclick="mm32Select(${Math.min(i+1,draftWorkoutRows.length-1)})" ${i===draftWorkoutRows.length-1?'disabled':''}>Next exercise ›</button></div>`;mm32SaveDraft()}
+    // Save the exact active date/tab, including Nutrition subtab, without forcing a reload on resume.
+    const mm32SwitchOriginal=window.switchTab;window.switchTab=(tab,sub)=>{if(mm32Saving){showToast('Workout is saving.','info');return}mm32SwitchOriginal(tab==='beats'?'dashboard':tab,sub);mm32SaveView()};
+    const mm32LoadOriginal=loadDraftForWorkoutDay;loadDraftForWorkoutDay=mm32LoadDraft;
+    const mm32RenderOriginal=renderWorkoutLogTab;renderWorkoutLogTab=function(){mm32RenderOriginal();mm32SaveView()};
+    const mm32PresetOriginal=window.selectWorkoutLogDay;window.selectWorkoutLogDay=n=>{if(!mm32CanReplace())return;mm32PresetOriginal(n);mm32RoutineName='';mm32Index=0;draftWorkoutRows=selectedMusclesForDay.flatMap(m=>getPresetExercises(m).map(mm32Template));renderWorkoutLogTab()};
+    const mm32MuscleOriginal=window.toggleMuscleGroupForDay;window.toggleMuscleGroupForDay=m=>{if(selectedMusclesForDay.includes(m)&&draftWorkoutRows.some(r=>r.muscleGroup===m&&r.sets.some(s=>s.logged||s.reps||s.weightKg))){showToast('Remove entered sets first, or keep this muscle group.','info');return}const was=selectedMusclesForDay.includes(m);mm32MuscleOriginal(m);if(!was){draftWorkoutRows=draftWorkoutRows.filter(r=>r.muscleGroup!==m).concat(getPresetExercises(m).map(mm32Template));renderWorkoutLogTab()}};
+    const mm32SuggestOriginal=window.applySuggestedExercisesForSelectedMuscles;window.applySuggestedExercisesForSelectedMuscles=force=>{if(!mm32CanReplace())return;draftWorkoutRows=selectedMusclesForDay.flatMap(m=>getPresetExercises(m).map(mm32Template));mm32Index=0;renderWorkoutLogTab()};
+    window.autofillPreviousSessionWeights=()=>{if(draftWorkoutRows.some(r=>r.sets.some(s=>s.logged))){showToast('Completed sets are protected.','info');return}let count=0;for(const r of draftWorkoutRows){const p=mm32Previous(r);if(p){r.sets=p.sets.map(s=>({...s,logged:false,rpe:''}));count++}}renderWorkoutLogTab();showToast(count?`Filled ${count} exercises from their latest matching session.`:'No matching earlier exercises.','info')};
+    window.saveWorkoutSessionLog=window.mm32Finish;
+    for(const id of ['wlog-core-summary','wlog-cardio-summary'])mm32El(id).addEventListener('input',mm32SaveDraft);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){mm32SaveDraft();mm32SaveView()}else{mm32Tick()}});
+    window.addEventListener('pagehide',()=>{mm32SaveDraft();mm32SaveView()});window.addEventListener('pageshow',mm32Tick);setInterval(()=>{const el=mm32El('mm32-elapsed');if(el&&!document.hidden)el.textContent=formatSecondsMMSS(mm32Elapsed())},1000);
+    function mm32RestoreView(){const v=mm32Read('view',{});if(typeof v.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&v.date<=getTodayDateStr())selectedDateStr=v.date;if(['log','plan'].includes(v.nutrition))mmNutritionSection=v.nutrition;const pending=mm32Read('draft:'+selectedDateStr,null);return ['dashboard','log','plan','workout','profile'].includes(v.tab)?v.tab:pending?.session?'workout':'dashboard'}
+
+    window.mm32SkipRest=()=>{mm32StopRest();mm32SaveDraft()};
+    function mm32RestorePending(){if(!userProfile)return;try{const prefix=mm32Key('pending:');for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k?.startsWith(prefix))continue;const d=k.slice(prefix.length),p=JSON.parse(localStorage.getItem(k));if(!p?.mm32SavedId)continue;const existing=workoutLogsByDate[d];if(existing?.mm32SavedId===p.mm32SavedId){localStorage.removeItem(k);i--;continue}if(!existing||existing.mm32SavedId===p.mm32PreviousSavedId||JSON.stringify(existing)===p.mm32PreviousLog){const {mm32PreviousSavedId,mm32PreviousLog,...record}=p;workoutLogsByDate[d]=record;getDayHabitState(d).workout=true;}else{showToast('A workout has an unsynced local copy; review your saved workout before editing.','info')}}}catch(e){}}
+    for(const name of ['changeSelectedDate','selectCalendarDate','jumpToTodayDate','jumpToWorkoutDate']){const original=window[name];window[name]=(...args)=>{if(mm32Saving){showToast('Workout is saving.','info');return}return original(...args)}}
+
     initStorageAndAuth();
   </script>
 <dialog aria-labelledby="mm-hyd-title" class="mm-dialog" id="mm-hydration-dialog"><div class="mm-dialog-head"><h2 id="mm-hyd-title">Hydration</h2><button aria-label="Close hydration" class="mm-button" onclick="this.closest('dialog').close()">Close</button></div><div class="mm-muted" id="mm-hyd-date"></div><div class="mm-hyd-summary"><svg aria-hidden="true" viewbox="0 0 120 150" width="100"><defs><clippath id="mm-glass-clip"><path d="M15 10H105L95 132Q94 140 86 140H34Q26 140 25 132Z"></path></clippath></defs><path d="M15 10H105L95 132Q94 140 86 140H34Q26 140 25 132Z" fill="var(--mm-ui-track)" stroke="var(--mm-ui-water)" stroke-width="2"></path><rect clip-path="url(#mm-glass-clip)" fill="var(--mm-ui-water)" height="130" id="mm-glass-fill" width="100" x="10" y="140"></rect></svg><div><small>Water logged</small><strong id="mm-hyd-total">0 L</strong><p class="mm-muted" id="mm-hyd-remaining"></p></div></div><div class="mm-three"><button class="mm-button" onclick="mmAddWater(250)">+250 ml</button><button class="mm-button" onclick="mmAddWater(500)">+500 ml</button><button class="mm-button" onclick="mmAddWater(1000)">+1 litre</button></div><div class="mm-two"><button class="mm-button" id="mm-glass-one" onclick="mmAddGlass(1)">1 glass</button><button class="mm-button" id="mm-glass-two" onclick="mmAddGlass(2)">2 glasses</button></div><form class="mm-inline-form" onsubmit="event.preventDefault();mmAddWater(Number(this.elements.amount.value));this.reset()"><label>Custom amount (ml)<input max="5000" min="1" name="amount" required="" step="1" type="number"/></label><button class="mm-primary">Add</button></form><details class="mm-fold" open=""><summary>Water history</summary><div class="mm-fold-content"><div id="mm-water-history"></div><button class="mm-button" onclick="mmUndoWater()">Undo last entry</button></div></details><details class="mm-fold"><summary>Daily target &amp; glass size</summary><form class="mm-fold-content" onsubmit="event.preventDefault();mmSaveWaterPrefs()"><label>Daily water target (ml)<input id="mm-water-target" max="10000" min="100" required="" step="1" type="number"/></label><label>Usual glass capacity (ml)<input id="mm-glass-size" max="2000" min="50" required="" step="1" type="number"/></label><small>Set a target appropriate for you. Follow any prescribed fluid restriction.</small><button class="mm-primary">Save target</button></form></details><details class="mm-fold"><summary>Hydration reminders</summary><form class="mm-fold-content" onsubmit="event.preventDefault();mmSaveReminder()"><label class="mm-check"><input id="mm-rem-enabled" type="checkbox"/> Enable reminders on this device</label><label>Repeat every<select id="mm-rem-interval"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></label><div class="mm-two mm-reminder-hours"><label>Start at<input id="mm-rem-start" required="" type="time"/></label><label>Stop at<input id="mm-rem-end" required="" type="time"/></label></div><label>Alert style<select id="mm-rem-mode"><option value="both">Full-screen + sound</option><option value="fullscreen">Full-screen alert</option><option value="sound">Sound + banner</option><option value="notification">System notification (if supported)</option></select></label><label>Snooze<select id="mm-rem-snooze"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></label><label class="mm-check"><input id="mm-rem-stop" type="checkbox"/> Pause when daily target is reached</label><small>Reminders work while MettleMap is open. Browser audio and notification permissions apply; closed-app alerts and lock-screen alarms are not supported.</small><button class="mm-primary">Save reminders</button><button class="mm-button" onclick="mmPreviewReminder()" type="button">Test reminder</button><p class="mm-muted" id="mm-rem-status" role="status"></p></form></details></dialog><dialog aria-labelledby="mm-water-alert-title" class="mm-dialog mm-water-alert" id="mm-water-alert"><div class="mm-alert-inner"><div class="mm-alert-drop">💧</div><h2 id="mm-water-alert-title">Time to hydrate</h2><p>Take a moment for a sip of water.</p><strong id="mm-alert-progress"></strong><button class="mm-primary" id="mm-alert-drink" onclick="mmReminderDrink()">Log a glass</button><button class="mm-button" onclick="mmDismissReminder(true)">Snooze</button><button class="mm-button" onclick="mmDismissReminder(false)">Dismiss</button></div></dialog><dialog aria-labelledby="mm-release-title" aria-describedby="mm-release-sub" class="mm-dialog" id="mm-release-dialog">
@@ -6236,5 +6231,18 @@ Developed by CtrlAltCreate | Powered by AI`;
     <div class="mm-release-actions"><button class="mm-primary" id="mm-release-continue" type="button" autofocus>Got it — Continue</button></div>
     <p class="mm-release-credit">Built with purpose. Driven by progress.<br>Developed by CtrlAltCreate | Powered by AI</p>
   </div>
-</dialog></body>
+</dialog><dialog id="mm-welcome-dialog" aria-labelledby="mm-welcome-title" aria-describedby="mm-welcome-desc">
+<div class="mm-welcome-body">
+<div class="mm-welcome-kicker" id="mm-welcome-kicker">WELCOME TO METTLEMAP</div>
+<h2 id="mm-welcome-title">Your fitness journey starts here.</h2><p id="mm-welcome-desc">Track smarter, build healthy habits and stay consistent.</p>
+<ul class="mm-welcome-features"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M5 8v8m3-11v14m8-14v14m3-11v8"/></svg><div><strong>Daily progress & workouts</strong><br><span>Calories, macros, body progress, sets and rest timers.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v14H3z M12 10a4 4 0 1 0 0 8 4 4 0 1 0 0-8"/></svg><div><strong>AI Snap & Log</strong><br><span>Analyse meal photos, adjust portions and edit saved food analysis.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v8m4-8v8m-4 0h4m-2 0v10m14-18v18m0-18c-5 3-5 8 0 8"/></svg><div><strong>Meal plans & recipes</strong><br><span>Personalised meal choices, swaps and shareable recipes.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13"/></svg><div><strong>Hydration & steps</strong><br><span>Custom water goals, in-app reminders and activity logging.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v8H3zM17 13h4v8h-4z"/></svg><div><strong>Personalisation & backup</strong><br><span>Choose your theme and manage cloud backup.</span></div></li></ul>
+<section class="mm-welcome-install"><h3>Add MettleMap to your Home Screen</h3><p>Open the app with one tap — no app store download required.</p><p id="mm-welcome-installed" hidden>You appear to be using a Home Screen app already. You can skip these steps.</p>
+<div class="mm-welcome-switch" role="group" aria-label="Choose your phone"><button type="button" class="mm-button" id="mm-welcome-ios-btn" aria-pressed="false">iPhone / iPad</button><button type="button" class="mm-button" id="mm-welcome-android-btn" aria-pressed="true">Android</button></div>
+<div id="mm-welcome-ios" hidden><ol><li>Open MettleMap in Safari.</li><li>Tap Share (or Page Menu, then Share).</li><li>Choose Add to Home Screen. Enable Open as Web App if offered.</li><li>Tap Add.</li></ol></div>
+<div id="mm-welcome-android"><ol><li>Open MettleMap in Chrome.</li><li>Open the three-dot menu.</li><li>Choose Install and create shortcut, Add to Home screen, or Install app, depending on your browser.</li><li>Choose Create shortcut if shown, then confirm Add or Install.</li></ol></div>
+<p>You can revisit this guide in Profile at any time. A Home Screen shortcut does not guarantee offline access or background alarms.</p></section>
+<div class="mm-welcome-actions"><button type="button" id="mm-welcome-done" class="mm-primary" autofocus>Let’s get started</button><button type="button" id="mm-welcome-skip" class="mm-button">Skip for now</button></div>
+<p class="mm-welcome-credit">Built with purpose. Driven by progress.<br>Developed by CtrlAltCreate | Powered by AI</p>
+</div></dialog>
+</body>
 </html>
