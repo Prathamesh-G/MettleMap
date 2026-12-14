@@ -780,7 +780,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <p class="mm-splash-quote" id="mm-splash-quote"></p>
 <div class="splash-caption">Getting you ready<span class="splash-dot">...</span></div>
 <p id="mm-boot-status" aria-live="polite" style="max-width:290px;margin:0;color:#d3e5d7;font:400 13px/1.5 system-ui,sans-serif;text-align:center">Starting MettleMap…</p>
-<div id="mm-boot-recovery" hidden style="max-width:300px;text-align:center"><button id="mm-boot-retry" type="button" style="border:0;border-radius:12px;background:#c9f78c;color:#18352b;font:700 15px system-ui,sans-serif;padding:12px 24px;cursor:pointer">Retry loading</button><p style="font:400 12px/1.5 system-ui,sans-serif;color:#a7b6ad;margin:10px 0 0">Retrying does not delete your saved data. Check your internet connection if loading continues to fail.</p><small id="mm-boot-code" style="color:#a7b6ad;font:400 11px system-ui,sans-serif"></small></div>
+<div id="mm-boot-recovery" hidden style="max-width:300px;text-align:center"><button id="mm-boot-retry" type="button" style="border:0;border-radius:12px;background:#c9f78c;color:#18352b;font:700 15px system-ui,sans-serif;padding:12px 24px;cursor:pointer">Retry loading</button><button id="mm-boot-alt" type="button" style="display:block;margin:10px auto 0;background:transparent;border:1px solid #557565;border-radius:12px;color:#d3e5d7;padding:10px 16px;font:600 13px system-ui;cursor:pointer">Try alternate connection</button><p style="font:400 12px/1.5 system-ui,sans-serif;color:#a7b6ad;margin:10px 0 0">Retrying does not delete your saved data. Check your internet connection if loading continues to fail.</p><small id="mm-boot-code" style="color:#a7b6ad;font:400 11px system-ui,sans-serif"></small></div>
 </div>
 </div>
 <style>.hidden{display:none!important}#mm-boot-recovery[hidden]{display:none!important}#fitcoach-splash{overflow-y:auto}#fitcoach-splash .splash-inner{padding:20px 12px;box-sizing:border-box;max-height:100%}</style>
@@ -789,9 +789,12 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
   var done=false,stage='dependencies',slow=false,timer;
   var status=document.getElementById('mm-boot-status'),recovery=document.getElementById('mm-boot-recovery'),code=document.getElementById('mm-boot-code');
   var labels={dependencies:'Loading app components…',auth:'Connecting to your account…',profile:'Loading your saved profile…',local:'Reading device storage…',render:'Preparing your dashboard…',workout:'Restoring workout and navigation…',setup:'Preparing profile setup…'};
-  function expose(message){if(done)return;status.textContent=message;recovery.hidden=false;code.textContent='Startup stage: '+stage+' · v3.2.1';}
-  window.mmBoot={phase:function(next){if(done)return;stage=next;status.textContent=(slow?'Still working: ':'')+(labels[stage]||'Loading…');if(slow)code.textContent='Startup stage: '+stage+' · v3.2.1';},ready:function(){done=true;clearTimeout(timer);},fail:function(error){if(done)return;clearTimeout(timer);console.error('MettleMap startup failed at '+stage,error);expose('MettleMap could not finish loading. Please retry.');}};
-  document.getElementById('mm-boot-retry').addEventListener('click',function(){window.location.reload();});
+  function expose(message){if(done)return;status.textContent=message;recovery.hidden=false;code.textContent='Startup stage: '+stage+' · v3.2.2';}
+  window.mmBoot={phase:function(next){if(done)return;stage=next;status.textContent=(slow?'Still working: ':'')+(labels[stage]||'Loading…');if(slow)code.textContent='Startup stage: '+stage+' · v3.2.2';},ready:function(){done=true;clearTimeout(timer);},fail:function(error){if(done)return;clearTimeout(timer);console.error('MettleMap startup failed at '+stage,error);expose(error?.message?.startsWith('Profile connection')?error.message:'MettleMap could not finish loading. Please retry.');}};
+  function retry(mode){var u=new URL(location.href);if(mode)u.searchParams.set('mmConnection','poll');else u.searchParams.delete('mmConnection');location.replace(u.toString());}
+  window.mmRetryConnection=retry;
+  document.getElementById('mm-boot-retry').addEventListener('click',function(){retry(false);});
+  document.getElementById('mm-boot-alt').addEventListener('click',function(){retry(true);});
   timer=setTimeout(function(){slow=true;expose('Loading is taking longer than usual. You can retry or allow it to finish.');},12000);
   window.addEventListener('error',function(event){if(done)return;if(event.target===window||(event.target&&event.target.tagName==='SCRIPT'))window.mmBoot.fail(event.error||new Error('App component failed to load'));},true);
   window.addEventListener('unhandledrejection',function(event){if(!done)window.mmBoot.fail(event.reason);});
@@ -2009,7 +2012,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, initializeFirestore, doc, setDoc, getDoc, getDocFromServer, getDocFromCache, collection, onSnapshot, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // --- GLOBAL STATE ---
     const DAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -2128,6 +2131,45 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
     let googleDriveToken = null;
     let appId = typeof __app_id !== 'undefined' ? __app_id : 'fitcoach-ai-15e87';
     let useCloud = false;
+    let mmRecoveryMode = false, mmProfileOwner = null;
+    const mmConnectionAlt = new URLSearchParams(location.search).get('mmConnection') === 'poll';
+    function mmBound(promise, ms, label){let timeout;return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Object.assign(new Error(label+' timed out'),{code:'mm/timeout'})),ms)})]).finally(()=>clearTimeout(timeout));}
+    function mmProfileCacheKey(uid){return 'mettlemap-profile-cache-v1:'+encodeURIComponent(uid);}
+    function mmProfileValid(p){return !!(p&&typeof p.name==='string'&&p.metrics&&p.schedule);}
+    function mmReadVerifiedLocal(user){
+      if(!user?.uid)return null;
+      try {
+        const raw=localStorage.getItem('fitcoach_ai_state_v1')||(window.name.startsWith('FITCOACH:')?window.name.slice(9):null);
+        const saved=JSON.parse(raw||'null');if(!mmProfileValid(saved?.profile))return null;
+        if(saved.ownerUid)return saved.ownerUid===user.uid?saved:null;
+        // Legacy records had no UID; only accept a matching authenticated email.
+        const email=String(user.email||'').trim().toLowerCase();
+        const legacyEmail=String(saved.googleEmail||'').trim().toLowerCase();
+        const profileEmail=String(saved.profile.googleEmail||'').trim().toLowerCase();
+        return email&&email===legacyEmail&&(!profileEmail||profileEmail===email)?saved:null;
+      }catch(e){return null;}
+    }
+    function mmRecoveryBanner(){
+      const panel=document.createElement('section');panel.id='mm-recovery-banner';panel.setAttribute('role','status');
+      panel.style.cssText='position:sticky;top:0;z-index:1000;background:#142d24;color:#eff8f0;padding:14px max(12px,env(safe-area-inset-left));font:14px/1.4 system-ui,sans-serif;box-shadow:0 2px 10px #0003';
+      panel.innerHTML='<strong>Saved data · read-only</strong><p style="margin:5px 0 10px">Cloud profile could not be reached. This is a device copy, not live data. Logging and editing are disabled until you reconnect. Your original records and workout drafts are preserved.</p><div style="display:flex;flex-wrap:wrap;gap:8px" id="mm-recovery-nav"></div>';
+      const nav=panel.querySelector('#mm-recovery-nav');
+      const add=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='background:#c9f78c;color:#18352b;border:0;border-radius:8px;padding:8px 10px;font:600 12px system-ui;cursor:pointer';b.onclick=fn;nav.appendChild(b);};
+      add('Reconnect',()=>window.mmRetryConnection(false));add('Alternate connection',()=>window.mmRetryConnection(true));add('Export backup',()=>window.exportBackupJsonFile());
+      for(const [tab,label] of [['dashboard','Home'],['log','Nutrition'],['workout','Workout'],['profile','Profile']])add(label,()=>switchTab(tab));
+      document.body.prepend(panel);
+    }
+    function mmOpenRecovery(profile,saved){
+      if(!mmProfileValid(profile))return false;
+      mmRecoveryMode=true;useCloud=false;googleDriveToken=null;userProfile=profile;
+      if(unsubscribeMeals){unsubscribeMeals();unsubscribeMeals=null;}
+      // Never use another account's meals or pending changes.
+      allMeals=Array.isArray(saved?.meals)?saved.meals:[];
+      if(saved){customShortcuts=Array.isArray(saved.shortcuts)&&saved.shortcuts.length?saved.shortcuts:customShortcuts;dailyHabits=saved.habits||{};dailyHealthLogs=saved.healthLogs||{};workoutLogsByDate=saved.workoutLogs||{};bodyProgressLogs=saved.bodyProgressLogs||{};}
+      document.getElementById('sync-status-text').textContent='Read-only saved copy · cloud unavailable';
+      const shell=document.getElementById('app-shell');shell.inert=true;
+      mmRecoveryBanner();enterMainApp();return true;
+    }
 
     const __firebase_config = JSON.stringify({
       apiKey: "AIzaSyDDnS2ox8vawpKGLNozsAvCGeGo4e1CKC8",
@@ -2702,7 +2744,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
           const firebaseConfig = JSON.parse(__firebase_config);
           const app = initializeApp(firebaseConfig);
           auth = getAuth(app);
-          db = getFirestore(app);
+          db = mmConnectionAlt ? initializeFirestore(app,{experimentalForceLongPolling:true,experimentalAutoDetectLongPolling:false}) : getFirestore(app);
 
           onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -2746,13 +2788,23 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
       let snap;
       try {
         const profRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'main');
-        snap = await getDoc(profRef);
+        snap = await mmBound(getDocFromServer(profRef),8000,'Profile connection');
       } catch (e) {
-        // A failed read is not proof that this is a new account. Preserve the profile and offer retry.
-        throw new Error('Could not load your saved profile. Please check your connection and retry.');
+        // A failed server read must never open onboarding or enable cloud writes from a stale profile.
+        const user=currentUser;
+        if(auth?.currentUser?.uid!==user?.uid)throw new Error('Profile connection changed. Retry loading.');
+        const saved=mmReadVerifiedLocal(user);
+        let cached=null;
+        try{const c=await mmBound(getDocFromCache(doc(db,'artifacts',appId,'users',user.uid,'profile','main')),1200,'Profile cache');if(c.exists())cached=c.data();}catch(_){}
+        if(!mmProfileValid(cached)){try{cached=JSON.parse(localStorage.getItem(mmProfileCacheKey(user.uid))||'null')?.profile}catch(_){} }
+        const profile=mmProfileValid(saved?.profile)?saved.profile:cached;
+        if(auth?.currentUser?.uid===user.uid&&mmOpenRecovery(profile,saved))return;
+        throw new Error('Profile connection unavailable. Try alternate connection or switch between Wi-Fi and mobile data. No verified saved profile was found on this device.');
       }
       if (snap.exists()) {
         userProfile = snap.data();
+        mmProfileOwner=currentUser.uid;
+        try{localStorage.setItem(mmProfileCacheKey(currentUser.uid),JSON.stringify({profile:userProfile,savedAt:Date.now()}))}catch(_){}
         if (userProfile.customGeminiApiKey) customGeminiApiKey = userProfile.customGeminiApiKey;
         startMealListener();
         enterMainApp();
@@ -2792,9 +2844,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
     }
 
     function persistFallbackState() {
+      if(mmRecoveryMode)return;
       try {
         const payload = JSON.stringify({
           profile: userProfile,
+          ownerUid: mmProfileOwner && mmProfileOwner===currentUser?.uid ? mmProfileOwner : null,
           meals: allMeals,
           shortcuts: customShortcuts,
           habits: dailyHabits,
@@ -2810,6 +2864,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
     }
 
     async function persistProfileExtrasToCloud() {
+      if(mmRecoveryMode)return;
       if(userProfile) userProfile.habits = dailyHabits;
       persistFallbackState();
       if (useCloud && currentUser && userProfile) {
@@ -2874,6 +2929,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
 
         await restoreFromGoogleDriveAppDataIfNewer();
         await loadUserProfileFromCloud();
+        if(mmRecoveryMode)return;
         await persistProfileExtrasToCloud();
         updateGoogleAccountUI();
         showToast(`Signed in with ${googleUserEmail || 'Gmail'}!`, 'success');
@@ -3223,7 +3279,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
       updateGoogleAccountUI();
       updateGeminiKeyBadge();
       window.mmBoot.phase('workout');
-      mm32RestorePending();
+      if(!mmRecoveryMode)mm32RestorePending();
       const mm32Tab = mm32RestoreView();
       loadDraftForWorkoutDay();
       renderProfileTab();
@@ -6079,6 +6135,7 @@ Developed by CtrlAltCreate | Powered by AI`;
 
     // --- RELEASE NOTES: edit the first entry/version and prepend the new release for each deployment. ---
     const MM_RELEASES = [
+      {version:'3.2.2',title:'Profile Connection Recovery',date:'14 Dec 2026',changes:[['Bounded profile connection','A slow or failed profile request no longer waits indefinitely. An alternate connection option and read-only verified saved-data recovery are available.']]},
       {version:'3.2.1',title:'Startup Reliability',date:'14 Dec 2026',changes:[['Reliable launch','The startup screen remains visible until account, profile and app screens are ready. Slow or failed loading offers a safe retry without clearing records.']]},
       {version:'3.2',title:'Train Smarter',date:'14 Dec 2026',changes:[
         ['Training cockpit','Start, pause and finish workouts; enter completed sets, warm-ups and optional effort ratings.'],
@@ -6136,6 +6193,7 @@ Developed by CtrlAltCreate | Powered by AI`;
     function mmOpenReleaseNotes(manual=false){if(!mmReleaseReady())return false;const key=mmReleaseKey();if(!manual&&mmHasSeenRelease(key))return false;mmRenderReleaseNotes();document.getElementById('mm-release-kicker').textContent=manual?'RELEASE NOTES':'NEW UPDATE';document.getElementById('mm-release-continue').textContent=manual?'Close':'Got it — Continue';mmReleaseOpenKey=key;try{mmReleaseDialog.showModal();return true}catch(e){mmReleaseOpenKey=null;return false}}
     window.mmShowReleaseHistory=()=>mmOpenReleaseNotes(true);
     function mmScheduleReleaseNotes(){
+      if(mmRecoveryMode)return;
       clearTimeout(mmReleaseTimer);
       if(!userProfile||(!mmWelcomePending()&&mmHasSeenRelease(mmReleaseKey())))return;
       mmReleaseTimer=setTimeout(()=>{
@@ -6190,7 +6248,7 @@ Developed by CtrlAltCreate | Powered by AI`;
     const mm32Copy=x=>JSON.parse(JSON.stringify(x));
     const mm32Key=(kind)=>'mettlemap-32:'+encodeURIComponent(currentUser?.uid||'local-device')+':'+kind;
     const mm32Read=(kind,fallback)=>{try{return JSON.parse(localStorage.getItem(mm32Key(kind))||'null')??fallback}catch(e){return fallback}};
-    function mm32Write(kind,value){try{localStorage.setItem(mm32Key(kind),JSON.stringify(value));return true}catch(e){return false}}
+    function mm32Write(kind,value){if(mmRecoveryMode)return false;try{localStorage.setItem(mm32Key(kind),JSON.stringify(value));return true}catch(e){return false}}
     const mm32El=id=>document.getElementById(id);
     let mm32Date=null,mm32Owner=null,mm32Index=0,mm32Session=null,mm32Deadline=0,mm32RoutineName='',mm32Saving=false;
     let mm32RestPrefs={auto:true,sound:true,vibration:true,seconds:90};
@@ -6198,7 +6256,7 @@ Developed by CtrlAltCreate | Powered by AI`;
     function mm32Done(s){return s.logged===true&&mm32Valid(s)}
     function mm32Stats(rows=draftWorkoutRows){let sets=0,total=0,exercises=0,volume=0;for(const r of rows){total+=r.sets.length;const done=r.sets.filter(mm32Done);sets+=done.length;if(done.length&&done.length===r.sets.length)exercises++;for(const s of done)volume+=Number(s.weightKg||0)*Number(s.reps)}return {sets,total,exercises,volume:Math.round(volume*100)/100}}
     function mm32Elapsed(){if(!mm32Session)return Math.max(0,Number(workoutLogsByDate[selectedDateStr]?.durationSeconds)||0);return Math.floor((mm32Session.elapsedMs+(mm32Session.runningSince?Math.max(0,Date.now()-mm32Session.runningSince):0))/1000)}
-    function mm32SaveDraft(){if(!userProfile||!mm32Date||mm32Owner!==mm32Key('owner')||mm32Saving)return false;const ok=mm32Write('draft:'+mm32Date,{rows:draftWorkoutRows,muscles:selectedMusclesForDay,split:workoutLogDay,index:mm32Index,session:mm32Session,deadline:mm32Deadline,restSeconds:restTimerSeconds,routineName:mm32RoutineName,baseSavedId:workoutLogsByDate[mm32Date]?.mm32SavedId||null,core:mm32El('wlog-core-summary').value,cardio:mm32El('wlog-cardio-summary').value});const label=mm32El('mm32-draft-status');if(label)label.textContent=ok?'Draft saved on this device':'Device storage unavailable — save workout before leaving';return ok}
+    function mm32SaveDraft(){if(mmRecoveryMode)return false;if(!userProfile||!mm32Date||mm32Owner!==mm32Key('owner')||mm32Saving)return false;const ok=mm32Write('draft:'+mm32Date,{rows:draftWorkoutRows,muscles:selectedMusclesForDay,split:workoutLogDay,index:mm32Index,session:mm32Session,deadline:mm32Deadline,restSeconds:restTimerSeconds,routineName:mm32RoutineName,baseSavedId:workoutLogsByDate[mm32Date]?.mm32SavedId||null,core:mm32El('wlog-core-summary').value,cardio:mm32El('wlog-cardio-summary').value});const label=mm32El('mm32-draft-status');if(label)label.textContent=ok?'Draft saved on this device':'Device storage unavailable — save workout before leaving';return ok}
     function mm32SaveView(){if(!userProfile||mm32El('app-shell').classList.contains('hidden'))return;mm32Write('view',{tab:mm32El('app-shell').dataset.mmActiveTab||'dashboard',date:selectedDateStr,nutrition:mmNutritionSection});}
     function mm32LoadDraft(){const owner=mm32Key('owner');if(mm32Date===selectedDateStr&&mm32Owner===owner)return;mm32SaveDraft();clearInterval(restTimerInterval);restTimerInterval=null;mm32Date=selectedDateStr;mm32Owner=owner;mm32Index=0;mm32Session=null;mm32Deadline=0;mm32RoutineName='';mm32RestPrefs={auto:true,sound:true,vibration:true,seconds:90,...mm32Read('rest',{})};restTimerPreset=Number(mm32RestPrefs.seconds)||90;restTimerSeconds=restTimerPreset;const saved=mm32Read('draft:'+selectedDateStr,null);const log=workoutLogsByDate[selectedDateStr];if(saved&&Array.isArray(saved.rows)&&(!log?.mm32SavedId||log.mm32SavedId!==saved.session?.id)){draftWorkoutRows=saved.rows.map(normalizeExerciseRow);selectedMusclesForDay=Array.isArray(saved.muscles)?saved.muscles.filter(x=>ALL_MUSCLE_GROUPS.includes(x)):['Chest','Triceps'];workoutLogDay=saved.split||1;mm32Index=Math.max(0,Math.min(saved.index||0,draftWorkoutRows.length-1));mm32Session=saved.session||null;mm32Deadline=Number(saved.deadline)||0;restTimerSeconds=Number(saved.restSeconds)||0;mm32RoutineName=String(saved.routineName||'');mm32El('wlog-core-summary').value=saved.core||'';mm32El('wlog-cardio-summary').value=saved.cardio||'';if(mm32Deadline)mm32StartTick();return}
       if(log?.exercises?.length){draftWorkoutRows=log.exercises.map(raw=>{const r=normalizeExerciseRow(raw);r.sets.forEach(s=>{if(mm32Valid(s))s.logged=true});return r});selectedMusclesForDay=log.selectedMuscles?.length?[...log.selectedMuscles]:[...new Set(draftWorkoutRows.map(r=>r.muscleGroup).filter(Boolean))];workoutLogDay=log.splitDay||1;mm32El('wlog-core-summary').value=log.coreSummary||'';mm32El('wlog-cardio-summary').value=log.cardioSummary||'';return}
