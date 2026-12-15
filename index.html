@@ -6209,6 +6209,7 @@ Developed by CtrlAltCreate | Powered by AI`;
 
     // --- RELEASE NOTES: edit the first entry/version and prepend the new release for each deployment. ---
     const MM_RELEASES = [
+      {version:'3.3.5',title:'Fresh Start',date:'15 Dec 2026',changes:[['Today on every launch','Open directly on Home with the current local date, not the last viewed tab or date.'],['Midnight rollover','The app switches to the new day while open, or as soon as it resumes. Previous workouts and drafts stay attached to their original date.'],['Session recovery retained','Same-day workout drafts and timers still recover when you open Workout. Historical dates remain available through the calendar.']]},
       {version:'3.3.4',title:'Compact Workout',date:'14 Dec 2026',changes:[['Exercise-first layout','Add another exercise below the session list. The selector closes after adding an exercise, and the editor becomes the focus.'],['Simpler set logging','Warm-up / working and optional RPE controls are hidden by default. Enable them under Profile → Workout settings.'],['Compact previous performance','Last-session information is condensed. New exercises retain one set even when starting a workout. Existing set records are preserved.']]},
       {version:'3.3.3',title:'Personal Records Layout Fix',date:'14 Dec 2026',changes:[['Readable personal records','Exercise names use the full card width, PR badges wrap onto separate rows, and metrics remain visible on narrow screens. No changes to workout data or PR calculations.']]},
       {version:'3.3.2',title:'One Set, Your Way',date:'14 Dec 2026',changes:[['One set by default','New manual and built-in preset exercises begin with one blank set. Use Add set to create additional sets.'],['Keep your existing training','Saved workouts, unfinished drafts and user-defined preset set counts are preserved.']]},
@@ -6337,8 +6338,9 @@ Developed by CtrlAltCreate | Powered by AI`;
     function mm32Stats(rows=draftWorkoutRows){let sets=0,total=0,exercises=0,volume=0;for(const r of rows){total+=r.sets.length;const done=r.sets.filter(mm32Done);sets+=done.length;if(done.length&&done.length===r.sets.length)exercises++;for(const s of done)volume+=Number(s.weightKg||0)*Number(s.reps)}return {sets,total,exercises,volume:Math.round(volume*100)/100}}
     function mm32Elapsed(){if(!mm32Session)return Math.max(0,Number(workoutLogsByDate[selectedDateStr]?.durationSeconds)||0);return Math.floor((mm32Session.elapsedMs+(mm32Session.runningSince?Math.max(0,Date.now()-mm32Session.runningSince):0))/1000)}
     function mm32SaveDraft(){if(mmRecoveryMode)return false;if(!userProfile||!mm32Date||mm32Owner!==mm32Key('owner')||mm32Saving)return false;const ok=mm32Write('draft:'+mm32Date,{manualPlan:true,rows:draftWorkoutRows,muscles:selectedMusclesForDay,split:workoutLogDay,index:mm32Index,session:mm32Session,deadline:mm32Deadline,restSeconds:restTimerSeconds,routineName:mm32RoutineName,baseSavedId:workoutLogsByDate[mm32Date]?.mm32SavedId||null,core:mm32El('wlog-core-summary').value,cardio:mm32El('wlog-cardio-summary').value});const label=mm32El('mm32-draft-status');if(label)label.textContent=ok?'Draft saved on this device':'Device storage unavailable — save workout before leaving';return ok}
-    function mm32SaveView(){if(!userProfile||mm32El('app-shell').classList.contains('hidden'))return;mm32Write('view',{tab:mm32El('app-shell').dataset.mmActiveTab||'dashboard',date:selectedDateStr,nutrition:mmNutritionSection});}
-    function mm32LoadDraft(){const owner=mm32Key('owner');if(mm32Date===selectedDateStr&&mm32Owner===owner)return;mm32SaveDraft();clearInterval(restTimerInterval);restTimerInterval=null;mm32Date=selectedDateStr;mm32Owner=owner;mm32Index=0;mm32Session=null;mm32Deadline=0;mm32RoutineName='';mm32RestPrefs={auto:true,sound:true,vibration:true,seconds:90,...mm32Read('rest',{})};restTimerPreset=Number(mm32RestPrefs.seconds)||90;restTimerSeconds=restTimerPreset;const saved=mm32Read('draft:'+selectedDateStr,null);const log=workoutLogsByDate[selectedDateStr];if(saved&&Array.isArray(saved.rows)&&!mm33UntouchedLegacyDefault(saved,log)&&(!log?.mm32SavedId||log.mm32SavedId!==saved.session?.id)){draftWorkoutRows=saved.rows.map(normalizeExerciseRow);selectedMusclesForDay=Array.isArray(saved.muscles)?saved.muscles.filter(x=>ALL_MUSCLE_GROUPS.includes(x)):[];workoutLogDay=saved.split??0;mm32Index=Math.max(0,Math.min(saved.index||0,draftWorkoutRows.length-1));mm32Session=saved.session||null;mm32Deadline=Number(saved.deadline)||0;restTimerSeconds=Number(saved.restSeconds)||0;mm32RoutineName=String(saved.routineName||'');mm32El('wlog-core-summary').value=saved.core||'';mm32El('wlog-cardio-summary').value=saved.cardio||'';if(mm32Deadline)mm32StartTick();return}
+    // View state is intentionally not persisted; workout drafts remain date-scoped.
+    function mm32SaveView(){}
+    function mm32LoadDraft(){const owner=mm32Key('owner');if(mm32Date===selectedDateStr&&mm32Owner===owner)return;mm32SaveDraft();clearInterval(restTimerInterval);restTimerInterval=null;mm32Date=selectedDateStr;mm32Owner=owner;mm32Index=0;mm32Session=null;mm32Deadline=0;mm32RoutineName='';mm32RestPrefs={auto:true,sound:true,vibration:true,seconds:90,...mm32Read('rest',{})};restTimerPreset=Number(mm32RestPrefs.seconds)||90;restTimerSeconds=restTimerPreset;const saved=mm32Read('draft:'+selectedDateStr,null);const log=workoutLogsByDate[selectedDateStr];if(saved&&Array.isArray(saved.rows)&&!mm33UntouchedLegacyDefault(saved,log)&&(!log?.mm32SavedId||log.mm32SavedId!==saved.session?.id)){draftWorkoutRows=saved.rows.map(normalizeExerciseRow);selectedMusclesForDay=Array.isArray(saved.muscles)?saved.muscles.filter(x=>ALL_MUSCLE_GROUPS.includes(x)):[];workoutLogDay=saved.split??0;mm32Index=Math.max(0,Math.min(saved.index||0,draftWorkoutRows.length-1));mm32Session=saved.session||null;mm32Deadline=Number(saved.deadline)||0;restTimerSeconds=Number(saved.restSeconds)||0;mm32RoutineName=String(saved.routineName||'');mm32El('wlog-core-summary').value=saved.core||'';mm32El('wlog-cardio-summary').value=saved.cardio||'';mm335PauseOldDraft();if(mm32Deadline)mm32StartTick();return}
       if(log?.exercises?.length){draftWorkoutRows=log.exercises.map(raw=>{const r=normalizeExerciseRow(raw);r.sets.forEach(s=>{if(mm32Valid(s))s.logged=true});return r});selectedMusclesForDay=log.selectedMuscles?.length?[...log.selectedMuscles]:[...new Set(draftWorkoutRows.map(r=>r.muscleGroup).filter(Boolean))];workoutLogDay=log.splitDay??0;mm32El('wlog-core-summary').value=log.coreSummary||'';mm32El('wlog-cardio-summary').value=log.cardioSummary||'';return}
       selectedMusclesForDay=[];workoutLogDay=0;draftWorkoutRows=[];mm32El('wlog-core-summary').value='';mm32El('wlog-cardio-summary').value='';
     }
@@ -6405,9 +6407,47 @@ Developed by CtrlAltCreate | Powered by AI`;
     window.autofillPreviousSessionWeights=()=>{if(draftWorkoutRows.some(r=>r.sets.some(s=>s.logged))){showToast('Completed sets are protected.','info');return}let count=0;for(const r of draftWorkoutRows){const p=mm32Previous(r);if(p){r.sets=p.sets.map(s=>({...s,logged:false,rpe:''}));count++}}renderWorkoutLogTab();showToast(count?`Filled ${count} exercises from their latest matching session.`:'No matching earlier exercises.','info')};
     window.saveWorkoutSessionLog=window.mm32Finish;
     for(const id of ['wlog-core-summary','wlog-cardio-summary'])mm32El(id).addEventListener('input',mm32SaveDraft);
-    document.addEventListener('visibilitychange',()=>{if(document.hidden){mm32SaveDraft();mm32SaveView()}else{mm32Tick()}});
-    window.addEventListener('pagehide',()=>{mm32SaveDraft();mm32SaveView()});window.addEventListener('pageshow',mm32Tick);setInterval(()=>{const el=mm32El('mm32-elapsed');if(el&&!document.hidden)el.textContent=formatSecondsMMSS(mm32Elapsed())},1000);
-    function mm32RestoreView(){const v=mm32Read('view',{});if(typeof v.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&v.date<=getTodayDateStr())selectedDateStr=v.date;if(['log','plan'].includes(v.nutrition))mmNutritionSection=v.nutrition;const pending=mm32Read('draft:'+selectedDateStr,null);return ['dashboard','log','plan','workout','profile'].includes(v.tab)?v.tab:pending?.session?'workout':'dashboard'}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){mm32SaveDraft()}else{mm335Resume()}});
+    window.addEventListener('pagehide',()=>{mm32SaveDraft()});window.addEventListener('pageshow',mm335Resume);window.addEventListener('focus',mm335Resume);setInterval(()=>{if(document.hidden)return;mm335CheckDay();const el=mm32El('mm32-elapsed');if(el)el.textContent=formatSecondsMMSS(mm32Elapsed())},1000);
+    // 3.3.5: the wall-clock day and selected historical date are separate.
+    let mm335ObservedDay=getTodayDateStr();
+    function mm32RestoreView(){
+      mm335ObservedDay=getTodayDateStr();
+      selectedDateStr=mm335ObservedDay;
+      const date=parseYMD(selectedDateStr);
+      foodCalYear=date.getFullYear();foodCalMonth=date.getMonth();
+      mmNutritionSection='log';
+      return 'dashboard';
+    }
+    function mm335DayEnd(date){const end=parseYMD(date);end.setDate(end.getDate()+1);return end.getTime()}
+    // Pause a previous-day timer at the date boundary, never erase its sets or notes.
+    function mm335PauseOldDraft(){
+      if(!mm32Date||mm32Date>=getTodayDateStr())return;
+      const end=mm335DayEnd(mm32Date);
+      if(mm32Session?.runningSince&&mm32Session.runningSince<end){
+        mm32Session.elapsedMs=(Number(mm32Session.elapsedMs)||0)+Math.max(0,end-mm32Session.runningSince);
+        mm32Session.runningSince=0;
+        mm32StopRest();
+      }else if(mm32Deadline&&mm32Deadline<=Date.now())mm32StopRest();
+    }
+    function mm335CheckDay(){
+      const today=getTodayDateStr();
+      if(today===mm335ObservedDay||!userProfile||mm32El('app-shell').classList.contains('hidden')||mm32Saving)return false;
+      // Keep the prior day intact before changing the shared dashboard date.
+      if(mm32Date&&mm32Date!==today){mm335PauseOldDraft();mm32SaveDraft()}
+      mm335ObservedDay=today;
+      selectedDateStr=today;
+      const date=parseYMD(today);foodCalYear=date.getFullYear();foodCalMonth=date.getMonth();
+      mmNutritionSection='log';
+      for(const id of ['mm32-summary','mm-exercise-dialog','mm-hydration-dialog','mm-water-alert']){const dialog=mm32El(id);if(dialog?.open)dialog.close()}
+      window.toggleFoodCalendarDrawer(false);
+      loadDraftForWorkoutDay();
+      renderDashboard();updatePlanHeader();renderWorkoutLogTab();
+      window.switchTab('dashboard');
+      return true;
+    }
+    function mm335Resume(){if(!document.hidden){mm335CheckDay();mm32Tick()}}
+
 
     window.mm32SkipRest=()=>{mm32StopRest();mm32SaveDraft()};
     function mm32RestorePending(){if(!userProfile)return;try{const prefix=mm32Key('pending:');for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k?.startsWith(prefix))continue;const d=k.slice(prefix.length),p=JSON.parse(localStorage.getItem(k));if(!p?.mm32SavedId)continue;const existing=workoutLogsByDate[d];if(existing?.mm32SavedId===p.mm32SavedId){localStorage.removeItem(k);i--;continue}if(!existing||existing.mm32SavedId===p.mm32PreviousSavedId||JSON.stringify(existing)===p.mm32PreviousLog){const {mm32PreviousSavedId,mm32PreviousLog,...record}=p;workoutLogsByDate[d]=record;getDayHabitState(d).workout=true;}else{showToast('A workout has an unsynced local copy; review your saved workout before editing.','info')}}}catch(e){}}
