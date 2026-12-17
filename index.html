@@ -820,6 +820,105 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 #workout-pr-analyzer .mm-pr-metrics>div{min-width:0;overflow-wrap:anywhere;white-space:normal;}
 </style>
 <style id="mm34-coach-style">.mm34-meal-wrap{min-width:0;display:grid;gap:6px}.mm34-coach{min-width:0;overflow-wrap:anywhere;margin:0 0 6px;padding:9px 12px;border:1px solid var(--mm-ui-line,#b0c5b7);border-radius:14px;background:var(--mm-ui-card,transparent)}.mm34-coach summary{cursor:pointer;font-weight:700;font-size:.83rem;line-height:1.4}.mm34-coach p{margin:7px 0;font-size:.8rem;line-height:1.5}.mm34-coach button{white-space:normal;max-width:100%}.mm34-coach b{display:block;margin-bottom:2px}</style>
+<style id="mm35-style">
+/* MettleMap 3.5 — focused, responsive training and diary UX. Uses existing theme tokens. */
+#app-shell #tab-workout.mm35-ready{--mm35-bg:var(--mm-ui-bg);color:var(--mm-ui-ink)}
+#app-shell #tab-workout.mm35-ready[hidden],#app-shell .mm35-hidden,[id^="mm35-"][hidden]{display:none!important}
+#mm35-workout-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--mm-ui-line);gap:2px;margin:0 0 12px}
+#mm35-workout-nav button{min-height:44px;min-width:0;font-size:14px;font-weight:700;color:var(--mm-ui-muted);border-bottom:2px solid transparent;border-radius:0;background:transparent}
+#mm35-workout-nav button[aria-pressed=true]{border-color:var(--mm-ui-accent);color:var(--mm-ui-accent)}
+.mm35-title{font-size:clamp(23px,5vw,29px);line-height:1.18;font-weight:800;letter-spacing:-.035em;color:var(--mm-ui-ink);overflow-wrap:anywhere;margin:0}
+.mm35-sub{font-size:13px;color:var(--mm-ui-muted);line-height:1.5}
+.mm35-row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;min-width:0}
+.mm35-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mm35-btn,.mm35-primary{border:1px solid var(--mm-ui-line);color:var(--mm-ui-ink);background:var(--mm-ui-card);border-radius:11px;padding:10px 13px;font-size:13px;font-weight:700;line-height:1.35;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.mm35-primary{background:var(--mm-ui-accent);color:var(--mm-ui-on-accent)!important;border-color:var(--mm-ui-accent)}
+.mm35-btn:disabled,.mm35-primary:disabled{opacity:.45;cursor:not-allowed}
+.mm35-block{width:100%}
+.mm35-btn:focus-visible,.mm35-primary:focus-visible,#mm35-picker :focus-visible,#mm35-repeat-dialog :focus-visible{outline:2px solid var(--mm-ui-accent);outline-offset:2px}
+#tab-workout.mm35-ready #mm32-hero{border:none!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0 0 10px!important;color:var(--mm-ui-ink)!important;gap:9px}
+#tab-workout.mm35-ready #mm32-hero *:not(button){color:inherit}
+#tab-workout.mm35-ready #mm32-state,#tab-workout.mm35-ready #mm32-draft-status{color:var(--mm-ui-muted)!important}
+#tab-workout.mm35-ready #mm32-title{font-size:23px!important;font-weight:760;line-height:1.2;overflow-wrap:anywhere}
+#tab-workout.mm35-ready .mm32-metrics{padding:9px 0;border-block:1px solid var(--mm-ui-line);background:transparent!important;border-radius:0!important}
+#tab-workout.mm35-ready .mm32-metrics>div{border-radius:0!important;background:transparent!important;padding:5px 8px!important;min-width:0}
+#tab-workout.mm35-ready .mm32-metrics>div+div{border-left:1px solid var(--mm-ui-line)}
+#tab-workout.mm35-ready .mm32-metrics strong{font-size:clamp(14px,4.2vw,21px)!important;overflow-wrap:anywhere}
+#tab-workout.mm35-ready .mm32-metrics small{color:var(--mm-ui-muted)!important}
+#tab-workout.mm35-ready .mm32-hero-actions button{min-height:44px;border:1px solid var(--mm-ui-line);background:var(--mm-ui-card);color:var(--mm-ui-ink)!important;font-size:14px}
+#tab-workout.mm35-ready #mm32-finish,#tab-workout.mm35-ready[data-mm35-landing="true"] #mm32-start{background:var(--mm-ui-accent)!important;color:var(--mm-ui-on-accent)!important;border-color:var(--mm-ui-accent)}
+#tab-workout.mm35-ready #mm32-start:disabled{opacity:.45}
+#tab-workout.mm35-ready[data-mm35-landing="true"] #mm32-hero>.mm32-row:first-child,#tab-workout.mm35-ready[data-mm35-landing="true"] #mm32-title,#tab-workout.mm35-ready[data-mm35-landing="true"] #mm32-hero>.mm32-metrics,#tab-workout.mm35-ready[data-mm35-landing="true"] #mm32-hero>.mm32-track,#tab-workout.mm35-ready[data-mm35-landing="true"] #mm32-hero>.mm32-row:nth-child(3),#tab-workout.mm35-ready[data-mm35-landing="true"] #mm32-hero #mm32-draft-status{display:none}
+#tab-workout.mm35-ready[data-mm35-landing="true"] .mm32-hero-actions{display:block}#tab-workout.mm35-ready[data-mm35-landing="true"] #mm32-start{width:100%}
+#tab-workout.mm35-ready #mm32-setup{border:0;background:transparent;box-shadow:none;padding:0}
+#tab-workout.mm35-ready #mm32-setup>summary{font-size:17px;font-weight:750}
+#tab-workout.mm35-ready #mm32-setup .mm-fold-content{padding:8px 0!important;display:flex;flex-direction:column;gap:16px}
+#tab-workout.mm35-ready #mm32-setup .mm-fold-content>.mm32-card{order:-1}
+#tab-workout.mm35-ready #mm32-setup .mm-fold-content>div:not([hidden]){border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+#tab-workout.mm35-ready .mm-split-grid{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:7px}
+#tab-workout.mm35-ready .mm-split-grid button{min-height:44px;border:1px solid var(--mm-ui-line)!important;background:var(--mm-ui-card)!important;color:var(--mm-ui-ink)!important;font-size:13px;text-align:left;padding:9px 12px}
+#tab-workout.mm35-ready .mm-split-grid button[aria-pressed=true]{border-color:var(--mm-ui-accent)!important;color:var(--mm-ui-accent)!important}
+#tab-workout.mm35-ready .mm32-layout{display:flex!important;flex-direction:column;gap:12px;min-width:0}
+#tab-workout.mm35-ready .mm32-layout.mm35-hidden{display:none!important}
+#tab-workout.mm35-ready #workout-log-exercises{background:transparent!important;box-shadow:none!important;border:none!important;padding:0!important;min-width:0}
+#tab-workout.mm35-ready .mm35-exercise{border-bottom:1px solid var(--mm-ui-line);padding:4px 0 16px;min-width:0}
+#tab-workout.mm35-ready .mm35-exercise+.mm35-exercise{padding-top:16px}
+#tab-workout.mm35-ready .mm35-ex-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;min-width:0}
+#tab-workout.mm35-ready .mm35-ex-head>div{min-width:0;flex:1}
+#tab-workout.mm35-ready .mm35-ex-head h3{font-size:17px;font-weight:760;line-height:1.3;overflow-wrap:anywhere;color:var(--mm-ui-ink)}
+#tab-workout.mm35-ready .mm35-setgrid{display:grid;grid-template-columns:25px minmax(40px,1.16fr) minmax(39px,1fr) minmax(39px,.9fr) 42px 30px;gap:5px;align-items:center;min-width:0;font-variant-numeric:tabular-nums}
+#tab-workout.mm35-ready .mm35-setgrid>*{min-width:0;text-align:center}
+#tab-workout.mm35-ready .mm35-setlabels{padding:8px 0 4px;font-size:11px;color:var(--mm-ui-muted)}
+#tab-workout.mm35-ready .mm35-setgrid input{height:44px;padding:4px!important;min-width:0;width:100%;text-align:center;font-size:16px!important;border-radius:9px;border:1px solid var(--mm-ui-line);background:var(--mm-ui-card);color:var(--mm-ui-ink)}
+#tab-workout.mm35-ready .mm35-setgrid .mm32-check{height:44px;min-width:0;padding:0;font-size:20px}
+#tab-workout.mm35-ready .mm35-setgrid .mm32-delete{height:44px;min-width:0;padding:0}
+#tab-workout.mm35-ready .mm35-prev{font-size:12px;line-height:1.2;color:var(--mm-ui-muted);overflow-wrap:anywhere}
+#tab-workout.mm35-ready .mm35-setblock{margin-bottom:7px;min-width:0}
+#tab-workout.mm35-ready .mm35-setblock.complete .mm32-check{background:var(--mm-ui-accent);color:var(--mm-ui-on-accent)!important;border-color:var(--mm-ui-accent)}
+#tab-workout.mm35-ready .mm35-addset{margin-top:5px;background:transparent;border-style:dashed;color:var(--mm-ui-accent)}
+#tab-workout.mm35-ready .mm35-addexercise{background:var(--mm-ui-card);color:var(--mm-ui-accent)!important;border-color:var(--mm-ui-line)}
+#tab-workout.mm35-ready .mm35-empty{padding:18px 6px;text-align:center;color:var(--mm-ui-muted)}
+#tab-workout.mm35-ready .mm35-empty strong{display:block;color:var(--mm-ui-ink);font-size:15px;margin-bottom:4px}
+#tab-workout.mm35-ready #mm-rest-bar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2;background:var(--mm-ui-card)!important;border:1px solid var(--mm-ui-line)!important;padding:9px!important}
+#tab-workout.mm35-ready #mm-rest-bar .flex,#tab-workout.mm35-ready #mm-rest-bar .mm32-row{flex-wrap:wrap}
+#tab-workout.mm35-ready #mm35-legacy{display:none!important}
+#tab-workout.mm35-ready #mm35-notes{background:transparent!important;border:0;padding:0}
+#tab-workout.mm35-ready #mm35-notes>summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--mm-ui-muted)}
+#tab-workout.mm35-ready .mm35-routine-actions{display:flex;gap:8px;flex-wrap:wrap}
+#tab-workout.mm35-ready .mm35-routine-actions button{flex:1}
+#tab-workout.mm35-ready .mm35-routine-actions button:last-child{color:var(--mm-ui-over)}
+#tab-workout.mm35-ready #mm-workout-history,#tab-workout.mm35-ready #mm-workout-analytics,#tab-workout.mm35-ready #mm-workout-ai{margin-top:0}
+#tab-workout.mm35-ready #workout-history-list{max-height:none}
+#mm35-picker,#mm35-repeat-dialog{margin:auto;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--mm-ui-line);border-radius:20px;padding:16px;background:var(--mm-ui-bg);color:var(--mm-ui-ink);box-shadow:0 18px 64px #0006}
+#mm35-picker::backdrop,#mm35-repeat-dialog::backdrop{background:#0009}
+#mm35-picker input,#mm35-picker select,#mm35-repeat-dialog input,#mm35-repeat-dialog select{display:block;width:100%;border:1px solid var(--mm-ui-line);background:var(--mm-ui-card);color:var(--mm-ui-ink);padding:10px 12px;border-radius:11px;font-size:16px;min-height:44px;min-width:0}
+.mm35-field{display:grid;gap:5px;font-size:12px;font-weight:650;color:var(--mm-ui-muted);min-width:0}
+.mm35-dialog-stack{display:grid;gap:10px;min-width:0}
+.mm35-results{max-height:min(46vh,380px);overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--mm-ui-line)}
+.mm35-result{display:flex;gap:12px;align-items:center;width:100%;text-align:left;min-width:0;min-height:54px;padding:10px 3px;border-bottom:1px solid var(--mm-ui-line);background:transparent;color:var(--mm-ui-ink)}
+.mm35-result>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.mm35-result strong,.mm35-result small{display:block}.mm35-result small{color:var(--mm-ui-muted);font-size:12px;line-height:1.4}
+.mm35-result[aria-pressed=true]{color:var(--mm-ui-accent);background:var(--mm-ui-card)}
+.mm35-result>span:last-child{font-size:20px;color:var(--mm-ui-accent);flex:none}
+.mm35-result:last-child{border-bottom:0}
+.mm35-result:disabled{opacity:.55}
+#mm35-picker .mm35-dialog-footer,#mm35-repeat-dialog .mm35-dialog-footer{position:sticky;bottom:0;padding-top:8px;background:var(--mm-ui-bg)}
+#mm35-diary-tools,#mm35-weekly{border:1px solid var(--mm-ui-line);background:var(--mm-ui-card);border-radius:14px;padding:12px;min-width:0;color:var(--mm-ui-ink)}
+#mm35-diary-tools button{flex:1}
+#mm35-diary-tools .mm35-actions{margin-top:8px}
+.mm35-mealgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin-top:8px}
+.mm35-meal-total{padding:8px 0;border-bottom:1px solid var(--mm-ui-line);min-width:0}
+.mm35-meal-total strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.mm35-meal-total small{font-size:12px;color:var(--mm-ui-muted);display:block;overflow-wrap:anywhere}
+.mm35-weekgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:9px 0}
+.mm35-weekgrid span{display:block;min-width:0;overflow-wrap:anywhere;font-size:11px;color:var(--mm-ui-muted)}
+.mm35-weekgrid strong{font-size:19px;color:var(--mm-ui-ink);display:block;overflow-wrap:anywhere}
+#mm35-weekly summary{font-weight:750;font-size:14px;cursor:pointer;color:var(--mm-ui-ink);min-height:32px}
+@media(max-width:360px){#tab-workout.mm35-ready .mm35-setgrid{grid-template-columns:20px minmax(35px,1.1fr) minmax(36px,1fr) minmax(34px,.9fr) 38px 26px;gap:4px}#tab-workout.mm35-ready .mm35-prev{font-size:11px}#tab-workout.mm35-ready .mm35-setlabels{font-size:10px}#mm35-picker,#mm35-repeat-dialog{padding:12px;width:calc(100% - 12px)}}
+@media(min-width:750px){#tab-workout.mm35-ready[data-mm35-pane=train]{max-width:840px!important;margin-inline:auto}#tab-workout.mm35-ready .mm35-setgrid{grid-template-columns:48px minmax(80px,1.2fr) minmax(65px,1fr) minmax(65px,1fr) 60px 40px;gap:10px}#tab-workout.mm35-ready .mm-split-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#mm35-diary-tools .mm35-mealgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#tab-workout.mm35-ready *,#mm35-picker *,#mm35-repeat-dialog *{scroll-behavior:auto!important}}
+
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 <!-- MettleMap branded startup screen -->
@@ -1348,6 +1447,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <!-- Populated dynamically -->
 </div>
 </section></div></details>
+<details id="mm35-weekly"><summary id="mm35-weekly-title">7-day overview</summary><div id="mm35-week-data" aria-live="polite"></div></details>
 </main>
 <!-- TAB 2: SNAP / AI FOOD ANALYZER, LABEL LOOKUP & CUSTOM SHORTCUTS -->
 <section aria-label="Nutrition sections" class="mm-subnav hidden" id="mm-nutrition-nav" role="group"><button aria-pressed="true" class="mm-new-choice" id="mm-nutrition-log" onclick="switchTab('log')" type="button">Snap &amp; Log</button><button aria-pressed="false" class="mm-new-choice" id="mm-nutrition-plan" onclick="switchTab('plan')" type="button">Meal Plan</button></section>
@@ -1369,7 +1469,10 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 </div>
 <p class="text-[11px] text-gray-500">Choose a past date to add, edit or delete meals for that day.</p>
 </section>
-<details class="mm-fold" id="mm-nutrition-history"><summary>Logged meals for selected date</summary><div class="mm-fold-content"><section class="bg-gray-900/80 border border-gray-800 rounded-2xl p-3 space-y-2">
+<section id="mm35-diary-tools" aria-label="Quick nutrition logging">
+<div class="mm35-row"><h3 style="font-size:15px;font-weight:750">Meal overview</h3><span class="mm35-sub">Logged values</span></div><div class="mm35-mealgrid" id="mm35-meal-totals" aria-live="polite"></div>
+<div class="mm35-actions"><button type="button" class="mm35-btn" id="mm35-quick-btn" onclick="mm35QuickAdd()">Quick add</button><button type="button" class="mm35-btn" id="mm35-recent-btn" onclick="mm35OpenRepeat('recent')">Recent foods</button><button type="button" class="mm35-btn" id="mm35-copy-btn" onclick="mm35OpenRepeat('copy')">Copy meal</button></div>
+</section><details class="mm-fold" id="mm-nutrition-history"><summary>Logged meals for selected date</summary><div class="mm-fold-content"><section class="bg-gray-900/80 border border-gray-800 rounded-2xl p-3 space-y-2">
 <div class="flex items-center justify-between gap-2">
 <h3 class="text-sm font-extrabold text-white">Meals for selected date</h3>
 <span class="text-[11px] text-gray-400" id="log-meal-count-badge">0 meals</span>
@@ -1668,7 +1771,9 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <div class="space-y-3" id="plan-results-container"></div>
 </main>
 <!-- TAB 3B: FLEXIBLE MUSCLE GROUP & MULTI-SET WORKOUT LOG -->
-<main id="tab-workout" class="hidden p-4 space-y-4"><div class="mm32-row"><div><h1 class="mm32-heading">Training</h1><p class="mm32-muted">Stronger than yesterday.</p></div></div><div class="bg-gray-950/90 border border-gray-800 rounded-2xl p-3 space-y-2.5">
+<main id="tab-workout" class="hidden p-4 space-y-4"><div class="mm35-row"><div><h1 class="mm35-title">Training</h1><p class="mm35-sub" id="mm35-training-date">Today</p></div><button type="button" class="mm35-btn" id="mm35-today-btn" onclick="jumpToTodayDate()" hidden>Today</button></div>
+<div id="mm35-workout-nav" role="group" aria-label="Workout views"><button type="button" id="mm35-nav-train" onclick="mm35SelectPane('train')" aria-pressed="true">Train</button><button type="button" id="mm35-nav-history" onclick="mm35SelectPane('history')" aria-pressed="false">History</button><button type="button" id="mm35-nav-progress" onclick="mm35SelectPane('progress')" aria-pressed="false">Progress</button></div>
+<div id="mm35-date-box" class="bg-gray-950/90 border border-gray-800 rounded-2xl p-3 space-y-2.5">
 <div class="flex items-center justify-between gap-2">
 <div class="flex items-center gap-1.5">
 <button class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300" onclick="changeSelectedDate(-1)" type="button">‹</button>
@@ -1683,7 +1788,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <button class="py-1.5 rounded-lg text-gray-400 hover:text-white text-[11px] font-bold transition" id="wh-range-weeks" onclick="setWorkoutHistoryRange('weeks')" type="button">Weeks</button>
 <button class="py-1.5 rounded-lg text-gray-400 hover:text-white text-[11px] font-bold transition" id="wh-range-months" onclick="setWorkoutHistoryRange('months')" type="button">Months</button>
 </div>
-<div class="space-y-2 max-h-64 overflow-y-auto pr-0.5" id="workout-history-list"></div>
+<div class="space-y-2 max-h-64 overflow-y-auto pr-0.5" id="workout-history-list"></div><button id="mm35-edit-selected" type="button" class="mm35-btn mm35-block" onclick="mm35EditSelected()">Open selected date in Train</button>
 </div>
 </div><section id="mm32-hero" class="mm32-hero"><div class="mm32-row"><small>TODAY'S TRAINING</small><span class="mm32-spacer"></span><small id="mm32-state">READY TO TRAIN</small></div><h2 id="mm32-title">Training</h2><div class="mm32-row"><span id="workout-log-date-pill">Today</span><span class="mm32-spacer"></span><span>Elapsed <b id="mm32-elapsed">00:00</b></span></div><div class="mm32-metrics"><div><strong id="mm32-count">0/0</strong><small>Exercises</small></div><div><strong id="mm32-sets">0/0</strong><small>Sets</small></div><div><strong id="mm32-volume">0 kg</strong><small>Volume</small></div></div><div class="mm32-track"><i id="mm32-progress"></i></div><div class="mm32-row mm32-hero-actions"><button id="mm32-start" onclick="mm32Start()">Start workout</button><button id="mm32-finish" onclick="mm32Finish()">Finish</button></div><div class="mm32-row"><small id="mm32-draft-status" role="status">Draft saved on this device</small><span class="mm32-spacer"></span><button id="mm32-view-summary" hidden onclick="mm32ViewSummary()" style="font-size:12px;text-decoration:underline;color:white">View saved summary</button></div></section><details id="mm32-setup" class="mm-fold"><summary>Workout presets · optional splits &amp; saved routines</summary><div class="mm-fold-content mm32-stack"><div class="bg-gray-950/90 border border-gray-800 rounded-2xl p-3 space-y-2">
 <div class="flex items-center justify-between gap-2">
@@ -1857,7 +1962,7 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <p class="text-[10px] text-gray-500">If AI is temporarily busy, MettleMap will still offer its built-in estimate as a fallback.</p>
 </div></div></details>
 <!-- Share & Reset Actions -->
-<details class="mm-fold" id="mm-account-settings"><summary>Account, sharing &amp; backup</summary><div class="mm-fold-content"><div class="bg-gray-900 border border-gray-800 rounded-3xl p-5 space-y-3">
+<details class="mm-fold" id="mm35-export"><summary>Export your training &amp; nutrition data</summary><div class="mm-fold-content"><p class="mm35-sub">Download saved records for Excel or personal analysis. Photos, account details and AI feedback are excluded.</p><div class="mm35-actions"><button type="button" class="mm35-btn" onclick="mm35ExportCSV('nutrition')">Nutrition CSV</button><button type="button" class="mm35-btn" onclick="mm35ExportCSV('workout')">Workout CSV</button></div></div></details><details class="mm-fold" id="mm-account-settings"><summary>Account, sharing &amp; backup</summary><div class="mm-fold-content"><div class="bg-gray-900 border border-gray-800 rounded-3xl p-5 space-y-3">
 <h3 class="text-sm font-bold text-white">Google Account / Drive Backup &amp; Sharing</h3>
 <p class="text-xs text-gray-400 leading-relaxed">
           Sign in with your Gmail / Google account to sync your meals, workout logs, shortcuts, and profile across phones via Google Drive cloud backup.
@@ -1978,6 +2083,23 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 <!-- ===================================================================== -->
 <!-- APPLICATION LOGIC & FIREBASE + GEMINI AI INTEGRATION                  -->
 <!-- ===================================================================== -->
+<dialog id="mm35-picker" aria-labelledby="mm35-picker-title"><div class="mm35-dialog-stack">
+<div class="mm35-row"><h2 class="mm35-title" id="mm35-picker-title">Choose exercises</h2><button type="button" class="mm35-btn" onclick="document.getElementById('mm35-picker').close()">Close</button></div>
+<input id="mm35-ex-search" type="search" placeholder="Search exercises" aria-label="Search exercises" oninput="mm35PickerFilter()">
+<label class="mm35-field">Muscle group<select id="mm35-ex-group" onchange="mm35PickerFilter()"></select></label>
+<label class="mm35-field">Equipment (inferred from exercise name)<select id="mm35-ex-equipment" onchange="mm35PickerFilter()"><option value="">Any equipment</option><option>Dumbbells</option><option>Barbell / rack</option><option>Cable</option><option>Machine</option><option>Kettlebell</option><option>Bodyweight</option><option>Other / unspecified</option></select></label>
+<div class="mm35-results" id="mm35-ex-results" aria-label="Exercise results"></div>
+<details><summary class="mm35-sub" style="padding:8px 0;font-weight:700">+ Create custom exercise</summary><div class="mm35-dialog-stack"><label class="mm35-field">Exercise name<input id="mm35-ex-custom-name" maxlength="100" placeholder="Exercise name"></label><label class="mm35-field">Muscle group<select id="mm35-ex-custom-group"></select></label><button type="button" class="mm35-btn" onclick="mm35AddCustom()">Add custom exercise</button></div></details>
+<div class="mm35-dialog-footer"><button type="button" id="mm35-ex-add" class="mm35-primary mm35-block" onclick="mm35AddPicked()" disabled>Add selected (0)</button></div>
+</div></dialog>
+<dialog id="mm35-repeat-dialog" aria-labelledby="mm35-repeat-title"><div class="mm35-dialog-stack">
+<div class="mm35-row"><h2 class="mm35-title" id="mm35-repeat-title">Recent foods</h2><button type="button" class="mm35-btn" onclick="document.getElementById('mm35-repeat-dialog').close()">Close</button></div>
+<p class="mm35-sub" id="mm35-repeat-destination"></p><label class="mm35-field">Meal category to log<select id="mm35-food-dest" onchange="mm35RepeatFilter()"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select></label>
+<div id="mm35-recent-controls"><label class="mm35-field">Find a recently logged food<input id="mm35-food-search" type="search" placeholder="Search recent foods" oninput="mm35RepeatFilter()"></label></div>
+<div class="mm35-dialog-stack" id="mm35-copy-controls" hidden><label class="mm35-field">Copy from date<input id="mm35-food-source-date" type="date" onchange="mm35RepeatFilter()"></label><label class="mm35-field">Source meal<select id="mm35-food-source-slot" onchange="mm35RepeatFilter()"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select></label></div>
+<div class="mm35-results" id="mm35-food-results" aria-label="Matching foods"></div><p class="mm35-sub" id="mm35-repeat-note"></p>
+<div class="mm35-dialog-footer"><button type="button" class="mm35-primary mm35-block" id="mm35-copy-submit" onclick="mm35CopyMeal()" hidden>Copy entries</button></div>
+</div></dialog>
 <dialog aria-labelledby="mm-exercise-dialog-title" id="mm-exercise-dialog"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><strong id="mm-exercise-dialog-title"></strong><button onclick="document.getElementById('mm-exercise-dialog').close()" type="button">Close</button></div><div id="mm-exercise-dialog-media"></div><p id="mm-exercise-dialog-credit" style="font-size:12px;margin-top:10px;line-height:1.4"></p></dialog>
 <dialog aria-labelledby="mm-weather-heading" id="mm-weather-dialog"><h2 id="mm-weather-heading">Local weather</h2><p>Use your current location once or choose a city manually. A coarse location (rounded to 0.1°) or manual city is saved only on this device and used for Open-Meteo weather requests. Weather updates without requesting GPS again. If you travel, tap Update my location. Clear saved weather location removes this preference.</p><button id="mm-gps-use" type="button">Update my location</button><p>Or enter your city:</p><label for="mm-weather-input" style="font-size:13px">City name</label><input autocomplete="off" id="mm-weather-input" placeholder="e.g. Mumbai"/><button id="mm-weather-search" type="button">Find city</button><select aria-label="Matching cities" hidden="" id="mm-weather-matches"></select><button hidden="" id="mm-weather-apply" type="button">Use selected city</button><p id="mm-weather-status" role="status"></p><button id="mm-weather-close" type="button">Not now / Close</button><button id="mm-weather-clear" type="button">Clear saved weather location</button></dialog>
 <script id="mm-header-runtime">
@@ -6231,6 +6353,7 @@ Developed by CtrlAltCreate | Powered by AI`;
 
     // --- RELEASE NOTES: edit the first entry/version and prepend the new release for each deployment. ---
     const MM_RELEASES = [
+      {version:'3.5',title:'Train & Log Smarter · Beta',date:'17 Dec 2026',changes:[['Focused training','Train, History and Progress views; start an empty session, add exercises from a searchable library and log each exercise in a compact list.'],['Previous performance','Set-by-set previous values; copy matching blank sets only when requested. Existing rest timing, PRs, routines and draft recovery remain.'],['Faster food logging','Quick add, review recent foods, or copy the nutrition values of a previous meal. Meal-level calorie and macro totals are shown in the diary.'],['CSV export','Export saved workout sets and nutrition record values for personal analysis.'],['7-day overview','Home shows food log coverage, workout days and logged-day averages. No missing days counted as zero or workout targets.'],['Preserved data','Existing account, diet, workout, nutrition and theme architecture retained. This is a test release.']]},
       {version:'3.4',title:'Eat Smarter · Test Build',date:'15 Dec 2026',changes:[['Smart Nutrition Coach','Concise, constructive AI meal feedback for photo, text and manual logs. Saved tips remain with the meal; coaching is optional.'],['Clean food entry','Submitted meal descriptions, photo hints and manual values clear after saving.'],['Correct meal categories','Edit Breakfast, Lunch, Snack or Dinner directly on saved logs; existing dates and records stay intact.']]},
       {version:'3.3.5',title:'Fresh Start',date:'15 Dec 2026',changes:[['Today on every launch','Open directly on Home with the current local date, not the last viewed tab or date.'],['Midnight rollover','The app switches to the new day while open, or as soon as it resumes. Previous workouts and drafts stay attached to their original date.'],['Session recovery retained','Same-day workout drafts and timers still recover when you open Workout. Historical dates remain available through the calendar.']]},
       {version:'3.3.4',title:'Compact Workout',date:'14 Dec 2026',changes:[['Exercise-first layout','Add another exercise below the session list. The selector closes after adding an exercise, and the editor becomes the focus.'],['Simpler set logging','Warm-up / working and optional RPE controls are hidden by default. Enable them under Profile → Workout settings.'],['Compact previous performance','Last-session information is condensed. New exercises retain one set even when starting a workout. Existing set records are preserved.']]},
@@ -6371,7 +6494,7 @@ Developed by CtrlAltCreate | Powered by AI`;
     function mm33UntouchedLegacyDefault(d,log){if(log||d.manualPlan||d.session||d.deadline||d.routineName||d.core||d.cardio||d.baseSavedId||d.split!==1||JSON.stringify(d.muscles)!=='["Chest","Triceps"]')return false;const expected=['Chest','Triceps'].flatMap(m=>getPresetExercises(m).map(t=>({...t,sets:Array.from({length:Math.max(1,Math.min(6,Number(t.suggestedSets)||3))})})));return d.rows.length===expected.length&&d.rows.every((r,i)=>r.name===expected[i].name&&r.muscleGroup===expected[i].muscleGroup&&Array.isArray(r.sets)&&r.sets.length===expected[i].sets.length&&r.sets.every(st=>!st.logged&&!String(st.weightKg??'').trim()&&!String(st.reps??'').trim()&&!String(st.rpe??'').trim()&&(!st.kind||st.kind==='working')))}
     function mm32Template(t){return {...createExerciseRowFromTemplate(t),suggested:'Set logging',sets:[{weightKg:'',reps:'',logged:false,kind:'working',rpe:''}]}}
     function mm32Previous(row){for(const d of Object.keys(workoutLogsByDate).filter(d=>d<selectedDateStr).sort().reverse()){const ex=workoutLogsByDate[d]?.exercises?.find(x=>String(x.name).trim().toLowerCase()===String(row.name).trim().toLowerCase());if(ex){const ss=normalizeExerciseRow(ex).sets.filter(s=>mm32Valid(s)&&s.kind!=='warmup');if(ss.length)return {date:d,sets:ss,last:ss[ss.length-1]}}}return null}
-    function mm32Start(){if(mm32Saving)return;if(mm32Session){if(mm32Session.runningSince){mm32Session.elapsedMs+=Date.now()-mm32Session.runningSince;mm32Session.runningSince=0;mm32StopRest()}else mm32Session.runningSince=Date.now()}else{if(!draftWorkoutRows.length){showToast('Add an exercise first.','info');return}if(workoutLogsByDate[selectedDateStr]&&!confirm('Continue editing the saved workout for this date? Finishing will update that daily log.'))return;mm32Session={id:globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random(),elapsedMs:Math.max(0,Number(workoutLogsByDate[selectedDateStr]?.durationSeconds)||0)*1000,runningSince:Date.now()};mm32El('mm32-setup').open=false;mm32El('mm33-builder').open=false}mm32SaveDraft();renderWorkoutLogTab()}
+    function mm32Start(){if(mm32Saving||mmRecoveryMode)return;if(mm32Session){if(mm32Session.runningSince){mm32Session.elapsedMs+=Date.now()-mm32Session.runningSince;mm32Session.runningSince=0;mm32StopRest()}else mm32Session.runningSince=Date.now()}else{if(workoutLogsByDate[selectedDateStr]&&!confirm('Continue editing the saved workout for this date? Finishing will update that daily log.'))return;mm32Session={id:globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random(),elapsedMs:Math.max(0,Number(workoutLogsByDate[selectedDateStr]?.durationSeconds)||0)*1000,runningSince:Date.now()};mm32El('mm32-setup').open=false;mm32El('mm33-builder').open=false}mm32SaveDraft();renderWorkoutLogTab()}
     window.mm32Start=mm32Start;
     function mm32StopRest(){clearInterval(restTimerInterval);restTimerInterval=null;mm32Deadline=0;restTimerSeconds=0;updateRestTimerUI()}
     function mm32Tick(){if(mm32Deadline){restTimerSeconds=Math.max(0,Math.ceil((mm32Deadline-Date.now())/1000));if(!restTimerSeconds){mm32StopRest();mm32SaveDraft();if(!document.hidden){showToast('Rest complete — ready for your next set!','success');if(mm32RestPrefs.vibration)try{navigator.vibrate?.([100,70,100])}catch(e){}if(mm32RestPrefs.sound)try{playTapSound()}catch(e){}}}}updateRestTimerUI();const el=mm32El('mm32-elapsed');if(el)el.textContent=formatSecondsMMSS(mm32Elapsed())}
@@ -6396,7 +6519,7 @@ Developed by CtrlAltCreate | Powered by AI`;
     function mm32Summary(date){const log=workoutLogsByDate[date];if(!log)return;const ss=mm32Stats((log.exercises||[]).map(raw=>{const r=normalizeExerciseRow(raw);r.sets.forEach(s=>{if(mm32Valid(s))s.logged=true});return r}));const prs=analyzePersonalRecordsFromLogs().filter(r=>r.prBadgesOnSelectedDate?.length&&r.sessionsCount>1&&date===selectedDateStr);mm32El('mm32-summary-body').textContent=`${log.routineName||log.selectedMuscles?.join(' & ')||'Training'} · ${date}\n${formatSecondsMMSS(log.durationSeconds||0)} duration · ${ss.sets} completed sets · ${ss.volume.toLocaleString('en-IN')} kg volume${prs.length?'\nPersonal records: '+prs.map(r=>r.name).join(', '):''}`;mm32El('mm32-summary').dataset.date=date;mm32El('mm32-summary').showModal()}
     window.mm32ViewSummary=()=>mm32Summary(selectedDateStr);
     window.mm32Share=async()=>{const text='MettleMap — Workout summary\n'+mm32El('mm32-summary-body').textContent+'\nBuilt with purpose. Driven by progress.\nDeveloped by CtrlAltCreate | Powered by AI\n'+MM_PUBLIC_SHARE_URL;try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e.name==='AbortError')return}await mmCopyShareText(text,'Workout summary copied.')};
-    function mm32RenderCockpit(){if(!mm32El('mm32-hero'))return;const e=escapeHtml,stats=mm32Stats();mm32Index=Math.max(0,Math.min(mm32Index,draftWorkoutRows.length-1));mm32El('mm32-view-summary').hidden=!workoutLogsByDate[selectedDateStr];mm32El('mm32-title').textContent=mm32RoutineName||selectedMusclesForDay.join(' & ')||'Custom training';mm32El('mm32-state').textContent=mm32Session?(mm32Session.runningSince?'IN PROGRESS':'PAUSED'):(workoutLogsByDate[selectedDateStr]?'SAVED LOG':'READY TO TRAIN');mm32El('mm32-count').textContent=`${stats.exercises}/${draftWorkoutRows.length}`;mm32El('mm32-sets').textContent=`${stats.sets}/${stats.total}`;mm32El('mm32-volume').textContent=stats.volume.toLocaleString('en-IN')+' kg';mm32El('mm32-progress').style.width=(stats.total?stats.sets/stats.total*100:0)+'%';mm32El('mm32-start').textContent=mm32Session?(mm32Session.runningSince?'Pause':'Resume workout'):(workoutLogsByDate[selectedDateStr]?'Continue / edit workout':'Start workout');mm32El('mm32-elapsed').textContent=formatSecondsMMSS(mm32Elapsed());mm32El('mm32-queue').innerHTML=draftWorkoutRows.map((r,i)=>`<button type="button" class="mm32-queue-item ${i===mm32Index?'selected':''}" onclick="mm32Select(${i})" aria-pressed="${i===mm32Index}"><span class="mm32-num">${String(i+1).padStart(2,'0')}</span><span><strong>${e(r.name)}</strong><small>${e(r.muscleGroup)} · ${r.sets.filter(mm32Done).length}/${r.sets.length} sets</small></span><span aria-hidden="true">›</span></button>`).join('');const list=mm32Read('routines',[]),sel=mm32El('mm32-routines'),prior=sel.value;sel.innerHTML='<option value="">Choose saved routine</option>'+list.map((r,i)=>`<option value="${i}">${e(r.name)}</option>`).join('');if(list[Number(prior)]&&prior!=='')sel.value=prior;for(const k of ['auto','sound','vibration'])mm32El('mm32-rest-'+k).checked=!!mm32RestPrefs[k];mm32El('mm32-rest-custom').value=restTimerPreset;const row=draftWorkoutRows[mm32Index];if(!row){mm32El('workout-log-exercises').innerHTML='<p class="mm32-muted">Add an exercise to begin.</p>';mm32SaveDraft();return}const i=mm32Index,prev=mm32Previous(row),last=prev?.last,bank=MUSCLE_EXERCISE_BANK[row.muscleGroup]||[],isCustom=!bank.some(t=>t.name===row.name),locked=row.sets.some(s=>s.logged);const opts=(vals,val)=>vals.map(x=>`<option ${x===val?'selected':''} value="${e(x)}">${e(x)}</option>`).join('');const lastText=last?`${last.weightKg||'Bodyweight'}${last.weightKg?' kg':''} × ${last.reps} reps · ${prev.date}`:'No previous exercise log';mm32El('workout-log-exercises').innerHTML=`<div class="mm32-row"><small>EXERCISE ${i+1} OF ${draftWorkoutRows.length}</small><span class="mm32-spacer"></span><button class="mm32-btn" onclick="mm32Select(${i-1})" ${i===0?'disabled':''}>‹</button><button class="mm32-btn" onclick="mm32Select(${i+1})" ${i===draftWorkoutRows.length-1?'disabled':''}>›</button></div><h3 class="mm32-ex-name">${e(row.name)}</h3><div class="mm32-row"><span class="mm32-muted">${e(row.muscleGroup)} · ${e(row.suggested||'Custom exercise')}</span><button class="mm32-btn" data-mm-exercise="${e(row.name)}" onclick="mmOpenExerciseMedia(this.dataset.mmExercise)">▷ Form guide</button></div><div class="mm334-previous"><span>Last session</span><strong>${e(lastText)}</strong>${last?`<button class="mm32-btn" onclick="mm32FillPrevious()" ${locked?'disabled':''}>Use previous sets</button>`:''}</div><details class="mm32-edit"><summary>Exercise options</summary><div class="mm32-form">${last?'<p class="mm32-muted">Match your last performance with good form. If comfortable, aim for one additional rep before increasing weight.</p>':''}<select aria-label="Muscle group" onchange="updateWorkoutRowMuscle(${i},this.value)" ${locked?'disabled':''}>${opts(ALL_MUSCLE_GROUPS,row.muscleGroup)}</select><select aria-label="Exercise" onchange="updateWorkoutRowName(${i},this.value)" ${locked?'disabled':''}><option value="__custom__" ${isCustom?'selected':''}>Custom exercise…</option>${opts(bank.map(t=>t.name),row.name)}</select>${isCustom?`<input aria-label="Custom exercise name" placeholder="Exercise name" value="${e(row.name==='Custom Exercise'?'':row.name)}" onchange="updateWorkoutRowName(${i},this.value)" ${locked?'disabled':''}>`:''}<div class="mm32-row"><button class="mm32-btn" onclick="mm32Move(-1)">↑ Move up</button><button class="mm32-btn" onclick="mm32Move(1)">↓ Move down</button><button class="mm32-btn" onclick="deleteExerciseRow(${i})" ${locked?'disabled':''}>Remove</button></div></div></details><div class="mm32-set-grid mm32-set-labels"><span>Set</span><span>kg</span><span>Reps</span><span>Done</span><span></span></div>${row.sets.map((s,j)=>`<div class="mm32-set-block ${s.logged?'complete':''}"><div class="mm32-set-grid"><strong>${j+1}</strong><input aria-label="Set ${j+1} weight kg" inputmode="decimal" type="number" min="0" step="0.25" placeholder="BW" value="${e(s.weightKg)}" oninput="mm32Set(${i},${j},'weightKg',this.value)" ${s.logged?'disabled':''}><input aria-label="Set ${j+1} repetitions" type="number" inputmode="numeric" min="1" step="1" placeholder="Reps" value="${e(s.reps)}" oninput="mm32Set(${i},${j},'reps',this.value)" ${s.logged?'disabled':''}><button class="mm32-check ${s.logged?'done':''}" aria-label="${s.logged?'Undo':'Complete'} set ${j+1}" aria-pressed="${!!s.logged}" onclick="markWorkoutSetLogged(${i},${j})">✓</button><button class="mm32-btn mm32-delete" aria-label="Delete set ${j+1}" onclick="deleteSetFromExercise(${i},${j})" ${s.logged?'disabled':''}>×</button></div><div class="mm32-set-meta"><select aria-label="Set type" onchange="mm32Set(${i},${j},'kind',this.value)" ${s.logged?'disabled':''}>${opts(['working','warmup'],s.kind||'working')}</select><select aria-label="Perceived effort" onchange="mm32Set(${i},${j},'rpe',this.value)" ${s.logged?'disabled':''}><option value="">RPE optional</option>${opts(['5','6','7','8','9','10'],String(s.rpe||''))}</select></div></div>`).join('')}<div class="mm32-row"><button class="mm32-btn" onclick="addSetToExercise(${i})">+ Add set</button><button class="mm32-btn mm32-primary" onclick="mm32Select(${Math.min(i+1,draftWorkoutRows.length-1)})" ${i===draftWorkoutRows.length-1?'disabled':''}>Next exercise ›</button></div>`;mm32SaveDraft()}
+    function mm32RenderCockpit(){if(!mm32El('mm32-hero'))return;const e=escapeHtml,stats=mm32Stats();mm32Index=Math.max(0,Math.min(mm32Index,draftWorkoutRows.length-1));mm32El('mm32-view-summary').hidden=!workoutLogsByDate[selectedDateStr];mm32El('mm32-title').textContent=mm32RoutineName||selectedMusclesForDay.join(' & ')||'Custom training';mm32El('mm32-state').textContent=mm32Session?(mm32Session.runningSince?'IN PROGRESS':'PAUSED'):(workoutLogsByDate[selectedDateStr]?'SAVED LOG':'READY TO TRAIN');mm32El('mm32-count').textContent=`${stats.exercises}/${draftWorkoutRows.length}`;mm32El('mm32-sets').textContent=`${stats.sets}/${stats.total}`;mm32El('mm32-volume').textContent=stats.volume.toLocaleString('en-IN')+' kg';mm32El('mm32-progress').style.width=(stats.total?stats.sets/stats.total*100:0)+'%';mm32El('mm32-start').textContent=mm32Session?(mm32Session.runningSince?'Pause':'Resume workout'):(workoutLogsByDate[selectedDateStr]?'Continue / edit workout':'Start workout');mm32El('mm32-elapsed').textContent=formatSecondsMMSS(mm32Elapsed());mm32El('mm32-queue').innerHTML=draftWorkoutRows.map((r,i)=>`<button type="button" class="mm32-queue-item ${i===mm32Index?'selected':''}" onclick="mm32Select(${i})" aria-pressed="${i===mm32Index}"><span class="mm32-num">${String(i+1).padStart(2,'0')}</span><span><strong>${e(r.name)}</strong><small>${e(r.muscleGroup)} · ${r.sets.filter(mm32Done).length}/${r.sets.length} sets</small></span><span aria-hidden="true">›</span></button>`).join('');const list=mm32Read('routines',[]),sel=mm32El('mm32-routines'),prior=sel.value;sel.innerHTML='<option value="">Choose saved routine</option>'+list.map((r,i)=>`<option value="${i}">${e(r.name)}</option>`).join('');if(list[Number(prior)]&&prior!=='')sel.value=prior;for(const k of ['auto','sound','vibration'])mm32El('mm32-rest-'+k).checked=!!mm32RestPrefs[k];mm32El('mm32-rest-custom').value=restTimerPreset;mm35RenderExercises();mm32SaveDraft()}
     // Save the exact active date/tab, including Nutrition subtab, without forcing a reload on resume.
     const mm32SwitchOriginal=window.switchTab;window.switchTab=(tab,sub)=>{if(mm32Saving){showToast('Workout is saving.','info');return}mm32SwitchOriginal(tab==='beats'?'dashboard':tab,sub);mm32SaveView()};
     const mm32LoadOriginal=loadDraftForWorkoutDay;loadDraftForWorkoutDay=mm32LoadDraft;
@@ -6462,7 +6585,7 @@ Developed by CtrlAltCreate | Powered by AI`;
       selectedDateStr=today;
       const date=parseYMD(today);foodCalYear=date.getFullYear();foodCalMonth=date.getMonth();
       mmNutritionSection='log';
-      for(const id of ['mm32-summary','mm-exercise-dialog','mm-hydration-dialog','mm-water-alert']){const dialog=mm32El(id);if(dialog?.open)dialog.close()}
+      for(const id of ['mm32-summary','mm-exercise-dialog','mm-hydration-dialog','mm-water-alert','mm35-picker','mm35-repeat-dialog']){const dialog=mm32El(id);if(dialog?.open)dialog.close()}
       window.toggleFoodCalendarDrawer(false);
       loadDraftForWorkoutDay();
       renderDashboard();updatePlanHeader();renderWorkoutLogTab();
@@ -6525,6 +6648,159 @@ Developed by CtrlAltCreate | Powered by AI`;
     function mm34RevealSaved(id){if(document.getElementById('app-shell').dataset.mmActiveTab!=='log')return;const fold=document.getElementById('mm-nutrition-history');fold.open=true;const detail=[...document.querySelectorAll('#log-page-meal-list .mm34-coach')].find(x=>x.dataset.meal===id);if(detail){detail.open=mm34Auto();requestAnimationFrame(()=>{if(document.getElementById('app-shell').dataset.mmActiveTab==='log'&&detail.isConnected)detail.parentElement.scrollIntoView({behavior:'smooth',block:'nearest'});});}}
     window.mm34Generate=mm34Generate;
     try{const opt=document.getElementById('mm34-auto-coach');opt.checked=localStorage.getItem('mm34_auto_coach')!=='off';opt.addEventListener('change',()=>{try{localStorage.setItem('mm34_auto_coach',opt.checked?'on':'off')}catch(e){}});}catch(e){}
+
+    // 3.5: workout views and fast diary operations; existing storage/auth/save interfaces are retained.
+    const mm35E=escapeHtml, mm35Id=mm32El;
+    let mm35Pane='train',mm35Owner='',mm35PickerContext=null,mm35PickerChosen=new Set(),mm35RepeatContext=null,mm35RepeatBusy=false;
+    const mm35SetHidden=(el,hide)=>el?.classList.toggle('mm35-hidden',!!hide);
+    const mm35ValidContext=c=>!!c&&c.profile===userProfile&&c.uid===(currentUser?.uid||null)&&c.date===selectedDateStr&&!mmRecoveryMode;
+    const mm35Context=()=>({profile:userProfile,uid:currentUser?.uid||null,date:selectedDateStr});
+    function mm35Layout(){
+      const tab=mm35Id('tab-workout'),layout=tab.querySelector('.mm32-layout'),stacks=Array.from(layout.children);
+      const exercise=mm35Id('workout-log-exercises'),rest=mm35Id('mm-rest-bar'),notes=mm35Id('wlog-core-summary').closest('.mm32-card'),save=mm35Id('mm32-save-bottom'),actions=mm35Id('mm33-queue-actions');
+      const legacy=document.createElement('div');legacy.id='mm35-legacy';legacy.setAttribute('aria-hidden','true');legacy.inert=true;
+      const notesFold=document.createElement('details');notesFold.id='mm35-notes';notesFold.className='mm-fold';notesFold.innerHTML='<summary>Session notes · core &amp; cardio</summary>';notesFold.append(notes);save.remove();
+      const add=document.createElement('button');add.id='mm35-add-exercises';add.type='button';add.className='mm35-btn mm35-block mm35-addexercise';add.textContent='+ Add exercises';add.onclick=()=>window.mm35OpenPicker();
+      actions.id='mm33-queue-actions';actions.classList.add('mm35-routine-actions');const oldDiscard=actions.querySelector('[onclick="mm32Discard()"]');if(oldDiscard)oldDiscard.remove();
+      const discard=document.createElement('button');discard.id='mm35-discard';discard.type='button';discard.className='mm35-btn mm35-block';discard.textContent='Discard unsaved session';discard.style.color='var(--mm-ui-over)';discard.onclick=()=>{window.mm32Discard()};
+      layout.append(exercise,add,rest,notesFold,save,actions,discard);
+      for(const stack of stacks)legacy.append(stack);
+      layout.append(legacy);
+      // Keep original legacy control IDs for the existing renderer; only the new view is visible.
+      tab.classList.add('mm35-ready');
+    }
+    function mm35PreviousText(s){return s ? (String(s.weightKg??'')===''?'BW':String(s.weightKg)+' kg')+' × '+String(s.reps??''):'—'}
+    function mm35RenderExercises(){
+      const box=mm35Id('workout-log-exercises');if(!box)return;
+      if(!draftWorkoutRows.length){box.innerHTML='<div class="mm35-empty"><strong>Your session is ready</strong>Choose exercises to begin. New exercises start with one set.</div>';return}
+      const opts=(vals,val)=>vals.map(x=>`<option ${x===val?'selected':''} value="${mm35E(x)}">${mm35E(x)}</option>`).join('');
+      const open=new Set([...box.querySelectorAll('details[open]')].map(n=>n.closest('[data-ex-index]')?.dataset.exIndex));
+      box.innerHTML=draftWorkoutRows.map((row,i)=>{
+        const prev=mm32Previous(row),bank=MUSCLE_EXERCISE_BANK[row.muscleGroup]||[],isCustom=!bank.some(t=>t.name===row.name),locked=row.sets.some(s=>s.logged);
+        return `<section class="mm35-exercise" data-ex-index="${i}"><div class="mm35-ex-head"><div><h3>${mm35E(row.name)}</h3><p class="mm35-sub">${mm35E(row.muscleGroup||'Custom')}${prev?' · Previous: '+mm35E(prev.date):''}</p></div><button type="button" class="mm35-btn" data-mm-exercise="${mm35E(row.name)}" onclick="mmOpenExerciseMedia(this.dataset.mmExercise)">Form guide</button></div>
+        <div class="mm35-setgrid mm35-setlabels"><span>Set</span><span>Previous</span><span>kg</span><span>Reps</span><span>Done</span><span></span></div>
+        ${row.sets.map((s,j)=>`<div class="mm35-setblock ${s.logged?'complete':''}"><div class="mm35-setgrid"><strong>${j+1}</strong><span class="mm35-prev">${mm35E(mm35PreviousText(prev?.sets[j]))}</span><input aria-label="${mm35E(row.name)} set ${j+1} weight kg" inputmode="decimal" type="number" min="0" step="0.25" placeholder="BW" value="${mm35E(s.weightKg)}" oninput="mm32Set(${i},${j},'weightKg',this.value)" ${s.logged?'disabled':''}><input aria-label="${mm35E(row.name)} set ${j+1} reps" type="number" inputmode="numeric" min="1" step="1" placeholder="—" value="${mm35E(s.reps)}" oninput="mm32Set(${i},${j},'reps',this.value)" ${s.logged?'disabled':''}><button type="button" class="mm32-check ${s.logged?'done':''}" aria-label="${s.logged?'Undo':'Complete'} set ${j+1}" aria-pressed="${!!s.logged}" onclick="markWorkoutSetLogged(${i},${j})">✓</button><button type="button" class="mm32-btn mm32-delete" aria-label="Delete set ${j+1}" onclick="deleteSetFromExercise(${i},${j})" ${s.logged?'disabled':''}>×</button></div><div class="mm32-set-meta"><select aria-label="Set type" onchange="mm32Set(${i},${j},'kind',this.value)" ${s.logged?'disabled':''}>${opts(['working','warmup'],s.kind||'working')}</select><select aria-label="Perceived effort" onchange="mm32Set(${i},${j},'rpe',this.value)" ${s.logged?'disabled':''}><option value="">RPE optional</option>${opts(['5','6','7','8','9','10'],String(s.rpe||''))}</select></div></div>`).join('')}
+        <button type="button" class="mm35-btn mm35-block mm35-addset" onclick="addSetToExercise(${i})">+ Add set</button>
+        <details class="mm32-edit" ${open.has(String(i))?'open':''}><summary>Exercise options</summary><div class="mm32-form">
+        ${prev?`<button type="button" class="mm35-btn" onclick="mm35UsePrevious(${i})">Fill previous values into blank sets</button>`:''}
+        <select aria-label="Muscle group" onchange="updateWorkoutRowMuscle(${i},this.value)" ${locked?'disabled':''}>${opts(ALL_MUSCLE_GROUPS,row.muscleGroup)}</select>
+        <select aria-label="Exercise" onchange="updateWorkoutRowName(${i},this.value)" ${locked?'disabled':''}><option value="__custom__" ${isCustom?'selected':''}>Custom exercise…</option>${opts(bank.map(t=>t.name),row.name)}</select>
+        ${isCustom?`<input aria-label="Custom exercise name" placeholder="Exercise name" value="${mm35E(row.name==='Custom Exercise'?'':row.name)}" onchange="updateWorkoutRowName(${i},this.value)" ${locked?'disabled':''}>`:''}
+        <div class="mm35-actions"><button type="button" class="mm35-btn" onclick="mm35Move(${i},-1)" ${i===0?'disabled':''}>↑ Move up</button><button type="button" class="mm35-btn" onclick="mm35Move(${i},1)" ${i===draftWorkoutRows.length-1?'disabled':''}>↓ Move down</button><button type="button" class="mm35-btn" onclick="deleteExerciseRow(${i})" ${locked?'disabled':''}>Remove</button></div></div></details></section>`;
+      }).join('');
+    }
+    window.mm35Move=(i,d)=>{if(mmRecoveryMode||mm32Saving)return;mm32Index=i;window.mm32Move(d)};
+    window.mm35UsePrevious=i=>{if(mmRecoveryMode||mm32Saving)return;const row=draftWorkoutRows[i],prev=row&&mm32Previous(row);if(!prev)return;let filled=0;row.sets.forEach((s,j)=>{const p=prev.sets[j];if(p&&!s.logged&&String(s.reps??'')===''&&String(s.weightKg??'')===''){s.weightKg=p.weightKg;s.reps=p.reps;filled++}});renderWorkoutLogTab();showToast(filled?'Previous values copied. Check before completing.':'No matching blank sets to fill.','info')};
+    function mm35RenderWorkout(){
+      const tab=mm35Id('tab-workout'),owner=mm32Key('owner');if(mm35Owner!==owner){mm35Owner=owner;mm35Pane='train'}
+      const saved=!!workoutLogsByDate[selectedDateStr],active=!!mm32Session,hasDraft=draftWorkoutRows.length>0&&!saved,landing=!active&&!hasDraft,train=mm35Pane==='train';
+      tab.dataset.mm35Pane=mm35Pane;tab.dataset.mm35Landing=String(landing);
+      mm35Id('mm35-training-date').textContent=selectedDateStr===getTodayDateStr()?'Today · '+parseYMD(selectedDateStr).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'Selected: '+parseYMD(selectedDateStr).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+      mm35Id('mm35-today-btn').hidden=selectedDateStr===getTodayDateStr();
+      for(const n of ['train','history','progress'])mm35Id('mm35-nav-'+n).setAttribute('aria-pressed',String(mm35Pane===n));
+      mm35SetHidden(mm35Id('mm35-date-box'),mm35Pane!=='history');mm35SetHidden(mm35Id('mm32-hero'),!train);mm35SetHidden(mm35Id('mm32-setup'),!train||active);mm35SetHidden(tab.querySelector('.mm32-layout'),!train||landing);
+      mm35SetHidden(mm35Id('mm-workout-history'),mm35Pane!=='history');mm35SetHidden(mm35Id('mm-workout-analytics'),mm35Pane!=='progress');mm35SetHidden(mm35Id('mm-workout-ai'),mm35Pane!=='progress');
+      if(mm35Pane==='history'){mm35Id('mm-workout-history').open=true;if(mm35Id('workout-history-browser').classList.contains('hidden')){window.toggleWorkoutHistoryBrowser()}}
+      if(mm35Pane==='progress'){mm35Id('mm-workout-analytics').open=true;mm35Id('mm-workout-ai').open=true}
+      if(train&&landing)mm35Id('mm32-setup').open=true;
+      mm35Id('mm32-start').disabled=mmRecoveryMode||mm32Saving;mm35Id('mm32-finish').disabled=mmRecoveryMode||mm32Saving;mm35Id('mm32-save-bottom').disabled=mmRecoveryMode||mm32Saving;
+      if(landing)mm35Id('mm32-start').textContent=saved?'Edit saved workout':'+ Start a blank session';
+      else if(!active)mm35Id('mm32-start').textContent='Start session';
+      mm35Id('mm32-finish').hidden=landing||(!active&&!saved);
+      mm35Id('mm32-save-bottom').hidden=landing||(!active&&!saved&&!mm35Id('wlog-core-summary').value.trim()&&!mm35Id('wlog-cardio-summary').value.trim());
+      mm35Id('workout-log-exercises').hidden=false;
+      mm35Id('mm35-add-exercises').disabled=mmRecoveryMode||mm32Saving;
+      mm35Id('mm35-discard').hidden=landing;mm35Id('mm35-discard').disabled=mmRecoveryMode||mm32Saving;
+      if(mm35Id('mm35-picker').open&&!mm35ValidContext(mm35PickerContext))mm35Id('mm35-picker').close();
+    }
+    window.mm35SelectPane=p=>{if(!['train','history','progress'].includes(p)||mm32Saving)return;mm35Pane=p;renderWorkoutLogTab()};
+    window.mm35EditSelected=()=>{mm35Pane='train';renderWorkoutLogTab()};
+    const mm35RenderWorkoutOriginal=renderWorkoutLogTab;
+    renderWorkoutLogTab=function(){mm35RenderWorkoutOriginal();mm35RenderWorkout()};
+    // A routine or preset is user-selected; keep the familiar explicit start action for a prepared draft.
+    const mm35PresetOriginal=window.selectWorkoutLogDay;window.selectWorkoutLogDay=n=>{if(mmRecoveryMode||mm32Saving)return;if(workoutLogsByDate[selectedDateStr]&&!mm32Session){showToast('Open the saved workout for editing first, or choose a fresh date.','info');return}mm35PresetOriginal(n);mm35Pane='train';renderWorkoutLogTab()};
+    const mm35RoutineOriginal=window.mm32LoadRoutine;window.mm32LoadRoutine=()=>{if(mmRecoveryMode||mm32Saving)return;if(workoutLogsByDate[selectedDateStr]&&!mm32Session){showToast('Open the saved workout for editing first, or choose a fresh date.','info');return}mm35RoutineOriginal();mm35Pane='train';renderWorkoutLogTab()};
+    function mm35PickerRows(){return ALL_MUSCLE_GROUPS.flatMap(m=>(MUSCLE_EXERCISE_BANK[m]||[]).map(t=>({...t,muscleGroup:m})))}
+    function mm35Equipment(name){const n=name.toLowerCase();if(/dumbbell|\bdb\b/.test(n))return'Dumbbells';if(/barbell|\bbb\b|ez.bar|smith/.test(n))return'Barbell / rack';if(/cable|pulldown|pushdown/.test(n))return'Cable';if(/machine|leg press|pec deck/.test(n))return'Machine';if(/kettlebell/.test(n))return'Kettlebell';if(/push.up|pull.up|chin.up|plank|crunch|bodyweight|burpee|dip/.test(n))return'Bodyweight';return'Other / unspecified'}
+    function mm35RenderPicker(){
+      const q=mm35Id('mm35-ex-search').value.trim().toLowerCase(),g=mm35Id('mm35-ex-group').value,e=mm35Id('mm35-ex-equipment').value,items=mm35PickerRows();
+      const known=new Set(draftWorkoutRows.map(r=>mm33NameKey(r.name)));
+      const indexed=items.map((t,i)=>({t,i})).filter(({t})=>(!g||t.muscleGroup===g)&&(!e||mm35Equipment(t.name)===e)&&(!q||t.name.toLowerCase().includes(q))&&!known.has(mm33NameKey(t.name))).sort((a,b)=>a.t.name.localeCompare(b.t.name));
+      mm35Id('mm35-ex-results').innerHTML=indexed.length?indexed.map(({t,i})=>`<button type="button" class="mm35-result" aria-pressed="${mm35PickerChosen.has(i)}" onclick="mm35ChooseExercise(${i})"><span><strong>${mm35E(t.name)}</strong><small>${mm35E(t.muscleGroup)} · ${mm35E(mm35Equipment(t.name))}</small></span><span aria-hidden="true">${mm35PickerChosen.has(i)?'✓':'+'}</span></button>`).join(''):'<p class="mm35-sub" style="padding:12px 4px">No matching exercises. Try another search or add a custom exercise.</p>';
+      const btn=mm35Id('mm35-ex-add');btn.textContent='Add selected ('+mm35PickerChosen.size+')';btn.disabled=!mm35PickerChosen.size;
+      mm35Id('mm35-ex-custom-group').disabled=false;
+    }
+    window.mm35ChooseExercise=i=>{if(!mm35ValidContext(mm35PickerContext)||mm32Saving)return;mm35PickerChosen.has(i)?mm35PickerChosen.delete(i):mm35PickerChosen.add(i);mm35RenderPicker()};
+    window.mm35OpenPicker=()=>{
+      if(mmRecoveryMode||mm32Saving||!userProfile)return;mm35PickerContext=mm35Context();mm35PickerChosen=new Set();
+      const group=mm35Id('mm35-ex-group'),custom=mm35Id('mm35-ex-custom-group');
+      group.replaceChildren(new Option('All muscle groups',''),...ALL_MUSCLE_GROUPS.map(m=>new Option(m,m)));custom.replaceChildren(new Option('Choose muscle group',''),...ALL_MUSCLE_GROUPS.map(m=>new Option(m,m)));
+      for(const id of ['mm35-ex-search','mm35-ex-custom-name','mm35-ex-equipment'])mm35Id(id).value='';
+      mm35RenderPicker();mm35Id('mm35-picker').showModal();
+    };
+    window.mm35AddPicked=()=>{
+      if(!mm35ValidContext(mm35PickerContext)||mm32Saving)return;const items=mm35PickerRows(),rows=[...mm35PickerChosen].map(i=>items[i]).filter(Boolean).map(mm32Template),count=mm33Append(rows);
+      if(count){mm32Index=draftWorkoutRows.length-1;workoutLogDay=0;mm32RoutineName='';mm35Pane='train';mm35Id('mm35-picker').close();renderWorkoutLogTab();showToast(count+' exercise'+(count===1?'':'s')+' added.','success')}
+    };
+    window.mm35AddCustom=()=>{if(!mm35ValidContext(mm35PickerContext)||mm32Saving)return;const name=mm35Id('mm35-ex-custom-name').value.trim().slice(0,100),m=mm35Id('mm35-ex-custom-group').value;if(!name||!ALL_MUSCLE_GROUPS.includes(m)){showToast('Enter a name and muscle group.','info');return}if(!mm33Append([mm32Template({name,muscleGroup:m,suggestedSets:1,defaultReps:''})])){showToast('Exercise already added.','info');return}mm32Index=draftWorkoutRows.length-1;workoutLogDay=0;mm32RoutineName='';mm35Pane='train';if(mm35PickerChosen.size){mm35Id('mm35-ex-custom-name').value='';mm35Id('mm35-ex-custom-group').value='';mm35RenderPicker()}else mm35Id('mm35-picker').close();renderWorkoutLogTab();showToast('Custom exercise added.','success')};
+    window.mm35PickerFilter=mm35RenderPicker;
+    // Fast diary tools. All new food entries go through the existing addMealEntry path.
+    const mm35MacroKeys=['calories','protein','carbs','fats'];
+    const mm35Totals=rows=>rows.reduce((a,m)=>a.map((n,i)=>n+(Number.isFinite(Number(m[mm35MacroKeys[i]]))?Math.max(0,Number(m[mm35MacroKeys[i]])):0)),[0,0,0,0]);
+    const mm35MacroText=v=>Math.round(v[0]).toLocaleString('en-IN')+' kcal · P '+Math.round(v[1])+'g · C '+Math.round(v[2])+'g · F '+Math.round(v[3])+'g';
+    function mm35RenderDiary(){
+      if(!userProfile)return;const rows=allMeals.filter(m=>m.date===selectedDateStr);mm35Id('mm35-meal-totals').innerHTML=MM34_SLOTS.map(slot=>{const r=rows.filter(m=>mm34Slot(m)===slot);return `<div class="mm35-meal-total"><strong>${slot} · ${r.length} ${r.length===1?'entry':'entries'}</strong><small>${r.length?mm35E(mm35MacroText(mm35Totals(r))):'No entries'}</small></div>`}).join('');
+      const end=parseYMD(selectedDateStr),start=new Date(end);start.setDate(start.getDate()-6);const from=formatDateYMD(start),recent=allMeals.filter(m=>m.date>=from&&m.date<=selectedDateStr),days=new Set(recent.map(m=>m.date)),training=Object.entries(workoutLogsByDate).filter(([date,w])=>date>=from&&date<=selectedDateStr&&(w?.exercises?.length||w?.coreSummary||w?.cardioSummary));
+      mm35Id('mm35-weekly-title').textContent='7-day overview · '+start.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' – '+end.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+      mm35Id('mm35-week-data').innerHTML=`<div class="mm35-weekgrid"><div><strong>${days.size}/7</strong><span>Food log days</span></div><div><strong>${training.length}/7</strong><span>Workout days</span></div><div><strong>${recent.length}</strong><span>Meal entries</span></div></div><p class="mm35-sub">${days.size?'Logged-day average: '+mm35E(mm35MacroText(mm35Totals(recent).map(v=>v/days.size)))+'. Includes logged entries only.':'No meals logged in this date range.'} Rest days are not treated as missed targets.</p>`;
+      for(const id of ['mm35-recent-btn','mm35-copy-btn','mm35-quick-btn'])mm35Id(id).disabled=mmRecoveryMode||selectedDateStr>getTodayDateStr();
+      if(mm35Id('mm35-repeat-dialog').open&&!mm35ValidContext(mm35RepeatContext)&&!mm35RepeatBusy)mm35Id('mm35-repeat-dialog').close();
+    }
+    const mm35RenderDashOriginal=renderDashboard;renderDashboard=function(){mm35RenderDashOriginal();mm35RenderDiary()};
+    window.mm35QuickAdd=()=>{if(mmRecoveryMode||!userProfile)return;window.setLogMode('photo');const fold=mm35Id('mm-manual-entry');fold.open=true;fold.scrollIntoView({block:'start',behavior:'auto'});mm35Id('man-name').focus()};
+    function mm35UniqueRecent(){const seen=new Set();return allMeals.filter(m=>m.date<=selectedDateStr&&m.id&&mm34BaseName(m.name)).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||(Number(b.timestamp)||0)-(Number(a.timestamp)||0)).filter(m=>{const k=JSON.stringify([mm34BaseName(m.name).toLowerCase(),...mm35MacroKeys.map(n=>Number(m[n])||0)]);if(seen.has(k))return false;seen.add(k);return true}).slice(0,50)}
+    function mm35RepeatRender(){
+      const ctx=mm35RepeatContext;if(!ctx)return;const recent=ctx.mode==='recent',q=mm35Id('mm35-food-search').value.trim().toLowerCase();
+      mm35Id('mm35-repeat-title').textContent=recent?'Recent foods':'Copy a previous meal';
+      mm35Id('mm35-recent-controls').hidden=!recent;mm35Id('mm35-copy-controls').hidden=recent;mm35Id('mm35-copy-submit').hidden=recent;
+      const dest=mm35Id('mm35-food-dest').value;mm35Id('mm35-repeat-destination').textContent='Destination: '+ctx.date+' · '+dest;
+      const arr=recent?mm35UniqueRecent().filter(m=>mm34BaseName(m.name).toLowerCase().includes(q)):allMeals.filter(m=>m.date===mm35Id('mm35-food-source-date').value&&mm34Slot(m)===mm35Id('mm35-food-source-slot').value&&m.date<ctx.date);
+      ctx.rows=arr;
+      mm35Id('mm35-food-results').innerHTML=arr.length?arr.map((m,i)=>recent?`<button class="mm35-result" type="button" onclick="mm35ReviewRecent(${i})"><span><strong>${mm35E(mm34BaseName(m.name))}</strong><small>${mm35E(mm35MacroText(mm35Totals([m])))}</small></span><span>›</span></button>`:`<div class="mm35-result"><span><strong>${mm35E(mm34BaseName(m.name))}</strong><small>${mm35E(mm35MacroText(mm35Totals([m])))}</small></span></div>`).join(''):'<p class="mm35-sub" style="padding:12px 4px">No matching entries.</p>';
+      const submit=mm35Id('mm35-copy-submit');submit.disabled=!arr.length||mm35RepeatBusy;submit.textContent='Copy '+arr.length+' '+(arr.length===1?'entry':'entries')+' · '+Math.round(mm35Totals(arr)[0]).toLocaleString('en-IN')+' kcal';
+      mm35Id('mm35-repeat-note').textContent=recent?'Review and adjust saved amounts before logging.':'Copies names and nutrition values only, not photos or old AI feedback. Review the source and destination before copying.';
+    }
+    window.mm35OpenRepeat=mode=>{
+      if(mmRecoveryMode||!userProfile||mm35RepeatBusy)return;mm35RepeatContext={...mm35Context(),mode,rows:[]};
+      mm35Id('mm35-food-dest').value=selectedMealSlot;mm35Id('mm35-food-source-slot').value=selectedMealSlot;mm35Id('mm35-food-search').value='';
+      const prev=parseYMD(selectedDateStr);prev.setDate(prev.getDate()-1);const prior=formatDateYMD(prev);mm35Id('mm35-food-source-date').max=prior;mm35Id('mm35-food-source-date').value=prior;
+      mm35RepeatRender();mm35Id('mm35-repeat-dialog').showModal();
+    };
+    window.mm35RepeatFilter=mm35RepeatRender;
+    window.mm35ReviewRecent=i=>{
+      if(!mm35ValidContext(mm35RepeatContext))return;const m=mm35RepeatContext.rows[i];if(!m)return;
+      const dest=mm35Id('mm35-food-dest').value;mm35Id('mm35-repeat-dialog').close();window.selectMealSlot(dest);window.mm35QuickAdd();
+      mm35Id('man-name').value=mm34BaseName(m.name);['man-cal','man-pro','man-carb','man-fat'].forEach((id,j)=>mm35Id(id).value=Math.max(0,Number(m[mm35MacroKeys[j]])||0));
+    };
+    window.mm35CopyMeal=async()=>{
+      const ctx=mm35RepeatContext;if(mm35RepeatBusy||!mm35ValidContext(ctx)||!ctx.rows.length)return;
+      const rows=ctx.rows.slice(),dest=mm35Id('mm35-food-dest').value,src=mm35Id('mm35-food-source-date').value,slot=mm35Id('mm35-food-source-slot').value;
+      if(!MM34_SLOTS.includes(dest)||!src||src>=ctx.date||rows.some(m=>m.date!==src||mm34Slot(m)!==slot))return;
+      if(!confirm('Copy '+rows.length+' meal entries from '+src+' '+slot+' to '+ctx.date+' '+dest+'?'))return;
+      mm35RepeatBusy=true;let count=0;
+      const controls=[...mm35Id('mm35-repeat-dialog').querySelectorAll('button,input,select')];controls.forEach(el=>el.disabled=true);
+      try{for(const m of rows){if(!mm35ValidContext(ctx))break;const values=mm35MacroKeys.map(k=>Number(m[k]));if(values.some(v=>!Number.isFinite(v)||v<0||v>50000))break;const saved=await addMealEntry({name:mm34BaseName(m.name),mealSlot:dest,calories:values[0],protein:values[1],carbs:values[2],fats:values[3],description:String(m.description||'').slice(0,1600),photos:[],analysis:null,autoCoach:false});if(!saved)break;count++}
+      }catch(e){}finally{mm35RepeatBusy=false;controls.forEach(el=>el.disabled=false);if(mm35Id('mm35-repeat-dialog').open)mm35Id('mm35-repeat-dialog').close();if(mm35ValidContext(ctx)){mm35Id('mm-nutrition-history').open=true;showToast(count===rows.length?count+' entries copied.':count+' of '+rows.length+' copied. Review the diary before retrying.',count===rows.length?'success':'info')}}
+    };
+    mm35Id('mm35-repeat-dialog').addEventListener('cancel',e=>{if(mm35RepeatBusy)e.preventDefault()});
+    mm35Id('mm35-picker').addEventListener('close',()=>{mm35PickerContext=null;mm35PickerChosen.clear()});
+    // Explicit export only; no network transmission, photos or private account metadata.
+    function mm35CSVCell(value){let v=String(value??'');if(/^\s*[=+@-]/.test(v)||/^[\t\r\n]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+    function mm35CSV(rows){return '\ufeff'+rows.map(row=>row.map(mm35CSVCell).join(',')).join('\r\n')}
+    function mm35NutritionCSV(){const rows=[['Date','Time','Meal category','Food','Calories (kcal)','Protein (g)','Carbohydrates (g)','Fat (g)']];for(const m of allMeals.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))||(Number(a.timestamp)||0)-(Number(b.timestamp)||0)))rows.push([m.date,m.time,mm34Slot(m),mm34BaseName(m.name),...mm35MacroKeys.map(k=>m[k]??'')]);return rows}
+    function mm35WorkoutCSV(){const rows=[['Date','Routine','Exercise','Muscle group','Set','Weight (kg)','Reps','Set type','RPE','Session duration (s)']];for(const [date,log] of Object.entries(workoutLogsByDate).sort(([a],[b])=>a.localeCompare(b)))for(const raw of (log?.exercises||[])){const ex=normalizeExerciseRow(raw);ex.sets.forEach((st,i)=>{if(mm32Valid(st))rows.push([date,log.routineName||'',ex.name,ex.muscleGroup,i+1,st.weightKg,st.reps,st.kind||'working',st.rpe||'',log.durationSeconds??''])})}return rows}
+    window.mm35ExportCSV=kind=>{if(!userProfile||!['nutrition','workout'].includes(kind))return;const rows=kind==='nutrition'?mm35NutritionCSV():mm35WorkoutCSV();if(rows.length===1){showToast('No saved '+kind+' records yet.','info');return}if(!confirm('Export your '+kind+' records as a CSV file? Keep the file private if it contains personal data.'))return;const url=URL.createObjectURL(new Blob([mm35CSV(rows)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='MettleMap-'+kind+'-'+getTodayDateStr()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+    mm35Layout();
 
     initStorageAndAuth().catch(error=>window.mmBoot.fail(error));
   </script>
