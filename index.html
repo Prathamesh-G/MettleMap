@@ -648,15 +648,7 @@ input:is([type="time"],[type="date"],[type="datetime-local"])::-webkit-datetime-
 #app-shell[data-mm-active-tab]:not([data-mm-active-tab="dashboard"]) #mm-compact-header .mm-wordmark-header{font-size:clamp(19px,4vw,27px)!important}
 #app-shell[data-mm-active-tab]:not([data-mm-active-tab="dashboard"]) #mm-compact-header .mm-weather{background:transparent;border:0;min-height:44px;padding:2px;flex-direction:row}
 #app-shell[data-mm-active-tab]:not([data-mm-active-tab="dashboard"]) #mm-compact-header #mm-weather-desc{display:none}
-#app-shell .mm-fuel{background:#125640!important;border:0!important;box-shadow:none!important;color:#fff!important;border-radius:24px!important}
-html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
-#app-shell .mm-fuel h2,#app-shell .mm-fuel strong{color:#fff!important}
-#app-shell .mm-fuel .mm-icon,#app-shell .mm-fuel #mm-fuel-remaining{color:#c9f78c!important}
-#app-shell .mm-fuel small{color:#d1e7db!important}
-#app-shell .mm-fuel .mm-primary{background:#c9f78c!important;color:#153b28!important;border-color:#c9f78c!important}
-#app-shell .mm-fuel .mm-primary .mm-icon{color:inherit!important}
-#app-shell .mm-fuel .mm-button{background:#ffffff12!important;color:#fff!important;border-color:#ffffff55!important}
-#app-shell .mm-fuel-actions{border-color:#ffffff30}
+/* Legacy green hero styling retired: neutral palette-aware nutrition card. */
 .mm-fuel-gauge{max-width:310px;overflow:hidden}
 .mm-mini strong{white-space:normal;overflow-wrap:anywhere}
 .mm-mini-label{white-space:normal;flex-wrap:wrap;justify-content:center}
@@ -1183,7 +1175,7 @@ html[data-theme][data-mm-palette] #app-shell #tab-intro .mm-guide-hero :is(p,h2,
 #app-shell .mm4-essentials-heading button{font-size:12px;color:var(--mm-ui-accent);font-weight:680;min-height:44px;background:none;padding:4px}
 #app-shell .mm-essential-grid{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))!important;gap:8px}
 #app-shell .mm-mini{padding:10px 6px!important;background:var(--mm-ui-card)!important}
-#app-shell .mm4-home-training{display:grid;gap:10px;border-left:3px solid var(--mm-ui-accent)!important}
+#app-shell .mm4-home-training{display:grid;gap:10px;border:1px solid var(--mm-ui-line)!important}
 #app-shell .mm4-training-top{display:flex;align-items:flex-start;gap:9px}
 #app-shell .mm4-training-top .mm4-training-copy{flex:1;min-width:0}
 #app-shell .mm4-training-top h3{font-size:15px;font-weight:720;overflow-wrap:anywhere}
@@ -1252,6 +1244,67 @@ html[data-theme][data-mm-palette] #app-shell #tab-intro .mm-guide-hero :is(p,h2,
 
 #fitcoach-splash .splash-barbell{display:none!important}
 </style>
+<style id="mm401-polish-style">
+/* v4.0.1 — a neutral, softly raised surface system. No accent rails. */
+html[data-theme="light"][data-mm-palette]{
+  --mm401-card-shadow:0 2px 3px rgba(27,39,34,.045),0 5px 13px rgba(27,39,34,.075),inset 0 1px 0 rgba(255,255,255,.88);
+  --mm401-inner-shadow:0 1px 2px rgba(27,39,34,.045),0 3px 7px rgba(27,39,34,.055),inset 0 1px 0 rgba(255,255,255,.74);
+  --mm401-dialog-shadow:0 10px 36px rgba(27,39,34,.16),inset 0 1px 0 rgba(255,255,255,.9);
+}
+html[data-theme="dark"][data-mm-palette]{
+  --mm401-card-shadow:0 2px 3px rgba(0,0,0,.20),0 5px 13px rgba(0,0,0,.21),inset 0 1px 0 rgba(255,255,255,.055);
+  --mm401-inner-shadow:0 1px 2px rgba(0,0,0,.17),0 3px 7px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.035);
+  --mm401-dialog-shadow:0 10px 36px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.055);
+}
+/* The nutrition hero is a neutral card. Set both text and surface from the
+   same palette, independently of legacy colored-hero text utility rules. */
+html[data-theme][data-mm-palette] #app-shell #mm-home-cockpit .mm-fuel{
+  background:var(--mm-ui-card)!important;color:var(--mm-ui-ink)!important;
+  border:1px solid var(--mm-ui-line)!important;border-radius:17px!important;
+  box-shadow:var(--mm401-card-shadow)!important;
+}
+html[data-theme][data-mm-palette] #app-shell #mm-home-cockpit .mm-fuel :is(h2,strong),
+html[data-theme][data-mm-palette] #app-shell #mm-home-cockpit .mm-fuel :is(#mm-fuel-consumed,#mm-fuel-target,#mm-fuel-remaining,#mm-macro-pro,#mm-macro-carb,#mm-macro-fat){
+  color:var(--mm-ui-ink)!important;opacity:1!important;
+  -webkit-text-fill-color:var(--mm-ui-ink)!important;
+}
+html[data-theme][data-mm-palette] #app-shell #mm-home-cockpit .mm-fuel :is(small,#mm-fuel-pct,#mm-fuel-remaining-label,#mm-macro-pro-target,#mm-macro-carb-target,#mm-macro-fat-target){
+  color:var(--mm-ui-muted)!important;opacity:1!important;
+  -webkit-text-fill-color:var(--mm-ui-muted)!important;
+}
+#app-shell #mm-home-cockpit .mm-fuel .mm4-fuel-totals>div{line-height:1.35}
+#app-shell #mm-home-cockpit .mm-fuel .mm4-macro-cell strong{font-variant-numeric:tabular-nums;line-height:1.2}
+#app-shell #mm-home-cockpit .mm-fuel .mm4-macro-cell>small{line-height:1.35}
+/* Outer card surfaces across Home, Nutrition, Training, Progress, Profile,
+   and the guide. Controls and rows deliberately remain flat. */
+html[data-theme][data-mm-palette] #app-shell :is(.mm-card,.mm-fold,.mm351-saved-card,.mm351-recovery,.mm-plan-card,.mm31-meal-card,.mm-guide-card,.mm-guide-hero,#mm35-diary-tools,#mm35-weekly,#ai-review-card):not([hidden]),
+html[data-theme][data-mm-palette] #app-shell main > :is(section,div,article)[class~="border"]:is(.rounded-2xl,.rounded-3xl):not([hidden]),
+html[data-theme][data-mm-palette] #onboarding-view > :is(section,div,form)[class~="border"]:is(.rounded-2xl,.rounded-3xl):not([hidden]){
+  box-shadow:var(--mm401-card-shadow)!important;
+}
+/* Workout controls: preserve the full-width inline exercise list and anchored
+   rest timer. Only actual section cards receive depth. */
+html[data-theme][data-mm-palette] #app-shell #tab-workout .mm32-layout .mm32-card:not(#workout-log-exercises):not(#mm33-builder .mm32-card){
+  box-shadow:var(--mm401-inner-shadow)!important;
+}
+html[data-theme][data-mm-palette] #app-shell #tab-workout #workout-log-exercises,
+html[data-theme][data-mm-palette] #app-shell #tab-workout #mm352-inline-rest,
+html[data-theme][data-mm-palette] #app-shell #tab-workout #mm352-rest-action{
+  box-shadow:none!important;
+}
+html[data-theme][data-mm-palette] #app-shell :is(.mm-mini,.mm-plan-target,.mm31-food-card,.mm4-kpi,.mm-workout-beats){
+  box-shadow:var(--mm401-inner-shadow)!important;
+}
+html[data-theme][data-mm-palette] #app-shell .mm4-home-training{
+  border:1px solid var(--mm-ui-line)!important;
+  box-shadow:var(--mm401-card-shadow)!important;
+  background:var(--mm-ui-card)!important;
+}
+html[data-theme][data-mm-palette] :is(.mm-dialog,#mm-release-dialog,#mm-welcome-dialog){
+  box-shadow:var(--mm401-dialog-shadow)!important;
+}
+
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 <!-- MettleMap branded startup screen -->
@@ -1276,8 +1329,8 @@ html[data-theme][data-mm-palette] #app-shell #tab-intro .mm-guide-hero :is(p,h2,
   var done=false,stage='dependencies',slow=false,timer;
   var status=document.getElementById('mm-boot-status'),recovery=document.getElementById('mm-boot-recovery'),code=document.getElementById('mm-boot-code');
   var labels={dependencies:'Loading app components…',auth:'Connecting to your account…',profile:'Loading your saved profile…',local:'Reading device storage…',render:'Preparing your dashboard…',workout:'Restoring workout and navigation…',setup:'Preparing profile setup…'};
-  function expose(message){if(done)return;status.textContent=message;recovery.hidden=false;code.textContent='Startup stage: '+stage+' · v4.0';}
-  window.mmBoot={phase:function(next){if(done)return;stage=next;status.textContent=(slow?'Still working: ':'')+(labels[stage]||'Loading…');if(slow)code.textContent='Startup stage: '+stage+' · v4.0';},ready:function(){done=true;clearTimeout(timer);},fail:function(error){if(done)return;clearTimeout(timer);console.error('MettleMap startup failed at '+stage,error);expose(error?.message?.startsWith('Profile connection')?error.message:'MettleMap could not finish loading. Please retry.');}};
+  function expose(message){if(done)return;status.textContent=message;recovery.hidden=false;code.textContent='Startup stage: '+stage+' · v4.0.1';}
+  window.mmBoot={phase:function(next){if(done)return;stage=next;status.textContent=(slow?'Still working: ':'')+(labels[stage]||'Loading…');if(slow)code.textContent='Startup stage: '+stage+' · v4.0.1';},ready:function(){done=true;clearTimeout(timer);},fail:function(error){if(done)return;clearTimeout(timer);console.error('MettleMap startup failed at '+stage,error);expose(error?.message?.startsWith('Profile connection')?error.message:'MettleMap could not finish loading. Please retry.');}};
   function retry(mode){var u=new URL(location.href);if(mode)u.searchParams.set('mmConnection','poll');else u.searchParams.delete('mmConnection');location.replace(u.toString());}
   window.mmRetryConnection=retry;
   document.getElementById('mm-boot-retry').addEventListener('click',function(){retry(false);});
@@ -2336,7 +2389,7 @@ html[data-theme][data-mm-palette] #app-shell #tab-intro .mm-guide-hero :is(p,h2,
 </div>
 </div></div></details>
 <button class="mm-workout-beats" id="mm-welcome-profile" onclick="mmShowWelcomeGuide()" type="button"><span>Welcome &amp; Home Screen Guide</span><span aria-hidden="true">›</span></button>
-<button class="mm-workout-beats" id="mm-release-profile" onclick="mmShowReleaseHistory()" type="button"><span>What's New &amp; Changelog</span><span class="mm-release-profile-version" id="mm-release-profile-version">v3.2</span><span aria-hidden="true">›</span></button>
+<button class="mm-workout-beats" id="mm-release-profile" onclick="mmShowReleaseHistory()" type="button"><span>What's New &amp; Changelog</span><span class="mm-release-profile-version" id="mm-release-profile-version">v4.0.1</span><span aria-hidden="true">›</span></button>
 <button class="mm-workout-beats" onclick="switchTab('intro');window.scrollTo(0,0)" type="button"><span>About MettleMap &amp; User Guide</span><span aria-hidden="true">›</span></button><div class="mm4-profile-brand"><div class="mm4-lockup " role="img" aria-label="MettleMap"><span class="mm4-mark" aria-hidden="true"></span><span class="mm4-word" aria-hidden="true"></span></div></div><footer aria-label="Developer credit" class="app-footer mm-credit border-t border-gray-800"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"></path></svg><p class="text-xs text-gray-400">Developed by</p><p class="text-sm font-extrabold text-white">CtrlAltCreate <span class="mm-credit-accent">Powered by AI</span></p></footer>
 </main>
 <!-- Google Health / Activity Sync Modal -->
@@ -2636,7 +2689,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
       return /^[A-Za-z0-9_./-]{1,80}$/.test(code)?code:'unknown';
     }
     async function mmDiagnosticReport(){
-      const lines=['MettleMap 4.0 connection diagnostics','Firestore SDK: '+mmProfileReadError,'Connection: '+(mmConnectionAlt?'forced long polling':'default')];
+      const lines=['MettleMap 4.0.1 connection diagnostics','Firestore SDK: '+mmProfileReadError,'Connection: '+(mmConnectionAlt?'forced long polling':'default')];
       const user=auth?.currentUser;
       if(!user){lines.push('Firebase auth: no signed-in account');return lines.join('\n');}
       lines.push('Firebase auth: signed-in account present');
@@ -6674,6 +6727,7 @@ Developed by CtrlAltCreate | Powered by AI`;
 
     // --- RELEASE NOTES: edit the first entry/version and prepend the new release for each deployment. ---
     const MM_RELEASES = [
+      {version:'4.0.1',title:'Clarity & depth',date:'24 Dec 2026',changes:[['Nutrition contrast','Logged calories, targets and protein, carbs and fats now use readable text colors in every light and dark theme.'],['Cleaner workout card','Removed the left-hand accent rail for a consistent four-sided card border.'],['Subtle card depth','Added restrained theme-aware shadows and a soft top edge highlight across the app.'],['No data changes','Existing accounts, meal logs, training history, rest timer, AI engine and settings are unchanged.']]},
       {version:'4.0',title:'A new MettleMap',date:'24 Dec 2026',changes:[['New identity','Approved M monogram with a rising path and nutrition leaf, refreshed launch screen, app icon and wordmark.'],['A calmer Home','Integrated nutrition gauge and macros, weekly date picker, direct food logging and training actions.'],['Navigation','Home, Nutrition, Training and Progress; Profile is now in the header.'],['Progress','Training, nutrition and body trends calculated from your saved records, with 1, 4 and 12-week filters.'],['Appearance','Seven subtle palettes for Light, Dark and Auto; improved contrast.'],['Existing records','Your existing accounts, data, AI engine, workout history, and inline rest timer are preserved.']]},
 
       {version:'3.5.2',title:'Inline Rest Timer',date:'24 Dec 2026',changes:[['Rest timer','Countdown now appears immediately below the latest completed set with a slim progress bar and Skip control. It follows the set when the exercise list changes and restores with your workout.'],['Rest settings','Duration, auto-start and alert controls remain in a collapsed non-floating section. No change to saved workouts, nutrition or other tabs.']]},
