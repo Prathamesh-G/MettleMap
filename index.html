@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="dark" lang="en">
+<html class="dark" lang="en" data-mm-finish="glass">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
@@ -1305,6 +1305,68 @@ html[data-theme][data-mm-palette] :is(.mm-dialog,#mm-release-dialog,#mm-welcome-
 }
 
 </style>
+<style id="mm402-glass-style">
+@property --mm402-sweep {syntax:"<percentage>";inherits:false;initial-value:100%}
+/* Optional, theme-aware liquid glass. All reflections are background-only so
+   nothing overlays controls, alters layout, or creates a new stacking context. */
+html[data-theme][data-mm-palette] {
+  --mm402-rim:rgba(255,255,255,.96);
+  --mm402-glint:rgba(255,255,255,.97);
+  --mm402-light:rgba(255,255,255,.8);
+  --mm402-tint:color-mix(in srgb,var(--mm-ui-accent) 5%,transparent);
+  --mm402-halo:color-mix(in srgb,var(--mm-ui-accent) 11%,transparent);
+  --mm402-edge:color-mix(in srgb,var(--mm-ui-line) 80%,white);
+}
+html[data-theme="dark"][data-mm-palette] {
+  --mm402-rim:rgba(255,255,255,.11);
+  --mm402-glint:color-mix(in srgb,var(--mm-ui-accent) 17%,transparent);
+  --mm402-light:rgba(255,255,255,.065);
+  --mm402-tint:color-mix(in srgb,var(--mm-ui-accent) 7%,transparent);
+  --mm402-halo:color-mix(in srgb,var(--mm-ui-accent) 11%,transparent);
+  --mm402-edge:color-mix(in srgb,var(--mm-ui-line) 89%,var(--mm-ui-accent));
+}
+html[data-theme][data-mm-palette][data-mm-finish="glass"] body {
+  background-image:radial-gradient(ellipse at 90% 10%,var(--mm402-halo),transparent 55%),
+    radial-gradient(ellipse at 0% 65%,var(--mm402-tint),transparent 54%)!important;
+  background-repeat:no-repeat!important;
+}
+html[data-theme][data-mm-palette][data-mm-finish="glass"] #app-shell :is(.mm-card,.mm-fold,.mm351-saved-card,.mm351-recovery,.mm-plan-card,.mm31-meal-card,.mm-guide-card,.mm-guide-hero,#mm35-diary-tools,#mm35-weekly,#ai-review-card,.mm-mini,.mm-plan-target,.mm31-food-card,.mm4-kpi,.mm-workout-beats,.theme-settings-card):not([hidden]),
+html[data-theme][data-mm-palette][data-mm-finish="glass"] #app-shell main > :is(section,div,article)[class~="border"]:is(.rounded-2xl,.rounded-3xl):not([hidden]),
+html[data-theme][data-mm-palette][data-mm-finish="glass"] #onboarding-view > :is(section,div,form)[class~="border"]:is(.rounded-2xl,.rounded-3xl):not([hidden]),
+html[data-theme][data-mm-palette][data-mm-finish="glass"] #app-shell #tab-workout .mm32-layout .mm32-card:not(#workout-log-exercises):not(#mm33-builder .mm32-card),
+html[data-theme][data-mm-palette][data-mm-finish="glass"] #app-shell #mm-home-cockpit .mm-fuel,
+html[data-theme][data-mm-palette][data-mm-finish="glass"] #app-shell .mm4-home-training {
+  background-image:linear-gradient(115deg,transparent 42%,var(--mm402-glint) 50%,transparent 58%),
+    radial-gradient(ellipse at 5% 0%,var(--mm402-light),transparent 66%),
+    radial-gradient(ellipse at 100% 100%,var(--mm402-tint),transparent 65%)!important;
+  background-size:300% 100%,100% 100%,100% 100%!important;
+  background-repeat:no-repeat!important;
+  background-position:var(--mm402-sweep,100%) 0,0 0,0 0!important;
+  border-color:var(--mm402-edge)!important;
+  box-shadow:var(--mm401-card-shadow),0 0 15px var(--mm402-halo),inset 0 1px 1px var(--mm402-rim)!important;
+}
+/* Keep the important neutral nutrition and training cards fully legible. */
+html[data-theme][data-mm-palette][data-mm-finish="glass"] #app-shell #mm-home-cockpit .mm-fuel,
+html[data-theme][data-mm-palette][data-mm-finish="glass"] #app-shell .mm4-home-training {
+  background-color:var(--mm-ui-card)!important;
+  background-color:color-mix(in srgb,var(--mm-ui-card) 96%,var(--mm-ui-bg))!important;
+  border:1px solid var(--mm402-edge)!important;
+}
+/* A single background-only sweep. No perpetual animations or input overlays. */
+html[data-mm-finish="glass"] .mm402-shimmer {animation:mm402-shimmer-pass 1200ms ease-out both!important}
+@keyframes mm402-shimmer-pass {
+  from {--mm402-sweep:100%}
+  to {--mm402-sweep:0%}
+}
+#app-shell .mm402-finish-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#app-shell .mm402-finish-options button{min-height:44px;font-size:12px;white-space:normal}
+#app-shell .mm402-finish-options button[aria-pressed="true"]{background:var(--mm4-soft)!important;color:var(--mm-ui-accent)!important;border-color:var(--mm-ui-accent)!important}
+#app-shell #mm402-replay{min-height:44px;color:var(--mm-ui-accent)!important}
+#app-shell #mm402-replay:disabled{opacity:.5;cursor:default}
+@media(prefers-reduced-motion:reduce){
+  html[data-mm-finish="glass"] .mm402-shimmer{animation:none!important;background-position:100% 0,0 0,0 0!important}
+}
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 <!-- MettleMap branded startup screen -->
@@ -1329,8 +1391,8 @@ html[data-theme][data-mm-palette] :is(.mm-dialog,#mm-release-dialog,#mm-welcome-
   var done=false,stage='dependencies',slow=false,timer;
   var status=document.getElementById('mm-boot-status'),recovery=document.getElementById('mm-boot-recovery'),code=document.getElementById('mm-boot-code');
   var labels={dependencies:'Loading app components…',auth:'Connecting to your account…',profile:'Loading your saved profile…',local:'Reading device storage…',render:'Preparing your dashboard…',workout:'Restoring workout and navigation…',setup:'Preparing profile setup…'};
-  function expose(message){if(done)return;status.textContent=message;recovery.hidden=false;code.textContent='Startup stage: '+stage+' · v4.0.1';}
-  window.mmBoot={phase:function(next){if(done)return;stage=next;status.textContent=(slow?'Still working: ':'')+(labels[stage]||'Loading…');if(slow)code.textContent='Startup stage: '+stage+' · v4.0.1';},ready:function(){done=true;clearTimeout(timer);},fail:function(error){if(done)return;clearTimeout(timer);console.error('MettleMap startup failed at '+stage,error);expose(error?.message?.startsWith('Profile connection')?error.message:'MettleMap could not finish loading. Please retry.');}};
+  function expose(message){if(done)return;status.textContent=message;recovery.hidden=false;code.textContent='Startup stage: '+stage+' · v4.0.2';}
+  window.mmBoot={phase:function(next){if(done)return;stage=next;status.textContent=(slow?'Still working: ':'')+(labels[stage]||'Loading…');if(slow)code.textContent='Startup stage: '+stage+' · v4.0.2';},ready:function(){done=true;clearTimeout(timer);},fail:function(error){if(done)return;clearTimeout(timer);console.error('MettleMap startup failed at '+stage,error);expose(error?.message?.startsWith('Profile connection')?error.message:'MettleMap could not finish loading. Please retry.');}};
   function retry(mode){var u=new URL(location.href);if(mode)u.searchParams.set('mmConnection','poll');else u.searchParams.delete('mmConnection');location.replace(u.toString());}
   window.mmRetryConnection=retry;
   document.getElementById('mm-boot-retry').addEventListener('click',function(){retry(false);});
@@ -2292,6 +2354,14 @@ html[data-theme][data-mm-palette] :is(.mm-dialog,#mm-release-dialog,#mm-welcome-
 </div>
 <p class="text-[10px] text-gray-500">Auto uses vibration when supported, otherwise a soft sound. Silent-mode detection is not available to websites.</p>
 </div>
+<section class="border-t border-gray-700/70 pt-3 mt-3 space-y-2" aria-labelledby="mm402-finish-heading">
+<h4 class="text-xs font-extrabold text-white" id="mm402-finish-heading">Card finish</h4>
+<div class="mm402-finish-options" role="group" aria-label="Card appearance">
+<button type="button" data-mm-finish-choice="solid" aria-pressed="false" class="mm-button rounded-xl border">Soft shadow</button>
+<button type="button" data-mm-finish-choice="glass" aria-pressed="true" class="mm-button rounded-xl border">Liquid glass</button>
+</div>
+<button type="button" class="mm-button" id="mm402-replay">✧ Replay shimmer</button>
+</section>
 <div class="mm-palette-section"><h3>Colour themes</h3><small>Each theme supports light, dark and auto modes.</small><div class="mm4-palette-grid"><button aria-pressed="false" type="button" class="mm-palette" data-mm-palette="fresh" onclick="mmSetPalette('fresh')"><span class="mm4-palette-swatch"><span class="mm4-mini-surface" aria-hidden="true"><span class="mm4-mark"></span><span class="mm4-word"></span></span><span class="mm4-mini-accent" aria-hidden="true"></span></span>Fresh</button><button aria-pressed="false" type="button" class="mm-palette" data-mm-palette="slate" onclick="mmSetPalette('slate')"><span class="mm4-palette-swatch"><span class="mm4-mini-surface" aria-hidden="true"><span class="mm4-mark"></span><span class="mm4-word"></span></span><span class="mm4-mini-accent" aria-hidden="true"></span></span>Slate</button><button aria-pressed="false" type="button" class="mm-palette" data-mm-palette="sand" onclick="mmSetPalette('sand')"><span class="mm4-palette-swatch"><span class="mm4-mini-surface" aria-hidden="true"><span class="mm4-mark"></span><span class="mm4-word"></span></span><span class="mm4-mini-accent" aria-hidden="true"></span></span>Sand</button><button aria-pressed="false" type="button" class="mm-palette" data-mm-palette="mist" onclick="mmSetPalette('mist')"><span class="mm4-palette-swatch"><span class="mm4-mini-surface" aria-hidden="true"><span class="mm4-mark"></span><span class="mm4-word"></span></span><span class="mm4-mini-accent" aria-hidden="true"></span></span>Mist</button><button aria-pressed="false" type="button" class="mm-palette" data-mm-palette="lavender" onclick="mmSetPalette('lavender')"><span class="mm4-palette-swatch"><span class="mm4-mini-surface" aria-hidden="true"><span class="mm4-mark"></span><span class="mm4-word"></span></span><span class="mm4-mini-accent" aria-hidden="true"></span></span>Lavender</button><button aria-pressed="false" type="button" class="mm-palette" data-mm-palette="rose" onclick="mmSetPalette('rose')"><span class="mm4-palette-swatch"><span class="mm4-mini-surface" aria-hidden="true"><span class="mm4-mark"></span><span class="mm4-word"></span></span><span class="mm4-mini-accent" aria-hidden="true"></span></span>Rose</button><button aria-pressed="false" type="button" class="mm-palette" data-mm-palette="graphite" onclick="mmSetPalette('graphite')"><span class="mm4-palette-swatch"><span class="mm4-mini-surface" aria-hidden="true"><span class="mm4-mark"></span><span class="mm4-word"></span></span><span class="mm4-mini-accent" aria-hidden="true"></span></span>Graphite</button></div></div></section></div></details><details class="mm-fold" id="mm-home-settings"><summary>Customise Home</summary><div class="mm-fold-content"><p class="mm-muted">Hide optional cards. Your records are retained.</p><label class="mm-check"><input checked="" data-mm-visible="protein" onchange="mmSetVisible('protein',this.checked)" type="checkbox"/> Protein</label><label class="mm-check"><input checked="" data-mm-visible="water" onchange="mmSetVisible('water',this.checked)" type="checkbox"/> Hydration</label><label class="mm-check"><input checked="" data-mm-visible="steps" onchange="mmSetVisible('steps',this.checked)" type="checkbox"/> Steps</label><label class="mm-check"><input checked="" data-mm-visible="macros" onchange="mmSetVisible('macros',this.checked)" type="checkbox"/> Nutrition breakdown</label><label class="mm-check"><input checked="" data-mm-visible="streak" onchange="mmSetVisible('streak',this.checked)" type="checkbox"/> Logging streak</label><button class="mm-button" onclick="mmResetVisible()">Restore default layout</button></div></details><div class="mm-card"><button class="mm-settings-row" onclick="mmOpenHydration()">Hydration targets &amp; reminders <span>›</span></button></div>
 
 <!-- Weekly Body Weight & Waist Trend Tracker -->
@@ -2389,7 +2459,7 @@ html[data-theme][data-mm-palette] :is(.mm-dialog,#mm-release-dialog,#mm-welcome-
 </div>
 </div></div></details>
 <button class="mm-workout-beats" id="mm-welcome-profile" onclick="mmShowWelcomeGuide()" type="button"><span>Welcome &amp; Home Screen Guide</span><span aria-hidden="true">›</span></button>
-<button class="mm-workout-beats" id="mm-release-profile" onclick="mmShowReleaseHistory()" type="button"><span>What's New &amp; Changelog</span><span class="mm-release-profile-version" id="mm-release-profile-version">v4.0.1</span><span aria-hidden="true">›</span></button>
+<button class="mm-workout-beats" id="mm-release-profile" onclick="mmShowReleaseHistory()" type="button"><span>What's New &amp; Changelog</span><span class="mm-release-profile-version" id="mm-release-profile-version">v4.0.2</span><span aria-hidden="true">›</span></button>
 <button class="mm-workout-beats" onclick="switchTab('intro');window.scrollTo(0,0)" type="button"><span>About MettleMap &amp; User Guide</span><span aria-hidden="true">›</span></button><div class="mm4-profile-brand"><div class="mm4-lockup " role="img" aria-label="MettleMap"><span class="mm4-mark" aria-hidden="true"></span><span class="mm4-word" aria-hidden="true"></span></div></div><footer aria-label="Developer credit" class="app-footer mm-credit border-t border-gray-800"><svg aria-hidden="true" class="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"></path></svg><p class="text-xs text-gray-400">Developed by</p><p class="text-sm font-extrabold text-white">CtrlAltCreate <span class="mm-credit-accent">Powered by AI</span></p></footer>
 </main>
 <!-- Google Health / Activity Sync Modal -->
@@ -2689,7 +2759,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.mmSt
       return /^[A-Za-z0-9_./-]{1,80}$/.test(code)?code:'unknown';
     }
     async function mmDiagnosticReport(){
-      const lines=['MettleMap 4.0.1 connection diagnostics','Firestore SDK: '+mmProfileReadError,'Connection: '+(mmConnectionAlt?'forced long polling':'default')];
+      const lines=['MettleMap 4.0.2 connection diagnostics','Firestore SDK: '+mmProfileReadError,'Connection: '+(mmConnectionAlt?'forced long polling':'default')];
       const user=auth?.currentUser;
       if(!user){lines.push('Firebase auth: no signed-in account');return lines.join('\n');}
       lines.push('Firebase auth: signed-in account present');
@@ -6727,6 +6797,7 @@ Developed by CtrlAltCreate | Powered by AI`;
 
     // --- RELEASE NOTES: edit the first entry/version and prepend the new release for each deployment. ---
     const MM_RELEASES = [
+      {version:'4.0.2',title:'Liquid Glass',date:'24 Dec 2026',changes:[['Liquid glass cards','Subtle theme-matched glow, soft reflections and dimensional card surfaces.'],['Choose your finish','Switch between Liquid glass and Soft shadow under Profile → Appearance & themes. Your preference is saved on this device.'],['One-pass shimmer','A brief card reflection on tab entry or replay, without looping animation; reduced motion is respected.'],['Same functionality','Existing nutrition contrast, workouts, inline rest timers, records and cloud connection remain unchanged.']]},
       {version:'4.0.1',title:'Clarity & depth',date:'24 Dec 2026',changes:[['Nutrition contrast','Logged calories, targets and protein, carbs and fats now use readable text colors in every light and dark theme.'],['Cleaner workout card','Removed the left-hand accent rail for a consistent four-sided card border.'],['Subtle card depth','Added restrained theme-aware shadows and a soft top edge highlight across the app.'],['No data changes','Existing accounts, meal logs, training history, rest timer, AI engine and settings are unchanged.']]},
       {version:'4.0',title:'A new MettleMap',date:'24 Dec 2026',changes:[['New identity','Approved M monogram with a rising path and nutrition leaf, refreshed launch screen, app icon and wordmark.'],['A calmer Home','Integrated nutrition gauge and macros, weekly date picker, direct food logging and training actions.'],['Navigation','Home, Nutrition, Training and Progress; Profile is now in the header.'],['Progress','Training, nutrition and body trends calculated from your saved records, with 1, 4 and 12-week filters.'],['Appearance','Seven subtle palettes for Light, Dark and Auto; improved contrast.'],['Existing records','Your existing accounts, data, AI engine, workout history, and inline rest timer are preserved.']]},
 
@@ -7637,5 +7708,56 @@ Developed by CtrlAltCreate | Powered by AI`;
 <div class="mm-welcome-actions"><button type="button" id="mm-welcome-done" class="mm-primary" autofocus>Let’s get started</button><button type="button" id="mm-welcome-skip" class="mm-button">Skip for now</button></div>
 <p class="mm-welcome-credit">Built with purpose. Driven by progress.<br>Developed by CtrlAltCreate | Powered by AI</p>
 </div></dialog>
+<script id="mm402-glass-script">
+/* Presentation only; no access to training, nutrition, auth or network state. */
+(function(){
+  'use strict';
+  const KEY='mm-card-finish-v1',root=document.documentElement,shell=document.getElementById('app-shell');
+  const controls=Array.from(document.querySelectorAll('[data-mm-finish-choice]'));
+  const replay=document.getElementById('mm402-replay');
+  const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const cardSelector='.mm-card,.mm-fold,.mm351-saved-card,.mm351-recovery,.mm-plan-card,.mm31-meal-card,.mm-guide-card,.mm-guide-hero,#mm35-diary-tools,#mm35-weekly,#ai-review-card,.mm-mini,.mm-plan-target,.mm31-food-card,.mm4-kpi,.mm-workout-beats,.theme-settings-card,main > :is(section,div,article)[class~="border"]:is(.rounded-2xl,.rounded-3xl),#tab-workout .mm32-layout .mm32-card:not(#workout-log-exercises):not(#mm33-builder .mm32-card)';
+  let activeCards=[],cleanupTimer=0,lastView='',lastAnimation=0;
+  function getFinish(){try{return localStorage.getItem(KEY)==='solid'?'solid':'glass'}catch(_){return 'glass'}}
+  function clearSweep(){clearTimeout(cleanupTimer);activeCards.forEach(el=>el.classList.remove('mm402-shimmer'));activeCards=[]}
+  function sweep(){
+    if(root.dataset.mmFinish!=='glass'||motion?.matches||!shell||shell.classList.contains('hidden'))return;
+    clearSweep();
+    const candidates=Array.from(shell.querySelectorAll(cardSelector)).filter(el=>{
+      if(el.closest('[hidden],.hidden,dialog:not([open]),#workout-log-exercises,#mm352-inline-rest,#mm352-rest-action'))return false;
+      const r=el.getBoundingClientRect();return r.width>40&&r.height>35&&r.bottom>0&&r.top<window.innerHeight;
+    });
+    // Avoid doubled shimmer on nested cards, or dozens of simultaneous paints.
+    activeCards=candidates.filter(el=>!candidates.some(parent=>parent!==el&&parent.contains(el))).slice(0,5);
+    activeCards.forEach(el=>{void el.offsetWidth;el.classList.add('mm402-shimmer')});
+    cleanupTimer=setTimeout(clearSweep,1260);
+    lastAnimation=Date.now();
+  }
+  function setFinish(next,persist=false,animate=false){
+    if(next!=='solid'&&next!=='glass')return;
+    clearSweep();root.dataset.mmFinish=next;
+    if(persist){try{localStorage.setItem(KEY,next)}catch(_){}}
+    controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mmFinishChoice===next)));
+    if(replay){replay.disabled=next!=='glass'||Boolean(motion?.matches);replay.setAttribute('aria-disabled',String(replay.disabled))}
+    if(animate&&next==='glass')requestAnimationFrame(sweep);
+  }
+  controls.forEach(b=>b.addEventListener('click',()=>setFinish(b.dataset.mmFinishChoice,true,true)));
+  replay?.addEventListener('click',sweep);
+  setFinish(getFinish());
+  motion?.addEventListener?.('change',()=>setFinish(root.dataset.mmFinish));
+  // A single sweep when entering a new visible tab, not each data update or timer tick.
+  function onViewChange(){
+    if(!shell||shell.classList.contains('hidden')){lastView='';return}
+    const next=shell.dataset.mmActiveTab||'dashboard';
+    if(next===lastView)return;
+    lastView=next;
+    if(Date.now()-lastAnimation>=1600)requestAnimationFrame(sweep);
+  }
+  if(shell&&typeof MutationObserver==='function'){
+    new MutationObserver(onViewChange).observe(shell,{attributes:true,attributeFilter:['data-mm-active-tab','class']});
+    onViewChange();
+  }
+})();
+</script>
 </body>
 </html>
