@@ -1014,6 +1014,57 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 @media(min-width:750px){#app-shell #tab-workout.mm35-ready #workout-log-exercises .mm35-setgrid{grid-template-columns:48px minmax(75px,1.15fr) minmax(65px,1fr) minmax(65px,1fr) 56px;gap:10px}}
 
 </style>
+<style id="mm352-style">
+/* Rest settings remain in ordinary page flow: never cover exercise rows. */
+#app-shell #tab-workout.mm35-ready #mm-rest-bar,
+#app-shell #tab-workout.mm35-ready #mm-rest-bar.mm-rest-running{
+  position:static!important;inset:auto!important;z-index:auto!important;box-shadow:none!important;
+  width:100%!important;max-width:none!important;min-width:0;background:transparent!important;
+  border:1px solid var(--mm-ui-line)!important;padding:0 10px!important;margin:0!important;display:block;
+}
+#app-shell #tab-workout.mm35-ready #mm-rest-bar[hidden],
+#app-shell #tab-workout.mm35-ready #mm352-manual-rest[hidden],
+#app-shell #tab-workout.mm35-ready .mm352-rest-track[hidden]{display:none!important}
+#app-shell #tab-workout.mm35-ready #mm-rest-bar summary{min-height:44px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+#app-shell #tab-workout.mm35-ready #mm-rest-bar summary::after{content:'⌄';font-size:18px;line-height:1}
+#app-shell #tab-workout.mm35-ready #mm-rest-bar details[open] summary::after{transform:rotate(180deg)}
+#app-shell #tab-workout.mm35-ready #mm-rest-bar .mm32-form{padding-bottom:12px}
+#app-shell #tab-workout.mm35-ready #mm-rest-bar .mm351-rest-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#app-shell #tab-workout.mm35-ready .mm352-inline-rest{
+  position:static!important;min-width:0;width:100%;box-sizing:border-box;
+  margin:0 0 8px;padding:0 8px 0 10px;border-radius:9px;
+  background:transparent;border:1px solid var(--mm-ui-line);color:var(--mm-ui-muted);
+}
+#app-shell #tab-workout.mm35-ready .mm352-inline-rest[data-running="true"]{
+  background:color-mix(in srgb,var(--mm-ui-accent) 9%,var(--mm-ui-card));
+  border-color:color-mix(in srgb,var(--mm-ui-accent) 32%,var(--mm-ui-line));
+  color:var(--mm-ui-accent);padding-bottom:6px;
+}
+#app-shell #tab-workout.mm35-ready .mm352-rest-line{
+  display:flex;flex-wrap:nowrap;align-items:center;gap:7px;min-width:0;min-height:40px;
+  font-size:13px;line-height:1.15;
+}
+#app-shell #tab-workout.mm35-ready .mm352-rest-line svg{flex:none;display:block}
+#app-shell #tab-workout.mm35-ready .mm352-rest-label{font-weight:600;white-space:nowrap}
+#app-shell #tab-workout.mm35-ready #mm352-rest-countdown{
+  font-size:15px!important;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums;
+  color:var(--mm-ui-ink)!important;
+}
+#app-shell #tab-workout.mm35-ready #mm352-rest-action{
+  margin-left:auto;min-width:58px;min-height:40px;padding:4px 10px!important;text-align:center;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  color:var(--mm-ui-accent)!important;font-size:13px!important;font-weight:750;white-space:nowrap;
+}
+#app-shell #tab-workout.mm35-ready #mm352-rest-action:disabled{opacity:.45}
+#app-shell #tab-workout.mm35-ready .mm352-rest-track{
+  display:block;width:100%;height:3px;border-radius:99px;overflow:hidden;
+  background:color-mix(in srgb,var(--mm-ui-accent) 16%,var(--mm-ui-line));
+}
+#app-shell #tab-workout.mm35-ready .mm352-rest-track i{
+  display:block;height:100%;border-radius:inherit;background:var(--mm-ui-accent);transition:width .25s linear;
+}
+
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 <!-- MettleMap branded startup screen -->
@@ -1904,8 +1955,10 @@ html[data-theme="dark"] #app-shell .mm-fuel{background:#174534!important}
 </div>
 <p class="text-[11px] text-gray-500" id="wlog-split-description">Choose a preset to add its exercises. Existing selections are kept and duplicates skipped.</p>
 </div><div hidden aria-hidden="true"><div id="muscle-group-selector"></div><span id="wlog-active-title"></span></div><div class="mm32-card"><h3>My routines</h3><select id="mm32-routines" aria-label="Saved routine"></select><div class="mm32-row"><button class="mm32-btn" onclick="mm32LoadRoutine()">Load</button><button class="mm32-btn" onclick="mm32SaveRoutine()">Save current</button><button class="mm32-btn" onclick="mm32DeleteRoutine()">Delete</button></div><small class="mm32-muted">Routines are stored on this device. Save current under a new name to duplicate.</small></div></div></details><div class="mm32-layout"><div class="mm32-stack"><div aria-live="off" class="mm32-card" id="workout-log-exercises"></div><div class="mm32-card" id="mm-rest-bar">
-<div class="mm351-rest-top"><span class="mm351-glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span><div class="mm351-grow"><small class="mm351-muted">Rest timer</small><div id="rest-timer-display">01:30</div></div><select id="mm351-rest-preset" aria-label="Rest duration" onchange="mm351RestPreset(this.value)"><option value="30">30s</option><option value="60">60s</option><option value="90" selected>90s</option><option value="120">120s</option></select><button type="button" class="mm351-outline" id="rest-timer-toggle-btn" onclick="mm351RestAction()">Start</button></div>
-<details class="mm32-edit"><summary>Rest settings</summary><div class="mm32-form"><div class="mm35-actions"><button type="button" class="mm35-btn" onclick="mm32RestAdjust(-15)">−15s</button><button type="button" class="mm35-btn" onclick="mm32SkipRest()">Skip</button><button type="button" class="mm35-btn" onclick="mm32RestAdjust(15)">+15s</button><button type="button" class="mm35-btn" onclick="resetRestTimer()">Reset</button></div>
+<details class="mm32-edit"><summary>Rest settings</summary><div class="mm32-form">
+<label>Rest duration <select id="mm351-rest-preset" aria-label="Rest duration" onchange="mm351RestPreset(this.value)"><option value="30">30s</option><option value="60">60s</option><option value="90" selected>90s</option><option value="120">120s</option></select></label>
+<div class="mm351-rest-top" id="mm352-manual-rest"><span class="mm351-muted">Rest timer</span><strong id="rest-timer-display">01:30</strong><button type="button" class="mm351-outline" id="rest-timer-toggle-btn" onclick="mm351RestAction()">Start</button></div>
+<div class="mm35-actions"><button type="button" class="mm35-btn" onclick="mm32RestAdjust(-15)">−15s</button><button type="button" class="mm35-btn" onclick="mm32SkipRest()">Skip</button><button type="button" class="mm35-btn" onclick="mm32RestAdjust(15)">+15s</button><button type="button" class="mm35-btn" onclick="resetRestTimer()">Reset</button></div>
 <label>Duration (15–600 sec)<input id="mm32-rest-custom" type="number" min="15" max="600" onchange="mm351RestPreset(this.value)"></label><label><input id="mm32-rest-auto" type="checkbox" onchange="mm32RestSetting('auto',this.checked)"> Auto-start after set</label><label><input id="mm32-rest-sound" type="checkbox" onchange="mm32RestSetting('sound',this.checked)"> Sound when supported</label><label><input id="mm32-rest-vibration" type="checkbox" onchange="mm32RestSetting('vibration',this.checked)"> Vibration when supported</label></div></details></div></div><div class="mm32-stack"><section class="mm32-card"><div class="mm32-row"><h3>Your exercises</h3><span class="mm32-spacer"></span></div><div id="mm32-queue"></div><details id="mm33-builder" class="mm-fold" open><summary><span id="mm334-add-label">+ Add exercise</span></summary><div class="mm-fold-content"><div class="mm32-card"><div class="mm33-builder-grid"><label>Muscle group<select id="mm33-muscle" onchange="mm33ChooseMuscle()"><option value="">Select muscle group</option></select></label><label>Exercise<select id="mm33-exercise" onchange="mm33ChooseExercise()" disabled><option value="">Choose a muscle group first</option></select></label><label id="mm33-custom-label" class="mm33-wide" hidden>Custom exercise name<input id="mm33-custom" maxlength="100" placeholder="Enter exercise name" oninput="mm33ChooseExercise()"/></label><button id="mm33-add-btn" class="mm32-btn mm32-primary mm33-wide" onclick="mm33AddSelected()" disabled>+ Add exercise</button><p id="mm33-builder-status" class="mm32-muted mm33-wide" role="status"></p></div></div></div></details><div class="mm32-row" id="mm33-queue-actions" hidden><button class="mm32-btn" onclick="mm32SaveRoutine()">Save as preset</button><button class="mm32-btn" onclick="mm32Discard()">Discard draft</button></div></section><div class="mm32-card">
 <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Core &amp; Cardio Session Notes</div><label class="mm351-muted flex items-center gap-2"><input type="checkbox" id="mm351-advanced-toggle" onchange="mm351ToggleAdvanced(this.checked)"> Advanced set settings (warm-up / effort)</label>
 <div class="mm32-notes">
@@ -6440,6 +6493,8 @@ Developed by CtrlAltCreate | Powered by AI`;
 
     // --- RELEASE NOTES: edit the first entry/version and prepend the new release for each deployment. ---
     const MM_RELEASES = [
+      {version:'3.5.2',title:'Inline Rest Timer',date:'24 Dec 2026',changes:[['Rest timer','Countdown now appears immediately below the latest completed set with a slim progress bar and Skip control. It follows the set when the exercise list changes and restores with your workout.'],['Rest settings','Duration, auto-start and alert controls remain in a collapsed non-floating section. No change to saved workouts, nutrition or other tabs.']]},
+
       {version:'3.5.1',title:'Workout Experience',date:'17 Dec 2026',changes:[['Quick start','Start an empty workout or add an exercise directly. My routines and Workout presets stay collapsed until opened.'],['Focused logging','Compact session header, previous performance, one blank default set, Add exercise below the list, and automatic rest timing.'],['Multiple daily workouts','Each session has its own identity, summary and edit action. Existing daily totals remain compatible with older records; previous dates and unfinished drafts are preserved.'],['Recovery and history','Resume an unfinished workout, including prior-day drafts. Completed sessions appear separately in History, with export and save-as-routine controls.'],['Visual polish','Theme-aware contrast, clearer actions, compact typography and mobile navigation spacing. Nutrition, Home and Profile functionality are retained.']]},
 
       {version:'3.5',title:'Train & Log Smarter · Beta',date:'17 Dec 2026',changes:[['Focused training','Train, History and Progress views; start an empty session, add exercises from a searchable library and log each exercise in a compact list.'],['Previous performance','Set-by-set previous values; copy matching blank sets only when requested. Existing rest timing, PRs, routines and draft recovery remain.'],['Faster food logging','Quick add, review recent foods, or copy the nutrition values of a previous meal. Meal-level calorie and macro totals are shown in the diary.'],['CSV export','Export saved workout sets and nutrition record values for personal analysis.'],['7-day overview','Home shows food log coverage, workout days and logged-day averages. No missing days counted as zero or workout targets.'],['Preserved data','Existing account, diet, workout, nutrition and theme architecture retained. This is a test release.']]},
@@ -6597,7 +6652,7 @@ Developed by CtrlAltCreate | Powered by AI`;
     window.mm32Move=dir=>{const i=mm32Index,j=i+dir;if(j<0||j>=draftWorkoutRows.length)return;[draftWorkoutRows[i],draftWorkoutRows[j]]=[draftWorkoutRows[j],draftWorkoutRows[i]];mm32Index=j;renderWorkoutLogTab()};
     window.mm32AddExercise=()=>{const b=mm32El('mm33-builder');b.open=true;b.scrollIntoView({block:'nearest'});mm32El('mm33-muscle').focus()};
     window.mm32Set=(i,j,field,value)=>{const s=draftWorkoutRows[i]?.sets[j];if(!s||s.logged)return;s[field]=value;mm32SaveDraft()};
-    window.markWorkoutSetLogged=(i,j)=>{const s=draftWorkoutRows[i]?.sets[j];if(!s)return;if(s.logged){s.logged=false;renderWorkoutLogTab();return}if(!mm32Valid(s)){showToast('Enter valid reps and a non-negative weight (blank for bodyweight).','error');return}if(!mm32Session){mm32Start();if(!mm32Session)return}if(!mm32Session.runningSince){showToast('Resume your workout before logging sets.','info');return}s.logged=true;if(mm32RestPrefs.auto){restTimerSeconds=restTimerPreset;mm32Deadline=Date.now()+restTimerPreset*1000;mm32StartTick()}renderWorkoutLogTab()};
+    window.markWorkoutSetLogged=(i,j)=>{const s=draftWorkoutRows[i]?.sets[j];if(!s)return;if(s.logged){mm352UndoAnchor(i,j);s.logged=false;renderWorkoutLogTab();return}if(!mm32Valid(s)){showToast('Enter valid reps and a non-negative weight (blank for bodyweight).','error');return}if(!mm32Session){mm32Start();if(!mm32Session)return}if(!mm32Session.runningSince){showToast('Resume your workout before logging sets.','info');return}s.logged=true;mm352SetAnchor(i,j);if(mm32RestPrefs.auto){restTimerSeconds=restTimerPreset;mm32Deadline=Date.now()+restTimerPreset*1000;mm32StartTick()}else if(mm32Deadline)mm32StopRest();renderWorkoutLogTab()};
     window.mm32FillPrevious=()=>{const row=draftWorkoutRows[mm32Index],prev=row&&mm32Previous(row);if(!prev)return;if(row.sets.some(s=>s.logged)){showToast('Completed sets are protected.','info');return}row.sets=prev.sets.map(s=>({...s,logged:false,rpe:''}));renderWorkoutLogTab()};
     window.mm32SaveRoutine=()=>{if(!draftWorkoutRows.length)return;const name=prompt('Name this routine:',mm32RoutineName||selectedMusclesForDay.join(' & '));if(!name?.trim())return;const list=mm32Read('routines',[]);if(list.some(x=>x.name.toLowerCase()===name.trim().toLowerCase())&&!confirm('Replace this saved routine?'))return;const rows=draftWorkoutRows.map(r=>({...r,sets:r.sets.map(s=>({weightKg:'',reps:'',logged:false,kind:s.kind||'working',rpe:''}))}));const next=list.filter(x=>x.name.toLowerCase()!==name.trim().toLowerCase());next.push({name:name.trim().slice(0,80),rows,muscles:[...selectedMusclesForDay],split:workoutLogDay});if(!mm32Write('routines',next.slice(-40))){showToast('Could not save routine on this device.','error');return}mm32RoutineName=name.trim().slice(0,80);renderWorkoutLogTab();showToast('Routine saved on this device.','success')};
     window.mm32LoadRoutine=()=>{const i=Number(mm32El('mm32-routines').value);if(mm32El('mm32-routines').value==='')return;const r=mm32Read('routines',[])[i];if(!r||!mm32CanReplace())return;draftWorkoutRows=mm32Copy(r.rows);selectedMusclesForDay=[...r.muscles];workoutLogDay=r.split??0;mm32RoutineName=r.name;mm32Index=0;renderWorkoutLogTab()};
@@ -6959,7 +7014,7 @@ Developed by CtrlAltCreate | Powered by AI`;
     function mm351PersistDraft(){
       if(mmRecoveryMode||!userProfile||!mm32Date||mm32Owner!==mm32Key('owner')||mm32Saving)return false;
       if(!mm351HasDraft()){try{localStorage.removeItem(mm32Key('draft:'+mm32Date))}catch(e){}return true}
-      const ok=mm32Write('draft:'+mm32Date,{schema351:true,manualPlan:true,editMeta:mm351EditMeta,rows:draftWorkoutRows,muscles:selectedMusclesForDay,split:workoutLogDay,index:mm32Index,session:mm32Session,deadline:mm32Deadline,restSeconds:restTimerSeconds,routineName:mm32RoutineName,baseSavedId:workoutLogsByDate[mm32Date]?.mm32SavedId||null,core:mm32El('wlog-core-summary').value,cardio:mm32El('wlog-cardio-summary').value});const label=mm32El('mm32-draft-status');if(label)label.textContent=ok?'Draft saved on this device':'Device storage unavailable — save workout before leaving';return ok;
+      mm352ResolveAnchor();const ok=mm32Write('draft:'+mm32Date,{schema351:true,manualPlan:true,editMeta:mm351EditMeta,rows:draftWorkoutRows,muscles:selectedMusclesForDay,split:workoutLogDay,index:mm32Index,session:mm32Session,deadline:mm32Deadline,restSeconds:restTimerSeconds,routineName:mm32RoutineName,baseSavedId:workoutLogsByDate[mm32Date]?.mm32SavedId||null,core:mm32El('wlog-core-summary').value,cardio:mm32El('wlog-cardio-summary').value});const label=mm32El('mm32-draft-status');if(label)label.textContent=ok?'Draft saved on this device':'Device storage unavailable — save workout before leaving';return ok;
     }
     function mm351Previous(row){
       const all=mm351AllSessions().filter(x=>x.date<=selectedDateStr);
@@ -7148,6 +7203,7 @@ Developed by CtrlAltCreate | Powered by AI`;
 
     function mm351RenderExercises(){
       const box=mm32El('workout-log-exercises');if(!box)return;
+      const restAnchor=mm352ResolveAnchor();
       if(!draftWorkoutRows.length){box.innerHTML='<div class="mm351-empty-state"><span class="mm351-glyph">'+mm351Icon('plus',22)+'</span><strong>Ready to train</strong><p>Add your first exercise to get started.</p></div>';return}
       const opts=(vals,val)=>vals.map(x=>'<option '+(x===val?'selected':'')+' value="'+mm351E(x)+'">'+mm351E(x)+'</option>').join('');
       const opened=new Set([...box.querySelectorAll('details[open]')].map(n=>n.closest('[data-ex-index]')?.dataset.exIndex));
@@ -7155,7 +7211,7 @@ Developed by CtrlAltCreate | Powered by AI`;
         const prev=mm32Previous(row),bank=MUSCLE_EXERCISE_BANK[row.muscleGroup]||[],isCustom=!bank.some(t=>t.name===row.name),locked=row.sets.some(s=>s.logged);
         return `<section class="mm35-exercise" data-ex-index="${i}"><div class="mm35-ex-head"><div><h3>${mm351E(row.name)}</h3><p class="mm35-sub">${mm351E(row.muscleGroup||'Custom')} · ${mm351E(mm35Equipment(row.name))}${prev?' · Previous: '+mm351E(prev.date):''}</p></div></div>
         <div class="mm35-setgrid mm35-setlabels"><span>Set</span><span>Previous</span><span>kg</span><span>Reps</span><span>Done</span></div>
-        ${row.sets.map((s,j)=>`<div class="mm35-setblock ${s.logged?'complete':''}"><div class="mm35-setgrid"><strong>${j+1}</strong><span class="mm35-prev">${mm351E(mm35PreviousText(prev?.sets[j]))}</span><input aria-label="${mm351E(row.name)} set ${j+1} weight kg" inputmode="decimal" type="number" min="0" step="0.25" placeholder="BW" value="${mm351E(s.weightKg)}" oninput="mm32Set(${i},${j},'weightKg',this.value)" ${s.logged?'disabled':''}><input aria-label="${mm351E(row.name)} set ${j+1} reps" type="number" inputmode="numeric" min="1" step="1" placeholder="—" value="${mm351E(s.reps)}" oninput="mm32Set(${i},${j},'reps',this.value)" ${s.logged?'disabled':''}><button type="button" class="mm32-check ${s.logged?'done':''}" aria-label="${s.logged?'Undo':'Complete'} set ${j+1}" aria-pressed="${!!s.logged}" onclick="markWorkoutSetLogged(${i},${j})">${mm351Icon('check',20)}</button></div><div class="mm32-set-meta"><select aria-label="Set type" onchange="mm32Set(${i},${j},'kind',this.value)" ${s.logged?'disabled':''}>${opts(['working','warmup'],s.kind||'working')}</select><select aria-label="Perceived effort" onchange="mm32Set(${i},${j},'rpe',this.value)" ${s.logged?'disabled':''}><option value="">RPE optional</option>${opts(['5','6','7','8','9','10'],String(s.rpe||''))}</select></div></div>`).join('')}
+        ${row.sets.map((s,j)=>`<div class="mm35-setblock ${s.logged?'complete':''}"><div class="mm35-setgrid"><strong>${j+1}</strong><span class="mm35-prev">${mm351E(mm35PreviousText(prev?.sets[j]))}</span><input aria-label="${mm351E(row.name)} set ${j+1} weight kg" inputmode="decimal" type="number" min="0" step="0.25" placeholder="BW" value="${mm351E(s.weightKg)}" oninput="mm32Set(${i},${j},'weightKg',this.value)" ${s.logged?'disabled':''}><input aria-label="${mm351E(row.name)} set ${j+1} reps" type="number" inputmode="numeric" min="1" step="1" placeholder="—" value="${mm351E(s.reps)}" oninput="mm32Set(${i},${j},'reps',this.value)" ${s.logged?'disabled':''}><button type="button" class="mm32-check ${s.logged?'done':''}" aria-label="${s.logged?'Undo':'Complete'} set ${j+1}" aria-pressed="${!!s.logged}" onclick="markWorkoutSetLogged(${i},${j})">${mm351Icon('check',20)}</button></div><div class="mm32-set-meta"><select aria-label="Set type" onchange="mm32Set(${i},${j},'kind',this.value)" ${s.logged?'disabled':''}>${opts(['working','warmup'],s.kind||'working')}</select><select aria-label="Perceived effort" onchange="mm32Set(${i},${j},'rpe',this.value)" ${s.logged?'disabled':''}><option value="">RPE optional</option>${opts(['5','6','7','8','9','10'],String(s.rpe||''))}</select></div></div>${restAnchor?.i===i&&restAnchor?.j===j?mm352RestMarkup():''}`).join('')}
         <button type="button" class="mm35-btn mm35-block mm35-addset" onclick="addSetToExercise(${i})">+ Add set</button>
         <details class="mm32-edit" ${opened.has(String(i))?'open':''}><summary>Exercise options</summary><div class="mm32-form">
         <button type="button" class="mm35-btn" data-mm-exercise="${mm351E(row.name)}" onclick="mmOpenExerciseMedia(this.dataset.mmExercise)">Form guide</button>
@@ -7166,6 +7222,7 @@ Developed by CtrlAltCreate | Powered by AI`;
         <div class="mm35-actions"><button type="button" class="mm35-btn" onclick="mm35Move(${i},-1)" ${i===0?'disabled':''}>↑ Move up</button><button type="button" class="mm35-btn" onclick="mm35Move(${i},1)" ${i===draftWorkoutRows.length-1?'disabled':''}>↓ Move down</button><button type="button" class="mm35-btn" onclick="deleteExerciseRow(${i})" ${locked?'disabled':''}>Remove exercise</button></div>
         ${row.sets.length>1?'<div class="mm35-actions">'+row.sets.map((st,j)=>st.logged?'':`<button type="button" class="mm35-btn" onclick="deleteSetFromExercise(${i},${j})">Remove set ${j+1}</button>`).join('')+'</div>':''}</div></details></section>`;
       }).join('');
+      mm352UpdateInline();
     }
     window.addSetToExercise=i=>{if(mm351D()||!draftWorkoutRows[i])return;draftWorkoutRows[i].sets.push({weightKg:'',reps:'',logged:false,kind:'working',rpe:''});renderWorkoutLogTab()};
     const mm351DeleteSet=window.deleteSetFromExercise;window.deleteSetFromExercise=(i,j)=>{if(mm351D()||draftWorkoutRows[i]?.sets[j]?.logged)return;mm351DeleteSet(i,j)};
@@ -7188,6 +7245,58 @@ Developed by CtrlAltCreate | Powered by AI`;
     window.mm351RestAction=()=>{if(mm351D())return;if(mm32Deadline)window.mm32SkipRest();else window.toggleRestTimer()};
     const mm351RestUI=updateRestTimerUI;
     updateRestTimerUI=function(){mm351RestUI();const btn=mm32El('rest-timer-toggle-btn');if(btn)btn.textContent=mm32Deadline?'Skip':'Start'};
+
+    // 3.5.2: keep a single rest countdown immediately below the most recently completed set.
+    // Object identity follows rearranged rows; session metadata restores that same set after reload.
+    let mm352AnchorRef=null;
+    function mm352SetAnchor(i,j){
+      const row=draftWorkoutRows[i],set=row?.sets[j];
+      if(!mm32Session||!set?.logged)return null;
+      mm352AnchorRef={session:mm32Session,row,set};
+      mm32Session.mm352RestAnchor={i,j,name:row.name};
+      return {i,j};
+    }
+    function mm352ResolveAnchor(){
+      if(!mm32Session){mm352AnchorRef=null;return null}
+      if(mm352AnchorRef?.session===mm32Session){
+        const i=draftWorkoutRows.indexOf(mm352AnchorRef.row),j=i>=0?draftWorkoutRows[i].sets.indexOf(mm352AnchorRef.set):-1;
+        if(j>=0&&draftWorkoutRows[i].sets[j].logged)return mm352SetAnchor(i,j);
+      }else{
+        const a=mm32Session.mm352RestAnchor;
+        if(a&&draftWorkoutRows[a.i]?.name===a.name&&draftWorkoutRows[a.i]?.sets[a.j]?.logged)return mm352SetAnchor(a.i,a.j);
+      }
+      mm352AnchorRef=null;delete mm32Session.mm352RestAnchor;
+      // Legacy drafts lack completion order; use the last checked row as their initial anchor.
+      for(let i=draftWorkoutRows.length-1;i>=0;i--)for(let j=draftWorkoutRows[i].sets.length-1;j>=0;j--)if(draftWorkoutRows[i].sets[j].logged)return mm352SetAnchor(i,j);
+      return null;
+    }
+    function mm352UndoAnchor(i,j){
+      const a=mm352ResolveAnchor();
+      if(a?.i===i&&a?.j===j){mm32StopRest();mm352AnchorRef=null;delete mm32Session.mm352RestAnchor}
+    }
+    function mm352Remaining(){return mm32Deadline?Math.max(0,Math.ceil((mm32Deadline-Date.now())/1000)):Math.max(0,restTimerSeconds)||restTimerPreset}
+    function mm352RestMarkup(){
+      const active=!!mm32Deadline,time=mm352Remaining(),disabled=!mm32Session?.runningSince||mm351D();
+      return '<div class="mm352-inline-rest" id="mm352-inline-rest" data-running="'+active+'"><div class="mm352-rest-line">'+mm351Icon('clock',16)+'<span class="mm352-rest-label">Rest</span><strong id="mm352-rest-countdown" role="timer" aria-live="off">'+formatSecondsMMSS(time)+'</strong><button type="button" id="mm352-rest-action" onclick="mm352InlineAction()" '+(disabled?'disabled':'')+'>'+(active?'Skip':'Start')+'</button></div><div class="mm352-rest-track" id="mm352-rest-track" '+(active?'':'hidden')+'><i id="mm352-rest-progress" style="width:'+Math.max(0,Math.min(100,time/Math.max(1,restTimerPreset)*100))+'%"></i></div></div>';
+    }
+    window.mm352InlineAction=()=>{
+      if(!mm32Session?.runningSince||mm351D())return;
+      if(mm32Deadline)window.mm32SkipRest();else window.toggleRestTimer()
+    };
+    function mm352UpdateInline(){
+      const box=mm32El('mm352-inline-rest'),active=!!mm32Deadline,time=mm352Remaining();
+      if(box){
+        box.dataset.running=String(active);
+        const timer=mm32El('mm352-rest-countdown'),action=mm32El('mm352-rest-action'),track=mm32El('mm352-rest-track'),bar=mm32El('mm352-rest-progress');
+        if(timer){const value=formatSecondsMMSS(time);if(timer.textContent!==value)timer.textContent=value}
+        if(action){const value=active?'Skip':'Start';if(action.textContent!==value)action.textContent=value;action.disabled=!mm32Session?.runningSince||mm351D()}
+        if(track)track.hidden=!active;
+        if(bar)bar.style.width=Math.max(0,Math.min(100,time/Math.max(1,restTimerPreset)*100))+'%';
+      }
+      const manual=mm32El('mm352-manual-rest');if(manual)manual.hidden=!!mm352ResolveAnchor();
+    }
+    const mm352RestUI=updateRestTimerUI;
+    updateRestTimerUI=function(){mm352RestUI();mm352UpdateInline()};
 
     initStorageAndAuth().catch(error=>window.mmBoot.fail(error));
   </script>
